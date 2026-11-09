@@ -1,0 +1,12 @@
+name = "backwiththebundle-1.0.0"
+filename = "backwiththebundle-1.0.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/aHqLiSzJ/versions/2LCd7cew/backwiththebundle-1.0.0.jar"
+hash-format = "sha512"
+hash = "2fa55c9ff14446bafa7d4737f004852e2df6f18fb22e7154d252f615c3d3191d499f25dabdc460e1b537f4e2de8719fb6cf397bd2d9cc83873e31759a98e50f6"
+
+[update.modrinth]
+mod-id = "aHqLiSzJ"
+version = "2LCd7cew"
