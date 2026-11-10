@@ -1,13 +1,13 @@
 name = "Lustratio Magica"
 author = "AnimaExInani"
-description = "A modpack of exploration, combat, and magic."
+description = "Arm your blades, shine your souls, and steel your resolve. Danger lurks, but the world can be reclaimed."
 pack-format = "packwiz:1.1.0"
 version = "0.1.0-alpha.1"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "87006f1e512a9db553135c86f2e09248709d55abe6a839b98d8e5409c00401c3"
+hash = "651926721f82844cde032b571fa64b3f8c3faac668929d24b61833d44a72c05a"
 
 [versions]
 minecraft = "1.21.1"
