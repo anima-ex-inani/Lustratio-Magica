@@ -1,0 +1,66 @@
+{
+  "info": "For documentation on what each item does, see the readme file on github: https://github.com/CartoonishVillain/Incapacitated",
+  "merciful": 1,
+  "canBreakOrInteractWithBlocks": false,
+  "canJumpWhileDown": false,
+  "hunter": 0,
+  "slow": false,
+  "weakened": false,
+  "regenerating": false,
+  "unlimitedDowns": true,
+  "downLogging": false,
+  "reviveMessage": true,
+  "downTicks": 2400,
+  "reviveTicks": 120,
+  "downCounter": 3,
+  "someInstantKills": true,
+  "globalIncapMessage": false,
+  "globalReviveMessage": false,
+  "useSecondsForRevive": true,
+  "healPercentageOfMaxHealth": false,
+  "reviveHealth": 2,
+  "reviveHunger": -1,
+  "reviveSaturation": -1.0,
+  "shouldDownTimeReset": true,
+  "shouldDisableFallFlying": false,
+  "shouldDieOnTimeout": true,
+  "shouldDieOnOverkillDamage": true,
+  "shouldBlameIncapacitations": false,
+  "shouldBlameRevives": false,
+  "incapEffectData": [
+    {
+      "effectID": "minecraft:glowing",
+      "amplifier": 70,
+      "ambient": true,
+      "infinite": true,
+      "ticksActive": 0
+    },
+    {
+      "effectID": "minecraft:resistance",
+      "amplifier": 3,
+      "ambient": true,
+      "infinite": true,
+      "ticksActive": 0
+    },
+    {
+      "effectID": "minecraft:weakness",
+      "amplifier": 4,
+      "ambient": true,
+      "infinite": true,
+      "ticksActive": 0
+    }
+  ],
+  "reviveEffectData": [
+    {
+      "effectID": "minecraft:absorption",
+      "amplifier": 1,
+      "ambient": true,
+      "infinite": false,
+      "ticksActive": 200
+    }
+  ],
+  "DANGERDisableGiveUp": false,
+  "DANGERDisableIncapPlayerDamage": false,
+  "DANGERManipulateGoalToAvoidDownPlayers": false,
+  "DANGERFullServerKill": false
+}

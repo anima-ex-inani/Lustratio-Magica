@@ -2,12 +2,12 @@ name = "Lustratio Magica"
 author = "AnimaExInani"
 description = "Arm your blades, shine your souls, and steel your resolve. Danger lurks, but the world can be reclaimed."
 pack-format = "packwiz:1.1.0"
-version = "0.1.0-alpha.1"
+version = "0.1.0-alpha.2"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "7284921fd188b7dcf828e2008d16a2e821414f5f092dfc32d257ab7dbf5a5acc"
+hash = "b73c91307736d69543216b24d947845297eba0e27366c6e33017ca6ff48f7df0"
 
 [versions]
 minecraft = "1.21.1"
