@@ -1,0 +1,33 @@
+// With the Ender Dragon buffed as a realm gatekeeper, the Ender Golem has to be buffed to ensure
+// that it remains a step up from the Ender Dragon.
+
+// Type definitions for autocomplete. Comment out before release.
+// const { $LivingEntity } = require("@package/net/minecraft/world/entity");
+
+EntityEvents.spawned('cataclysm:ender_golem', event => {
+    /** @type $LivingEntity */
+    const enderGolem = event.entity;
+    const persistentData = enderGolem.getPersistentData();
+
+    if (persistentData.getBoolean('lustratio:entity_initialized')) {
+        return;
+    }
+
+    persistentData.putBoolean('lustratio:entity_initialized', true);
+
+    const maxHealthAttribute = enderGolem.getAttribute('minecraft:generic.max_health');
+    if (maxHealthAttribute) {
+        maxHealthAttribute.setBaseValue(200);
+        enderGolem.setHealth(200);
+    }
+
+    const armorAttribute = enderGolem.getAttribute('minecraft:generic.armor');
+    if (armorAttribute) {
+        armorAttribute.setBaseValue(15);
+    }
+
+    const armorToughnessAttribute = enderGolem.getAttribute('minecraft:generic.armor_toughness');
+    if (armorToughnessAttribute) {
+        armorToughnessAttribute.setBaseValue(5);
+    }
+});
