@@ -2,15 +2,15 @@
 // other bosses in the modpack. This, along with Bosslike Ender Dragon, should keep it on par with the rest of the
 // boss roster.
 
-// Type definitions for autocomplete. Comment out before release.
-// const { $LivingEntity } = require("@package/net/minecraft/world/entity");
+import type { $EnderDragon } from "@package/net/minecraft/world/entity/boss/enderdragon";
 
 const CombatRules = Java.loadClass('net.minecraft.world.damagesource.CombatRules');
 const DamageTypeTags = Java.loadClass('net.minecraft.tags.DamageTypeTags');
 
 EntityEvents.spawned('minecraft:ender_dragon', event => {
-    /** @type $LivingEntity */
-    const dragon = event.entity;
+    // @ts-expect-error Known valid downcast; casting using `as` causes issues with KubeLoader's
+    //                  transpiler.
+    const dragon = <$EnderDragon>event.entity;
 
     if (dragon.persistentData.getBoolean('kubejs_attributes_set')) {
         return;
@@ -23,7 +23,7 @@ EntityEvents.spawned('minecraft:ender_dragon', event => {
         healthAttribute.setBaseValue(250);
 
         // Make sure that the dragon's current health is actually 250 upon spawning
-        dragon.health = 250;
+        dragon.setHealth(250);
     }
 
     const armorAttribute = dragon.getAttribute('minecraft:generic.armor');
@@ -72,13 +72,15 @@ EntityEvents.beforeHurt('minecraft:ender_dragon', event => {
     const source = event.getSource();
     let damage = event.getDamage();
 
-    if (source.is(DamageTypeTags.BYPASSES_ARMOR) || damage <= 0.0) {
+    // @ts-expect-error ProbeJS does not mark $TagKey<$DamageType> as a valid type for $TagKey_<$DamageType>
+    if (damage <= 0.0 || !source.is(DamageTypeTags.BYPASSES_ARMOR)) {
         return;
     }
 
     const armor = dragon.getAttributeValue('minecraft:generic.armor');
     const armorToughness = dragon.getAttributeValue('minecraft:generic.armor_toughness');
 
+    // @ts-expect-error ProbeJS does not mark $DamageSource as a valid type for $DamageSource_
     let mitigatedDamage = CombatRules.getDamageAfterAbsorb(dragon, damage, source, armor, armorToughness);
 
     event.setDamage(mitigatedDamage);

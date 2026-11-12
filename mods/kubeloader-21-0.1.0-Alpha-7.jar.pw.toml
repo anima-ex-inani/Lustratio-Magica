@@ -1,0 +1,12 @@
+name = "kubeloader-21-0.1.0-Alpha-7"
+filename = "kubeloader-21-0.1.0-Alpha-7.jar"
+side = "both"
+
+[download]
+url = "https://edge.forgecdn.net/files/8919/053/kubeloader-21-0.1.0-Alpha-7.jar"
+hash-format = "sha1"
+hash = "a4e409ac60c29096c3144d1fa0020ad61f16982c"
+
+[update.curseforge]
+project-id = 1205072
+file-id = 8919053

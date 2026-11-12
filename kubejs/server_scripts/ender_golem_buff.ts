@@ -1,12 +1,12 @@
 // With the Ender Dragon buffed as a realm gatekeeper, the Ender Golem has to be buffed to ensure
 // that it remains a step up from the Ender Dragon.
 
-// Type definitions for autocomplete. Comment out before release.
-// const { $LivingEntity } = require("@package/net/minecraft/world/entity");
+import type { $LivingEntity } from "@package/net/minecraft/world/entity";
 
 EntityEvents.spawned('cataclysm:ender_golem', event => {
-    /** @type $LivingEntity */
-    const enderGolem = event.entity;
+    // @ts-expect-error Known valid downcast; casting using `as` causes issues with KubeLoader's
+    //                  transpiler.
+    const enderGolem = <$LivingEntity>event.entity;
     const persistentData = enderGolem.getPersistentData();
 
     if (persistentData.getBoolean('lustratio:entity_initialized')) {

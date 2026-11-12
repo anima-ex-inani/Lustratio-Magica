@@ -3,8 +3,7 @@
 //
 // Goal of this buff is to put it on par with Ignis.
 
-// Type definitions for autocomplete. Comment out before release.
-// const { $LivingEntity } = require("@package/net/minecraft/world/entity");
+import type { $LivingEntity } from "@package/net/minecraft/world/entity";
 
 const AttributeModifier = Java.loadClass('net.minecraft.world.entity.ai.attributes.AttributeModifier');
 const ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation');
@@ -15,8 +14,9 @@ const PHASE_2_STARTED = 'lustratio:phase_2_started';
 const PHASE_2_DEBUFF_NAME = ResourceLocation.parse("lustratio:ender_guardian_phase_2_debuff");
 
 EntityEvents.spawned('cataclysm:ender_guardian', event => {
-    /** @type $LivingEntity */
-    const enderGuardian = event.entity;
+    // @ts-expect-error Known valid downcast; casting using `as` causes issues with KubeLoader's
+    //                  transpiler.
+    const enderGuardian = <$LivingEntity>event.entity;
 
     const persistentData = enderGuardian.getPersistentData();
     if (persistentData.getBoolean(ENTITY_INITIALIZED)) {
@@ -42,7 +42,6 @@ EntityEvents.spawned('cataclysm:ender_guardian', event => {
 });
 
 EntityEvents.afterHurt('cataclysm:ender_guardian', event => {
-    /** @type $LivingEntity */
     const enderGuardian = event.entity;
 
     const persistentData = enderGuardian.getPersistentData();
@@ -64,11 +63,13 @@ EntityEvents.afterHurt('cataclysm:ender_guardian', event => {
     const armorToughnessAttribute = enderGuardian.getAttribute('minecraft:generic.armor_toughness');
     if (armorToughnessAttribute) {
         let toughnessReductionModifier = new AttributeModifier(
+            // @ts-expect-error ProbeJS does not accept $ResourceLocation as a valid $ResourceLocation_
             PHASE_2_DEBUFF_NAME,
             -0.8,
             Operation.ADD_MULTIPLIED_BASE   
         );
 
+        // @ts-expect-error ProbeJS does not accept $AttributeModifier as a valid $AttributeModifier_
         armorToughnessAttribute.addPermanentModifier(toughnessReductionModifier);
     }
 
@@ -77,11 +78,13 @@ EntityEvents.afterHurt('cataclysm:ender_guardian', event => {
     const spellResistAttribute = enderGuardian.getAttribute('irons_spellbooks:spell_resist');
     if (spellResistAttribute) {
         let spellResistReductionModifier = new AttributeModifier(
+            // @ts-expect-error ProbeJS does not accept $ResourceLocation as a valid $ResourceLocation_
             PHASE_2_DEBUFF_NAME,
             -0.5,
             Operation.ADD_MULTIPLIED_BASE
         );
 
+        // @ts-expect-error ProbeJS does not accept $AttributeModifier as a valid $AttributeModifier_
         spellResistAttribute.addPermanentModifier(spellResistReductionModifier);
     }
 });
