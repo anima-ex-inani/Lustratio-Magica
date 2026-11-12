@@ -5,6 +5,9 @@
 // Type definitions for autocomplete. Comment out before release.
 // const { $LivingEntity } = require("@package/net/minecraft/world/entity");
 
+const CombatRules = Java.loadClass('net.minecraft.world.damagesource.CombatRules');
+const DamageTypeTags = Java.loadClass('net.minecraft.tags.DamageTypeTags');
+
 EntityEvents.spawned('minecraft:ender_dragon', event => {
     /** @type $LivingEntity */
     const dragon = event.entity;
@@ -62,4 +65,21 @@ EntityEvents.spawned('minecraft:ender_dragon', event => {
     if (protShredAttribute) {
         protShredAttribute.setBaseValue(0.20);
     }
+})
+
+EntityEvents.beforeHurt('minecraft:ender_dragon', event => {
+    const dragon = event.getEntity();
+    const source = event.getSource();
+    let damage = event.getDamage();
+
+    if (source.is(DamageTypeTags.BYPASSES_ARMOR) || damage <= 0.0) {
+        return;
+    }
+
+    const armor = dragon.getAttributeValue('minecraft:generic.armor');
+    const armorToughness = dragon.getAttributeValue('minecraft:generic.armor_toughness');
+
+    let mitigatedDamage = CombatRules.getDamageAfterAbsorb(dragon, damage, source, armor, armorToughness);
+
+    event.setDamage(mitigatedDamage);
 })
