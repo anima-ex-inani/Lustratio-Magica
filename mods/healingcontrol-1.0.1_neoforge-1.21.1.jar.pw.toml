@@ -1,0 +1,12 @@
+name = "healingcontrol-1.0.1_neoforge-1.21.1"
+filename = "healingcontrol-1.0.1_neoforge-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/STIWe27Z/versions/yW3Ddhwn/healingcontrol-1.0.1_neoforge-1.21.1.jar"
+hash-format = "sha512"
+hash = "ef1b3d96379f6e4d0de3dd2f8de20515ab0afe5a00b148000c576ecd7c10f3d94141173c6b37046f17ceefd65e6e9c19b861bfb1b06ceeab832f638818b17cd0"
+
+[update.modrinth]
+mod-id = "STIWe27Z"
+version = "yW3Ddhwn"
