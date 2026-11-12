@@ -1,0 +1,12 @@
+name = "RiftBound-v1.3.3-neoforge"
+filename = "RiftBound-v1.3.3-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/3itlQJVb/versions/FcBiqMFT/RiftBound-v1.3.3-neoforge.jar"
+hash-format = "sha512"
+hash = "e328f56259ed0fe8a781903e9da25e1bd4e4f78dac7e760f055bcc007973775da6caea7d64b3de8dc7014602aa45d917e1c8902dde3cb656158f654b3fbc0073"
+
+[update.modrinth]
+mod-id = "3itlQJVb"
+version = "FcBiqMFT"

@@ -1,0 +1,52 @@
+[pockets]
+	#Width and depth of each private pocket region. This controls the playable pocket area, so 10 means a 10 by 10 pocket.
+	# Default: 10
+	# Range: 10 ~ 3000
+	pocketSize = 10
+	#Distance between pocket centers in the shared Void dimension. Keep this larger than pocketSize so private regions do not overlap.
+	# Default: 6000
+	# Range: 3000 ~ 2000000
+	pocketSpacing = 6000
+	#Square custom floor platform size generated at a newly allocated pocket center. It is clamped to the configured pocket size.
+	# Default: 10
+	# Range: 3 ~ 3000
+	starterPlatformSize = 10
+	#Y level of the starter platform.
+	# Default: 64
+	# Range: -32 ~ 300
+	starterPlatformY = 64
+	#Distance from the pocket edge where the Veil becomes visibly outlined.
+	# Default: 32
+	# Range: 4 ~ 128
+	veilVisibilityDistance = 32
+	#Players take no damage at all while inside the Void: no mob or player attacks, projectiles, fall, fire, drowning or starvation. Nothing can kill them there, so no mod ever gets the chance to drop or clear an inventory on death.
+	#The protection only applies while the player is in the dimension, so it is gone the moment they leave or are teleported out. /kill still works.
+	#When false, a death in the Void is an ordinary death: everything drops on the platform and the experience is lost. Note that the Rift Tablet drops with it, and without one there is no way back in to collect the pile.
+	#This also applies on hardcore worlds, where it makes a pocket a death-proof haven. Turn it off if pockets should be dangerous.
+	preventPocketDamage = true
+	#Lets players sleep in a bed inside their pocket and set their respawn point there, so dying anywhere returns them to their pocket.
+	#When false, sleeping in the Void is refused. Beds still do not explode there either way, because the dimension's bed_works flag is static data and cannot follow this setting.
+	allowPocketSleep = true
+	#Forgets where the player last entered from when they respawn inside their pocket, so the exit sends them to their bed or world spawn instead.
+	#The return point is only ever recorded on entry, so a player who arrives by respawning still carries the one from whenever they last walked in. Leaving false keeps that older point, which doubles as a free trip back to it after every death; set true to close that off.
+	clearReturnOnPocketRespawn = false
+
+[void_dagger]
+	#Enables the saved Void Points UI and its Open Tablet/Open Favorite controls. When false, the Rift Tablet only opens a portal to the player's pocket and only the Enter Pocket Dimension key is registered. Restart the client after changing this value so the Controls list can be rebuilt.
+	enableVoidDaggerPointsGui = true
+
+[rift]
+	#Reduces Void Point particle and renderer effect density for lower-end clients.
+	riftReducedEffects = false
+	#Seconds before the same player can cut open another Void Point.
+	# Default: 2
+	# Range: 0 ~ 60
+	riftOpenCooldownSeconds = 2
+	#Maximum active linked Void Point pairs per player. Opening a new pair closes the previous pair.
+	# Default: 1
+	# Range: 1 ~ 8
+	maxActiveRiftPairsPerPlayer = 1
+
+[debug]
+	#Logs entity joins and client tracking starts in the Void dimension. Enable only while diagnosing multiplayer entity synchronization.
+	entitySync = false
