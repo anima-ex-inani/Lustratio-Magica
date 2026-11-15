@@ -1,18 +1,82 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/bosslikeenderdragon.json5"
+hash = "5e28e4599fec746c1426bfcdbaf8f7d430bd0ce16249539b13eaadd22de4e743"
+
+[[files]]
+file = "config/healingcontrol-server.toml"
+hash = "307210754944abaefd96e3a9a76d4ab1228f308263a66276cf7cc5610c5c2cfb"
+
+[[files]]
+file = "config/incapacitated-client.toml"
+hash = "0fad4f9a4bbcfcc00cf052144254b3ff9d1a77bf846f754b0f64b910765ff43c"
+
+[[files]]
+file = "config/incapacitated.json"
+hash = "174c1e5b3ab5ac24546857a3cfdc8ae62ae77581320fdb18e1b2932a6e275b20"
+
+[[files]]
+file = "config/irons_spellbooks-server.toml"
+hash = "3d043b1fd85cd2553539b28b2b378bc1a60a044219092514dcc2d1c19ad2c4df"
+
+[[files]]
+file = "config/journeymap-server.toml"
+hash = "6e912ff84da0c3a1c8955954ba79baedaef3e64d2ea81f041484581a4928d173"
+
+[[files]]
+file = "config/kubeloader-common.toml"
+hash = "0ed14aa6206628cb212a011e0f6fc57739b90b0ce35e9f890c944810a3565f07"
+
+[[files]]
+file = "config/pocket_dimension-common.toml"
+hash = "6a5b0ee834c33f35dd724a438c093bbba250cd717266c11eb69f926793736287"
+
+[[files]]
+file = "config/parry-server.toml"
+hash = "b94b118e774e8773cff64b6d9b6d88af66b6460182c00c9cf8bd65bba8742c3c"
+
+[[files]]
+file = "config/sophisticated_jei_index-common.toml"
+hash = "093d1564cb4bb1318e31a7c1ecdde0bda00ff2d463aa1c7e9f9f7b0dd5a325f6"
+
+[[files]]
+file = "config/sophisticatedbackpacks-common.toml"
+hash = "390cb983090cdc5ba9013c0551fcde8ecf579040f970e33de5ecfc500841cb7f"
+
+[[files]]
+file = "config/sophisticatedcore-common.toml"
+hash = "5e1de2718a75674bf84cd797cf7a6b33fb73b6f11944d3de503250e08c18ef2e"
+
+[[files]]
+file = "config/sophisticatedstorage-common.toml"
+hash = "0c721ecf8a9a6fba8402b7ce73bf8580acdd078e9ac9c3b37c42245ca6d8c4b0"
+
+[[files]]
+file = "config/terralith.json"
+hash = "cb8a5d8613fdcc2316654d573c1c06220b5db35802c8837f2dd4a11f1767bd4a"
+
+[[files]]
+file = "config/sophisticatedbackpacks-server.toml"
+hash = "c278fed515160410938dc180193852fe42ce833cd8f848e0a040e7d5cbd24405"
+
+[[files]]
+file = "config/sophisticatedstorage-server.toml"
+hash = "5e53d47f52fc2dc7bae4dc62be892455b02c5d3c7ead60ea97c84afa2b9e5f8f"
+
+[[files]]
 file = "mods/ApothicAttributes-1.21.1-2.11.0.jar.pw.toml"
 hash = "e55fa0fd8768b608230c4549c42a88ff339e1899a57ba304e9b30bfa5b114472"
 metafile = true
 
 [[files]]
-file = "mods/ChaosMoon2-1.21.1-NeoForge-1.0.1.jar.pw.toml"
-hash = "6b4e08bf5edcde8385c3e4c5d2c2178eebc5d9095820710f880488ea32181b3a"
+file = "mods/ApothicEnchanting-1.21.1-1.6.4.jar.pw.toml"
+hash = "3df6269ef5f7160400a437594c2c156c38efb5d983b95d3704c64720e8d5b292"
 metafile = true
 
 [[files]]
-file = "mods/ApothicEnchanting-1.21.1-1.6.4.jar.pw.toml"
-hash = "3df6269ef5f7160400a437594c2c156c38efb5d983b95d3704c64720e8d5b292"
+file = "mods/ChaosMoon2-1.21.1-NeoForge-1.0.1.jar.pw.toml"
+hash = "6b4e08bf5edcde8385c3e4c5d2c2178eebc5d9095820710f880488ea32181b3a"
 metafile = true
 
 [[files]]
@@ -36,6 +100,11 @@ hash = "b14a0d6be3fd2710939d10ce8855dbe7a4d5f4f8354f2788aeb97d07271d26cd"
 metafile = true
 
 [[files]]
+file = "mods/Geophilic v3.7.mod.jar.pw.toml"
+hash = "9cca5ad5c7d993b7082c9c124474e1c284533754e19231995619b33cd4399074"
+metafile = true
+
+[[files]]
 file = "mods/Enhanced-Celestials-2-Shaders-NeoForge-1.21.1-2.0.0.4.jar.pw.toml"
 hash = "13854f82935423914b9e17fc1cf817ce389afd2c47425da9280d3bfa21908095"
 metafile = true
@@ -43,11 +112,6 @@ metafile = true
 [[files]]
 file = "mods/ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar.pw.toml"
 hash = "06ba6017658874d08d593eb37397aa300b80317a53872426f75eceadc59ade8f"
-metafile = true
-
-[[files]]
-file = "mods/Geophilic v3.7.mod.jar.pw.toml"
-hash = "9cca5ad5c7d993b7082c9c124474e1c284533754e19231995619b33cd4399074"
 metafile = true
 
 [[files]]
@@ -76,13 +140,18 @@ hash = "2f5a0b1092a5f1a5dfc227308086178eaa1ff997a12b3076effc8840adbf8c0e"
 metafile = true
 
 [[files]]
+file = "mods/Terraphilic v1.2.0.jar.pw.toml"
+hash = "1f372fe726f9c6fad59140d8d43faffd25f8df7b8992490f44b6a459840561b8"
+metafile = true
+
+[[files]]
 file = "mods/Terralith_1.21.1_v2.6.2_Neoforge.jar.pw.toml"
 hash = "fcfd26c1a14a2e1f0bccad428cd34083dab2c386054f84cd7e5ec0955cf7c65d"
 metafile = true
 
 [[files]]
-file = "mods/Terraphilic v1.2.0.jar.pw.toml"
-hash = "1f372fe726f9c6fad59140d8d43faffd25f8df7b8992490f44b6a459840561b8"
+file = "mods/YungsApi-1.21.1-NeoForge-5.1.9.jar.pw.toml"
+hash = "ccc3e0ade14af5be31550e10898dac6ad36fa0a0cb4b885c21aedbfae0976c71"
 metafile = true
 
 [[files]]
@@ -101,13 +170,13 @@ hash = "32cf9a5072528da5524501cf2a162deb3f5df3fd8b60f24140e0b95a8de66c14"
 metafile = true
 
 [[files]]
-file = "mods/YungsBetterJungleTemples-1.21.1-NeoForge-3.1.2.jar.pw.toml"
-hash = "bbb57f04728ac1cd7ce46c17d98395f37bcfc66088724fff01bcee42dbf86e37"
+file = "mods/YungsBetterMineshafts-1.21.1-NeoForge-5.1.1.jar.pw.toml"
+hash = "0c4ee3c0a1771b812b500b8ce1883ef26eec6baf3655c3f219bb1571435a429b"
 metafile = true
 
 [[files]]
-file = "mods/YungsApi-1.21.1-NeoForge-5.1.9.jar.pw.toml"
-hash = "ccc3e0ade14af5be31550e10898dac6ad36fa0a0cb4b885c21aedbfae0976c71"
+file = "mods/YungsBetterJungleTemples-1.21.1-NeoForge-3.1.2.jar.pw.toml"
+hash = "bbb57f04728ac1cd7ce46c17d98395f37bcfc66088724fff01bcee42dbf86e37"
 metafile = true
 
 [[files]]
@@ -116,13 +185,13 @@ hash = "0e755d9f53363268d658d8d363e4c8ee82f93c9687fabeea39d20c13daa895e3"
 metafile = true
 
 [[files]]
-file = "mods/YungsBetterMineshafts-1.21.1-NeoForge-5.1.1.jar.pw.toml"
-hash = "0c4ee3c0a1771b812b500b8ce1883ef26eec6baf3655c3f219bb1571435a429b"
+file = "mods/YungsBetterOceanMonuments-1.21.1-NeoForge-4.1.2.jar.pw.toml"
+hash = "7f87287f712d56dc82a077f2a8b48db8a94966a05bec1ca289542601de2287ea"
 metafile = true
 
 [[files]]
-file = "mods/YungsBetterOceanMonuments-1.21.1-NeoForge-4.1.2.jar.pw.toml"
-hash = "7f87287f712d56dc82a077f2a8b48db8a94966a05bec1ca289542601de2287ea"
+file = "mods/YungsBetterWitchHuts-1.21.1-NeoForge-4.1.1.jar.pw.toml"
+hash = "28462daac5add28ef6094195d98b86f9cc9889e2de7a4ab363a48b1f72f81884"
 metafile = true
 
 [[files]]
@@ -131,8 +200,8 @@ hash = "8547d5e3e2c2655e9b815ddf3c3761714abab5054746c3e1124b8782d1d9c92b"
 metafile = true
 
 [[files]]
-file = "mods/YungsBetterWitchHuts-1.21.1-NeoForge-4.1.1.jar.pw.toml"
-hash = "28462daac5add28ef6094195d98b86f9cc9889e2de7a4ab363a48b1f72f81884"
+file = "mods/appleskin-neoforge-mc1.21-3.0.9.jar.pw.toml"
+hash = "e9bcaea8907d4bbf336078b1faae4e8bb70eaeeea1178bc3639ac00672a441db"
 metafile = true
 
 [[files]]
@@ -146,23 +215,8 @@ hash = "eb59a861d29a761b2ac1cf639b4e566f6ff7eeb2c86884a96a4833d292f9d69a"
 metafile = true
 
 [[files]]
-file = "mods/azurelib-neo-1.21.1-3.2.7.jar.pw.toml"
-hash = "bb6d5eeea915a587ab76ebbd6665d517333993936c2d1d5cca82f7ac38c856cd"
-metafile = true
-
-[[files]]
-file = "mods/appleskin-neoforge-mc1.21-3.0.9.jar.pw.toml"
-hash = "e9bcaea8907d4bbf336078b1faae4e8bb70eaeeea1178bc3639ac00672a441db"
-metafile = true
-
-[[files]]
 file = "mods/artifacts-neoforge-13.2.5.jar.pw.toml"
 hash = "a248a018d8f3702c5dcbd753304e879fab3436bb4033354bca16dbc81a6b33cc"
-metafile = true
-
-[[files]]
-file = "mods/backwiththebundle-1.0.0.jar.pw.toml"
-hash = "c6c91f5fa1675ca6079fad3755c092d92a623c92db5f3244f5d7569d3e8b6c58"
 metafile = true
 
 [[files]]
@@ -171,18 +225,18 @@ hash = "760d96300c398e998f18418c0160307b453254204aa8670697b2233c49065088"
 metafile = true
 
 [[files]]
+file = "mods/azurelib-neo-1.21.1-3.2.7.jar.pw.toml"
+hash = "bb6d5eeea915a587ab76ebbd6665d517333993936c2d1d5cca82f7ac38c856cd"
+metafile = true
+
+[[files]]
+file = "mods/backwiththebundle-1.0.0.jar.pw.toml"
+hash = "c6c91f5fa1675ca6079fad3755c092d92a623c92db5f3244f5d7569d3e8b6c58"
+metafile = true
+
+[[files]]
 file = "mods/better-combat-x-cataclysm-spellbooks-compatibility-1.1.jar.pw.toml"
 hash = "91d5936862f7d4c8e16d3edb32dadf2846393e365df5319ac82fbb7c975db30f"
-metafile = true
-
-[[files]]
-file = "mods/bookshelf-neoforge-1.21.1-21.1.81.jar.pw.toml"
-hash = "48a61b4e34e8f76e3d11578316d366618c37cf5afc20a9ecf0ce9d8b4278c98a"
-metafile = true
-
-[[files]]
-file = "mods/bettercombat-neoforge-2.4.0+1.21.1.jar.pw.toml"
-hash = "4d70082c82a0ab399ae4a429092926bb8722d0ead0e10512eb32849a6cb2d494"
 metafile = true
 
 [[files]]
@@ -191,8 +245,18 @@ hash = "ce5eb06b00049d4a4798b3a4bb7aa3499baf1345424eafe5e484f5d36d716d71"
 metafile = true
 
 [[files]]
+file = "mods/bettercombat-neoforge-2.4.0+1.21.1.jar.pw.toml"
+hash = "4d70082c82a0ab399ae4a429092926bb8722d0ead0e10512eb32849a6cb2d494"
+metafile = true
+
+[[files]]
 file = "mods/cataclysm_betterfortresses-1.0.0.jar.pw.toml"
 hash = "ed57d10f14bc0fec5fed7b9643d35f54f2f52feff1b71e43ce8c806f85bfa848"
+metafile = true
+
+[[files]]
+file = "mods/bookshelf-neoforge-1.21.1-21.1.81.jar.pw.toml"
+hash = "48a61b4e34e8f76e3d11578316d366618c37cf5afc20a9ecf0ce9d8b4278c98a"
 metafile = true
 
 [[files]]
@@ -206,6 +270,16 @@ hash = "ab82985bae4ccbf695d4f61c2de084d345c9e8fd4643323cd673307bd2950223"
 metafile = true
 
 [[files]]
+file = "mods/cloth-config-15.0.140-neoforge.jar.pw.toml"
+hash = "7e7ed5d9d35da217ea7b803581ac9e8e908e661030e8e32db7dfc826b5a3b95b"
+metafile = true
+
+[[files]]
+file = "mods/combat_roll-neoforge-2.0.6+1.21.1.jar.pw.toml"
+hash = "0e2b99e1ba7e5e1884d9a2c0675cbccecf5fbf16d21bdf24337f6c86a8fb4335"
+metafile = true
+
+[[files]]
 file = "mods/cataclysm_spellbooks-1.1.15-1.21.jar.pw.toml"
 hash = "28a400aa7c2c497f98bcb06665e8ffb59067af0617a24fc40d6d857b6d67d0fc"
 metafile = true
@@ -216,18 +290,13 @@ hash = "77f7a7d098bea9daad7fc963274f0190d48c0631836390949c0d31e9a0f9c485"
 metafile = true
 
 [[files]]
-file = "mods/cloth-config-15.0.140-neoforge.jar.pw.toml"
-hash = "7e7ed5d9d35da217ea7b803581ac9e8e908e661030e8e32db7dfc826b5a3b95b"
+file = "mods/deeperdarker-neoforge-1.21.1-1.4.1.jar.pw.toml"
+hash = "5def4287a3dd66c50606d63b125f140ab2e3845be0041226c1965f206061b188"
 metafile = true
 
 [[files]]
 file = "mods/darkermagic-1.3.3-1.21.1-ver.b.jar.pw.toml"
 hash = "975715edfe18d762357f3426634d91f5c901107e7e89eeb7efb6050939e856bd"
-metafile = true
-
-[[files]]
-file = "mods/deeperdarker-neoforge-1.21.1-1.4.1.jar.pw.toml"
-hash = "5def4287a3dd66c50606d63b125f140ab2e3845be0041226c1965f206061b188"
 metafile = true
 
 [[files]]
@@ -241,13 +310,13 @@ hash = "591707eb79798dc3b377e7c92dc020a8d5f31fe05216c1e58c8ba2f29a9ebca5"
 metafile = true
 
 [[files]]
-file = "mods/combat_roll-neoforge-2.0.6+1.21.1.jar.pw.toml"
-hash = "0e2b99e1ba7e5e1884d9a2c0675cbccecf5fbf16d21bdf24337f6c86a8fb4335"
+file = "mods/emi_loot-0.7.10+1.21+neoforge.jar.pw.toml"
+hash = "832faec8ee68050190737b566b728f313c07e6534e5620c201cb8474bb33a128"
 metafile = true
 
 [[files]]
-file = "mods/emi_loot-0.7.10+1.21+neoforge.jar.pw.toml"
-hash = "832faec8ee68050190737b566b728f313c07e6534e5620c201cb8474bb33a128"
+file = "mods/extra-mod-integrations-all-neoforge-1.0.3+1.21.1.jar.pw.toml"
+hash = "83baa8ba0d64371c79e1d530a0046eddf1ef559db9751efbdd83734c5643354c"
 metafile = true
 
 [[files]]
@@ -256,8 +325,8 @@ hash = "75fbd4ba9714a2e2d5bab7fd72c4408eeb396d0e132a913c6cae90c44fb75258"
 metafile = true
 
 [[files]]
-file = "mods/extra-mod-integrations-all-neoforge-1.0.3+1.21.1.jar.pw.toml"
-hash = "83baa8ba0d64371c79e1d530a0046eddf1ef559db9751efbdd83734c5643354c"
+file = "mods/ferritecore-7.0.3-neoforge.jar.pw.toml"
+hash = "44838ebd6cb559b6bab9eb9a1574b0dbe84729bb2f3f90eb6f6564aca4ca9914"
 metafile = true
 
 [[files]]
@@ -276,28 +345,13 @@ hash = "e385b9950fd58a9f571b166a07a2f6bcc49d6d7f627823a5adad924f4bc0ce6c"
 metafile = true
 
 [[files]]
-file = "mods/iris-neoforge-1.8.14-beta.1+mc1.21.1.jar.pw.toml"
-hash = "c0e6f59d8b13925f065899f6a027f361becd3e29cca2c9f949b03342ab024ef1"
-metafile = true
-
-[[files]]
 file = "mods/incapacitated-neoforge-1.21.1-2.0.1.jar.pw.toml"
 hash = "c796b0a6bc83b19769d235a0f749dcadc220cc0dd695d62af7174a8d61e9745d"
 metafile = true
 
 [[files]]
-file = "mods/ferritecore-7.0.3-neoforge.jar.pw.toml"
-hash = "44838ebd6cb559b6bab9eb9a1574b0dbe84729bb2f3f90eb6f6564aca4ca9914"
-metafile = true
-
-[[files]]
-file = "mods/jei-1.21.1-neoforge-19.70.0.469.jar.pw.toml"
-hash = "3aa953b6bda9921e6c5d7c7a0a2d3b739ce99f3beee322eca4a0f78a14f3dee5"
-metafile = true
-
-[[files]]
-file = "mods/irons_lib-1.21.1-2.3.0.jar.pw.toml"
-hash = "01ea28465ee91b74910ad25ee52cd07fe83a37b0d0a1f39290d9dc62e37a6bb1"
+file = "mods/iris-neoforge-1.8.14-beta.1+mc1.21.1.jar.pw.toml"
+hash = "c0e6f59d8b13925f065899f6a027f361becd3e29cca2c9f949b03342ab024ef1"
 metafile = true
 
 [[files]]
@@ -306,8 +360,23 @@ hash = "b39fec78e85f9721d8c797583bff26202f9fb360dd1d68a0529e6d7100dcc16f"
 metafile = true
 
 [[files]]
+file = "mods/irons_lib-1.21.1-2.3.0.jar.pw.toml"
+hash = "01ea28465ee91b74910ad25ee52cd07fe83a37b0d0a1f39290d9dc62e37a6bb1"
+metafile = true
+
+[[files]]
+file = "mods/jei-1.21.1-neoforge-19.70.0.469.jar.pw.toml"
+hash = "3aa953b6bda9921e6c5d7c7a0a2d3b739ce99f3beee322eca4a0f78a14f3dee5"
+metafile = true
+
+[[files]]
 file = "mods/irons_spells_js-4.0.3.jar.pw.toml"
 hash = "f7d1aa071cf3a782f83ef8b23908f71579d53dd2318ee5c57387e7014a08d50b"
+metafile = true
+
+[[files]]
+file = "mods/journeymap-neoforge-1.21.1-6.0.9.jar.pw.toml"
+hash = "51b8923456e02fec9df23e9615b97427d2d842d69e111f5d0f59c7bd17110e43"
 metafile = true
 
 [[files]]
@@ -316,8 +385,8 @@ hash = "624815c5ee0b8b1dc2688ed0dab24ed5d7a6f8faca04f9b7cc0b75b6e14f908f"
 metafile = true
 
 [[files]]
-file = "mods/journeymap-neoforge-1.21.1-6.0.9.jar.pw.toml"
-hash = "51b8923456e02fec9df23e9615b97427d2d842d69e111f5d0f59c7bd17110e43"
+file = "mods/krypton_fnp-neoforge-1.21.1-0.2.28.1-1.21.1.jar.pw.toml"
+hash = "8340bb9557ec8968117a9d78dc4ad91653918860b3e03ebfafc47b2fb9c3275c"
 metafile = true
 
 [[files]]
@@ -341,18 +410,8 @@ hash = "6ff356e547b9265e8e7efb3e723b5ddbcf414d2c04c1edbf307b6aa092b03799"
 metafile = true
 
 [[files]]
-file = "mods/krypton_fnp-neoforge-1.21.1-0.2.28.1-1.21.1.jar.pw.toml"
-hash = "8340bb9557ec8968117a9d78dc4ad91653918860b3e03ebfafc47b2fb9c3275c"
-metafile = true
-
-[[files]]
 file = "mods/lithium-neoforge-0.15.4+mc1.21.1.jar.pw.toml"
 hash = "4125041c18a722a9cf8b4a4fa480727ca8cacd8c072178fa72db5d86c9f3857f"
-metafile = true
-
-[[files]]
-file = "mods/lithostitched-1.8.1-neoforge-21.1.jar.pw.toml"
-hash = "e96a80b78151be9c213f609a43ee02232764a09d23076e87dee8e736245d5103"
 metafile = true
 
 [[files]]
@@ -361,13 +420,23 @@ hash = "b4fcc2a8569e2ed4da2a09810a780493a8687c77c0d5c67bb5469daa4b8065f3"
 metafile = true
 
 [[files]]
-file = "mods/plasmovoice-neoforge-1.21.1-2.2.0-beta.2.jar.pw.toml"
-hash = "9f4440f08a7e63c9763a8da8378ba9cca60731abb584ca9eae56f38c01c78616"
+file = "mods/lithostitched-1.8.1-neoforge-21.1.jar.pw.toml"
+hash = "e96a80b78151be9c213f609a43ee02232764a09d23076e87dee8e736245d5103"
+metafile = true
+
+[[files]]
+file = "mods/parry-2.0.0.jar.pw.toml"
+hash = "eae727c3bb1b070487c0ff2892e629fc73ca50ef4e10dc2db15d8ee142d5ba74"
 metafile = true
 
 [[files]]
 file = "mods/modernfix-neoforge-5.27.27+mc1.21.1.jar.pw.toml"
 hash = "09d7f9e3f7a211e72f963dbdc22aa77e800787005627e9cec87e952e86703f02"
+metafile = true
+
+[[files]]
+file = "mods/plasmovoice-neoforge-1.21.1-2.2.0-beta.2.jar.pw.toml"
+hash = "9f4440f08a7e63c9763a8da8378ba9cca60731abb584ca9eae56f38c01c78616"
 metafile = true
 
 [[files]]
@@ -396,8 +465,8 @@ hash = "7d30dc6ad7330c5d2f4f5c7035f892b625fb4d9c035b661497504352cbc11132"
 metafile = true
 
 [[files]]
-file = "mods/rhino-2101.2.8-build.91.jar.pw.toml"
-hash = "f40eadf4005b1bf39dbdbbe4bfc484190e26a23ed0c6fcbdeae7a2c8d2bef383"
+file = "mods/pv-addon-soundphysics-1.1.2.jar.pw.toml"
+hash = "e81d1fb61474f3533eb149998296fb23ca2e73867452952a5e46400a3ee1fdeb"
 metafile = true
 
 [[files]]
@@ -406,18 +475,13 @@ hash = "188b5efed84d6b89867cf82b389798788129a95c4f0d81003d90a173fd91f552"
 metafile = true
 
 [[files]]
-file = "mods/pv-addon-soundphysics-1.1.2.jar.pw.toml"
-hash = "e81d1fb61474f3533eb149998296fb23ca2e73867452952a5e46400a3ee1fdeb"
-metafile = true
-
-[[files]]
 file = "mods/sophisticated_jei_index-1.2.4+1.21.1.jar.pw.toml"
 hash = "2166b981f0912ab40708f0774d91b41c7bd206e6304f969813e143815f587422"
 metafile = true
 
 [[files]]
-file = "mods/shieldnparry-1.2.A.jar.pw.toml"
-hash = "ef31aede7aa1502ad6ff79cbbdfc056f10fb624833b13cb7a9af02194abde19c"
+file = "mods/rhino-2101.2.8-build.91.jar.pw.toml"
+hash = "f40eadf4005b1bf39dbdbbe4bfc484190e26a23ed0c6fcbdeae7a2c8d2bef383"
 metafile = true
 
 [[files]]
@@ -441,86 +505,46 @@ hash = "2aa1bee2bdba08876ae188f1752b5f04be64c8146a5b8c1ef5409b1c98ffc7d2"
 metafile = true
 
 [[files]]
-file = "mods/yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar.pw.toml"
-hash = "142d8fe3c8c2bc9a476652216919ac91f97f794bdfce237dc78abf5aedbb9b34"
-metafile = true
-
-[[files]]
 file = "mods/sound-physics-remastered-neoforge-1.21.1-1.5.2.jar.pw.toml"
 hash = "8330d32304afa42696fb426f5b25558624d06e516c06b7629c52fad6576f6cb4"
 metafile = true
 
 [[files]]
-file = "config/bosslikeenderdragon.json5"
-hash = "5e28e4599fec746c1426bfcdbaf8f7d430bd0ce16249539b13eaadd22de4e743"
+file = "mods/yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar.pw.toml"
+hash = "142d8fe3c8c2bc9a476652216919ac91f97f794bdfce237dc78abf5aedbb9b34"
+metafile = true
 
 [[files]]
-file = "config/healingcontrol-server.toml"
-hash = "307210754944abaefd96e3a9a76d4ab1228f308263a66276cf7cc5610c5c2cfb"
+file = "config/apotheosis/apothic_attributes.cfg"
+hash = "a7db46cbdf2b9327a6414ca03fbe92879af3be8768d7b5dc102cf70b903bc143"
 
 [[files]]
-file = "config/incapacitated-client.toml"
-hash = "0fad4f9a4bbcfcc00cf052144254b3ff9d1a77bf846f754b0f64b910765ff43c"
+file = "config/apotheosis/apothic_enchanting.cfg"
+hash = "7c1b447b5b455b11d123cb3c1e12cea993decd6a350e84357f6a48ab5697d39e"
 
 [[files]]
-file = "config/irons_spellbooks-server.toml"
-hash = "3d043b1fd85cd2553539b28b2b378bc1a60a044219092514dcc2d1c19ad2c4df"
+file = "config/apotheosis/enchantments.cfg"
+hash = "0f5f2f3612c1b66a4da8546e6eef2b558aaeffc1eae41b3890ca751290c3d42a"
 
 [[files]]
-file = "config/incapacitated.json"
-hash = "174c1e5b3ab5ac24546857a3cfdc8ae62ae77581320fdb18e1b2932a6e275b20"
+file = "config/bettercombat/server.json5"
+hash = "a20126eb8866027c442af7a16cbe2dcf98f3b822b46112adb357704ec1138957"
 
 [[files]]
-file = "config/journeymap-server.toml"
-hash = "6e912ff84da0c3a1c8955954ba79baedaef3e64d2ea81f041484581a4928d173"
+file = "config/combat_roll/server.json5"
+hash = "9031ef985d01301bda9d4d5d0a6acc3791f746699301ea81fc86c2130eaec496"
 
 [[files]]
-file = "config/kubeloader-common.toml"
-hash = "0ed14aa6206628cb212a011e0f6fc57739b90b0ce35e9f890c944810a3565f07"
-
-[[files]]
-file = "config/pocket_dimension-common.toml"
-hash = "6a5b0ee834c33f35dd724a438c093bbba250cd717266c11eb69f926793736287"
-
-[[files]]
-file = "config/shieldnparry-server.toml"
-hash = "d63fdf7b5070bcded35e64e8cea6968f9af00f72716f90b35c6a9fee0b703235"
-
-[[files]]
-file = "config/sophisticatedbackpacks-common.toml"
-hash = "390cb983090cdc5ba9013c0551fcde8ecf579040f970e33de5ecfc500841cb7f"
-
-[[files]]
-file = "config/sophisticatedbackpacks-server.toml"
-hash = "c278fed515160410938dc180193852fe42ce833cd8f848e0a040e7d5cbd24405"
-
-[[files]]
-file = "config/sophisticated_jei_index-common.toml"
-hash = "093d1564cb4bb1318e31a7c1ecdde0bda00ff2d463aa1c7e9f9f7b0dd5a325f6"
-
-[[files]]
-file = "config/sophisticatedcore-common.toml"
-hash = "5e1de2718a75674bf84cd797cf7a6b33fb73b6f11944d3de503250e08c18ef2e"
-
-[[files]]
-file = "config/sophisticatedstorage-common.toml"
-hash = "0c721ecf8a9a6fba8402b7ce73bf8580acdd078e9ac9c3b37c42245ca6d8c4b0"
-
-[[files]]
-file = "config/terralith.json"
-hash = "cb8a5d8613fdcc2316654d573c1c06220b5db35802c8837f2dd4a11f1767bd4a"
-
-[[files]]
-file = "config/sophisticatedstorage-server.toml"
-hash = "5e53d47f52fc2dc7bae4dc62be892455b02c5d3c7ead60ea97c84afa2b9e5f8f"
-
-[[files]]
-file = "kubejs/client_scripts/out_of_combat_healing_flash.ts"
-hash = "3dd572846b0bebdab90b798f0d9e54f84a415fccac7a9f03e07540e90667ab59"
+file = "config/irons_spellbooks_spell_config/global_config.json"
+hash = "8eb95bcbc154530931e15fc418c8b1fe991095671409552099ea1aa596999ede"
 
 [[files]]
 file = "kubejs/client_scripts/bundle_crafting_tooltip.ts"
 hash = "ff70d79606a7c2764469a7843b0023158d1c43d9f43d6f120ede0f0477fe3c01"
+
+[[files]]
+file = "kubejs/client_scripts/out_of_combat_healing_flash.ts"
+hash = "3dd572846b0bebdab90b798f0d9e54f84a415fccac7a9f03e07540e90667ab59"
 
 [[files]]
 file = "kubejs/config/common.json"
@@ -535,52 +559,28 @@ file = "kubejs/server_scripts/change_backpack_recipe.ts"
 hash = "3eb0d2fa9217c9f338b9f34171ea3e775e224866899519e4958e7521d8b4599d"
 
 [[files]]
-file = "kubejs/server_scripts/change_rift_tablet_recipe.ts"
-hash = "14c5bf9f1fe4d184c380c454c9f3248810ae445b894cb3d9e768a1d9e4349242"
-
-[[files]]
 file = "kubejs/server_scripts/dragon_attributes.ts"
 hash = "c128acd9d1a69bf86227720e07858d2743ffa260d2bed3e1242d778a802051ad"
-
-[[files]]
-file = "kubejs/server_scripts/ender_golem_buff.ts"
-hash = "c9b1461b4190b8ee3d123c4a2b2c31d31f18b4d8faee71e54590c018b58532d6"
 
 [[files]]
 file = "kubejs/server_scripts/disable_miners_fervor.ts"
 hash = "20cc1266ecdba53a5f73b7da77c52eb051b15dbd1c72366847394a6abeed8443"
 
 [[files]]
-file = "kubejs/server_scripts/out_of_combat_healing.ts"
-hash = "c9a6743aff8f22afa7b171b91aceefc84bf1e97ea0a7ab84becbea7afbfe8649"
+file = "kubejs/server_scripts/ender_golem_buff.ts"
+hash = "c9b1461b4190b8ee3d123c4a2b2c31d31f18b4d8faee71e54590c018b58532d6"
 
 [[files]]
 file = "kubejs/server_scripts/ender_guardian_buff.ts"
 hash = "aca99982bbb04f56c74a4d7ebe73421c9948203cb9a31f9c8973388b32b84ab9"
 
 [[files]]
-file = "config/apotheosis/apothic_attributes.cfg"
-hash = "a7db46cbdf2b9327a6414ca03fbe92879af3be8768d7b5dc102cf70b903bc143"
+file = "kubejs/server_scripts/out_of_combat_healing.ts"
+hash = "c9a6743aff8f22afa7b171b91aceefc84bf1e97ea0a7ab84becbea7afbfe8649"
 
 [[files]]
-file = "config/apotheosis/enchantments.cfg"
-hash = "0f5f2f3612c1b66a4da8546e6eef2b558aaeffc1eae41b3890ca751290c3d42a"
-
-[[files]]
-file = "config/apotheosis/apothic_enchanting.cfg"
-hash = "7c1b447b5b455b11d123cb3c1e12cea993decd6a350e84357f6a48ab5697d39e"
-
-[[files]]
-file = "config/bettercombat/server.json5"
-hash = "a20126eb8866027c442af7a16cbe2dcf98f3b822b46112adb357704ec1138957"
-
-[[files]]
-file = "config/irons_spellbooks_spell_config/global_config.json"
-hash = "8eb95bcbc154530931e15fc418c8b1fe991095671409552099ea1aa596999ede"
-
-[[files]]
-file = "config/combat_roll/server.json5"
-hash = "9031ef985d01301bda9d4d5d0a6acc3791f746699301ea81fc86c2130eaec496"
+file = "kubejs/server_scripts/change_rift_tablet_recipe.ts"
+hash = "14c5bf9f1fe4d184c380c454c9f3248810ae445b894cb3d9e768a1d9e4349242"
 
 [[files]]
 file = "config/irons_spellbooks_spell_config/irons_spellbooks/pocket_dimension.json"
