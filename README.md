@@ -28,6 +28,7 @@ the repository is safe to import into a launcher. For versions safe to import, c
 - Deeper and Darker
 - Enhanced Celestials 2: Core
 - Enhanced Celestials 2: Default Lunar Events
+- Farmer's Delight
 - Geophilic
 - Incapacitated
 - Iron's Spells 'n Spellbooks
