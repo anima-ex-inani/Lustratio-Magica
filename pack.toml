@@ -7,7 +7,7 @@ version = "0.1.0-alpha.2"
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "2ffc49db010bc540d6a7b83e364ed0b36e55eaa8c7f223bcf7339f5951b8086d"
+hash = "5c74b07da79574b8817d18f5619123936e4b8e8a86ffed13d494a684629dc885"
 
 [versions]
 minecraft = "1.21.1"

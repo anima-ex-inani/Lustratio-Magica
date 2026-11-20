@@ -34,6 +34,7 @@ the repository is safe to import into a launcher. For versions safe to import, c
 - KubeJS
 - KubeLoader
 - L_Ender's Cataclysm
+- Lootr
 - Natural Healing Control
 - Nullscape
 - Plasmo Voice

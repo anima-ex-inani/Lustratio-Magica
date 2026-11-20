@@ -1,0 +1,12 @@
+name = "fairshare-neoforge-1.21.1-0.1.3"
+filename = "fairshare-neoforge-1.21.1-0.1.3.jar"
+side = "both"
+
+[download]
+url = "https://edge.forgecdn.net/files/9409/601/fairshare-neoforge-1.21.1-0.1.3.jar"
+hash-format = "sha1"
+hash = "9d4d3aea0239ced4f4a519134a342b8326137b39"
+
+[update.curseforge]
+project-id = 1772310
+file-id = 9409601
