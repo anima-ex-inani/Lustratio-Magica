@@ -86,3 +86,7 @@ the repository is safe to import into a launcher. For versions safe to import, c
 - Natural regeneration was brought back to its pre-1.9 levels.
 - When out of combat (i.e. not taking or not dealing any damage for 15 seconds), you regenerate
   health rapidly without consuming hunger. This can stack with Regeneration.
+- Armor does not degrade upon taking damage. However, upon death, it will lose 20% of its
+  durability.
+- Invulnerability upon taking damage is shortened. Certain damage types which would lead to an instant
+  death without i-frames are exempt from this change.
