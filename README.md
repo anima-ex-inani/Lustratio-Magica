@@ -6,10 +6,10 @@ Still undergoing heavy development.
 
 ## Repository Disclaimer
 
-While the repository is structured like a Packwiz modpack, there is no guarantee that any state of the repository is
-safe to import into a launcher. For versions safe to import, check the
-[Releases tab](https://gitlab.com/anima-ex-inani/lustratio-magica/-/releases) for Modrinth `.mrpack`, CurseForge `.zip`
-and Packwiz `.zip` versions of the modpack.
+While the repository is structured like a Packwiz modpack, there is no guarantee that any state of
+the repository is safe to import into a launcher. For versions safe to import, check the
+[Releases tab](https://gitlab.com/anima-ex-inani/lustratio-magica/-/releases) for Modrinth
+`.mrpack`, CurseForge `.zip` and Packwiz `.zip` versions of the modpack.
 
 ## Modlist
 
@@ -29,13 +29,16 @@ and Packwiz `.zip` versions of the modpack.
 - Enhanced Celestials 2: Core
 - Enhanced Celestials 2: Default Lunar Events
 - Geophilic
+- Incapacitated
 - Iron's Spells 'n Spellbooks
 - KubeJS
+- KubeLoader
 - L_Ender's Cataclysm
+- Natural Healing Control
 - Nullscape
-- Peaceful Harvest and Blue Moons 2 - Replace
 - Plasmo Voice
-- Shield n Parry
+- Parry It!
+- Riftbound
 - Sophisticated Backpacks
 - Sophisticated Storage
 - Sound Physics Remastered
@@ -70,9 +73,15 @@ and Packwiz `.zip` versions of the modpack.
   and Apothic Attributes.
 - Backpacks have been made much smaller. In accordance, their crafting recipe has been cheapened and
   the Tank Upgrade now gains more capacity per removed slot.
-- Chests have been made smaller.
+- Sophisticated Storage upgraded chests and barrels have been made smaller.
 - Furnace, Smoking, and Blasting upgrades operate slower than their block counterparts. They still
   operate at the same efficiency.
-- A successful parry negates more damage. In accordance, the parry window has been made smaller and
-  the parry cooldown has been increased.
+- The parry window has been increased to compensate for ping in multiplayer scenarios.
 - Some enchantments from Apothic Enchanting have been disabled.
+- You can take damage while incapacitated. Losing all your health while incapacitated kills you
+  immediately.
+  - You gain Resistance IV (80% damage reduction) while incapacitated.
+- Getting revived only brings you back to 2 HP and gives Absorption II for 10 seconds.
+- Natural regeneration was brought back to its pre-1.9 levels.
+- When out of combat (i.e. not taking or not dealing any damage for 15 seconds), you regenerate
+  health rapidly without consuming hunger. This can stack with Regeneration.
