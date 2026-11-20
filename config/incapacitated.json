@@ -1,6 +1,6 @@
 {
   "info": "For documentation on what each item does, see the readme file on github: https://github.com/CartoonishVillain/Incapacitated",
-  "merciful": 1,
+  "merciful": 0,
   "canBreakOrInteractWithBlocks": false,
   "canJumpWhileDown": false,
   "hunter": 0,
@@ -10,7 +10,7 @@
   "unlimitedDowns": true,
   "downLogging": false,
   "reviveMessage": true,
-  "downTicks": 2400,
+  "downTicks": 1200,
   "reviveTicks": 120,
   "downCounter": 3,
   "someInstantKills": true,
