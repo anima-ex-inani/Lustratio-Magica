@@ -41,6 +41,8 @@ the repository is safe to import into a launcher. For versions safe to import, c
 - Plasmo Voice
 - Parry It!
 - Riftbound
+- Simply Bows
+- Simply Swords
 - Sophisticated Backpacks
 - Sophisticated Storage
 - Sound Physics Remastered
@@ -65,6 +67,7 @@ the repository is safe to import into a launcher. For versions safe to import, c
 - Deeper and Darker: Spellbooks
 - Iron's Spellbooks KubeJS
 - KubeJS Curios
+- Simply Swords: Cataclysm
 - Terraphilic
 
 ## Rebalance Notes
