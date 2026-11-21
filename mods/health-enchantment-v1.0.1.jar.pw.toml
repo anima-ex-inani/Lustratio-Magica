@@ -1,0 +1,12 @@
+name = "health-enchantment-v1.0.1"
+filename = "health-enchantment-v1.0.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/kgvL4ffX/versions/8bSGfZOY/health-enchantment-v1.0.1.jar"
+hash-format = "sha512"
+hash = "4af9dbd987280cf3c870bdd8f0367c8e4746402600bf2b444a80eba1db7e126418cf0ef28755af06ef52a69268ddb8b4dea1842b519877b79ce689d5c9c0cd9b"
+
+[update.modrinth]
+mod-id = "kgvL4ffX"
+version = "8bSGfZOY"
