@@ -82,7 +82,9 @@ the repository is safe to import into a launcher. For versions safe to import, c
 - Furnace, Smoking, and Blasting upgrades operate slower than their block counterparts. They still
   operate at the same efficiency.
 - The parry window has been increased to compensate for ping in multiplayer scenarios.
-- Some enchantments from Apothic Enchanting have been disabled.
+- Enchantment levels from Apothic Enchanting have been rebalanced. Some were made completely
+  unobtainable.
+  - Notable enchantments include Mending and Combat Rolls enchantments, among others.
 - You can take damage while incapacitated. Losing all your health while incapacitated kills you
   immediately.
   - You gain Resistance IV (80% damage reduction) while incapacitated.
