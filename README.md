@@ -26,8 +26,6 @@ the repository is safe to import into a launcher. For versions safe to import, c
 - Bosslike Ender Dragon
 - Combat Roll
 - Deeper and Darker
-- Enhanced Celestials 2: Core
-- Enhanced Celestials 2: Default Lunar Events
 - Farmer's Delight
 - Geophilic
 - Incapacitated
@@ -63,7 +61,6 @@ the repository is safe to import into a launcher. For versions safe to import, c
 - Cataclysm of Chaos
 - Cataclysm x YUNG's Better Nether Fortresses
 - Cataclysm: Spellbooks
-- Chaos Moon 2
 - Deeper and Darker: Spellbooks
 - Iron's Spellbooks KubeJS
 - KubeJS Curios
