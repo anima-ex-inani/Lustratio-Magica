@@ -98,3 +98,12 @@ These notes are relative to the default configurations of the core mods.
   durability.
 -   Invulnerability windows are handled per player. Multiple players attacking the same entity will
     no longer have the weaker attack get absorbed.
+
+## Resource Packs
+
+*All of these are marked as optional in the modpack.*
+
+-   Sparkles
+    -   Included as an enhancement to Incendium.
+    -   **Enabling this resource pack will require Entity Texture Features and Entity Model**
+        **Features.** Both are included in the modpack as an optional client-only mod.
