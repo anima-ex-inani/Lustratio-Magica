@@ -89,5 +89,3 @@ the repository is safe to import into a launcher. For versions safe to import, c
   health rapidly without consuming hunger. This can stack with Regeneration.
 - Armor does not degrade upon taking damage. However, upon death, it will lose 20% of its
   durability.
-- Invulnerability upon taking damage is shortened. Certain damage types which would lead to an instant
-  death without i-frames are exempt from this change.
