@@ -17,75 +17,75 @@ the repository is safe to import into a launcher. For versions safe to import, c
 
 ### Core Mods
 
-- Apothic Attributes
-- Apothic Enchanting
-- Artifacts
-- Back with the Bundle
-- Better Combat
-- Bosslike Ender Dragon
-- Combat Roll
-- Deeper and Darker
-- Farmer's Delight
-- Geophilic
-- Incapacitated
-- Iron's Spells 'n Spellbooks
-- KubeJS
-- KubeLoader
-- L_Ender's Cataclysm
-- Lootr
-- Natural Healing Control
-- Nullscape
-- Plasmo Voice
-- Parry It!
-- Riftbound
-- Simply Bows
-- Simply Swords
-- Sophisticated Backpacks
-- Sophisticated Storage
-- Sound Physics Remastered
-- Terralith
-- YUNG's Better Caves
-- YUNG's Better Desert Temples
-- YUNG's Better Dungeons
-- YUNG's Better Jungle Temples
-- YUNG's Better Mineshafts
-- YUNG's Better Nether Fortresses
-- YUNG's Better Strongholds
-- YUNG's Better Witch Huts
-- YUNG's Extras
+-   Apothic Attributes
+-   Apothic Enchanting
+-   Artifacts
+-   Back with the Bundle
+-   Better Combat
+-   Bosslike Ender Dragon
+-   Combat Roll
+-   Deeper and Darker
+-   Farmer's Delight
+-   Geophilic
+-   Incapacitated
+-   Iron's Spells 'n Spellbooks
+-   KubeJS
+-   KubeLoader
+-   L_Ender's Cataclysm
+-   Lootr
+-   Natural Healing Control
+-   Nullscape
+-   Plasmo Voice
+-   Parry It!
+-   Riftbound
+-   Simply Bows
+-   Simply Swords
+-   Sophisticated Backpacks
+-   Sophisticated Storage
+-   Sound Physics Remastered
+-   Terralith
+-   YUNG's Better Caves
+-   YUNG's Better Desert Temples
+-   YUNG's Better Dungeons
+-   YUNG's Better Jungle Temples
+-   YUNG's Better Mineshafts
+-   YUNG's Better Nether Fortresses
+-   YUNG's Better Strongholds
+-   YUNG's Better Witch Huts
+-   YUNG's Extras
 
 ### Bridge Mods
 
-- Better Combat x Cataclysm Spellbooks Compatibility
-- Cataclysm x YUNG's Better Nether Fortresses
-- Cataclysm: Spellbooks
-- Deeper and Darker: Spellbooks
-- Iron's Spellbooks KubeJS
-- KubeJS Curios
-- Simply Swords: Cataclysm
-- Terraphilic
+-   Better Combat x Cataclysm Spellbooks Compatibility
+-   Cataclysm x YUNG's Better Nether Fortresses
+-   Cataclysm: Spellbooks
+-   Deeper and Darker: Spellbooks
+-   Iron's Spellbooks KubeJS
+-   KubeJS Curios
+-   Simply Swords: Cataclysm
+-   Terraphilic
 
 ## Rebalance Notes
 
 *Note: This list is non-exhaustive.*
 
-- The Ender Dragon has been made quite a bit harder with help from Bosslike Ender Dragon, KubeJS,
+-   The Ender Dragon has been made quite a bit harder with help from Bosslike Ender Dragon, KubeJS,
   and Apothic Attributes.
-- Backpacks have been made much smaller. In accordance, their crafting recipe has been cheapened and
+-   Backpacks have been made much smaller. In accordance, their crafting recipe has been cheapened and
   the Tank Upgrade now gains more capacity per removed slot.
-- Sophisticated Storage upgraded chests and barrels have been made smaller.
-- Furnace, Smoking, and Blasting upgrades operate slower than their block counterparts. They still
+-   Sophisticated Storage upgraded chests and barrels have been made smaller.
+-   Furnace, Smoking, and Blasting upgrades operate slower than their block counterparts. They still
   operate at the same efficiency.
-- The parry window has been increased to compensate for ping in multiplayer scenarios.
-- Enchantment levels from Apothic Enchanting have been rebalanced. Some were made completely
+-   The parry window has been increased to compensate for ping in multiplayer scenarios.
+-   Enchantment levels from Apothic Enchanting have been rebalanced. Some were made completely
   unobtainable.
-  - Notable enchantments include Mending and Combat Rolls enchantments, among others.
-- You can take damage while incapacitated. Losing all your health while incapacitated kills you
+    -   Notable enchantments include Mending and Combat Rolls enchantments, among others.
+-   You can take damage while incapacitated. Losing all your health while incapacitated kills you
   immediately.
-  - You gain Resistance IV (80% damage reduction) while incapacitated.
-- Getting revived only brings you back to 2 HP and gives Absorption II for 10 seconds.
-- Natural regeneration was brought back to its pre-1.9 levels.
-- When out of combat (i.e. not taking or not dealing any damage for 15 seconds), you regenerate
+    -   You gain Resistance IV (80% damage reduction) while incapacitated.
+-   Getting revived only brings you back to 2 HP and gives Absorption II for 10 seconds.
+-   Natural regeneration was brought back to its pre-1.9 levels.
+-   When out of combat (i.e. not taking or not dealing any damage for 15 seconds), you regenerate
   health rapidly without consuming hunger. This can stack with Regeneration.
-- Armor does not degrade upon taking damage. However, upon death, it will lose 20% of its
+-   Armor does not degrade upon taking damage. However, upon death, it will lose 20% of its
   durability.
