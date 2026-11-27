@@ -72,6 +72,10 @@ ServerEvents.modifyRecipeResult(MODIFY_RECIPE_ENSURE_BUNDLE_EMPTY, (event) => {
     ));
 
     if (!bundleContents.isEmpty()) {
-        event.item = ItemStack.EMPTY;
+        // @ts-expect-error ProbeJS does not expose $ItemStack as extending $Object
+        return event.success(ItemStack.EMPTY);
     }
+
+    // @ts-expect-error ProbeJS does not expose $ItemStack as extending $Object
+    return event.success(event.item);
 })
