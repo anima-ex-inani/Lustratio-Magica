@@ -1,0 +1,12 @@
+name = "sollib-neo-1.21.1-2.1"
+filename = "sollib-neo-1.21.1-2.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/EqvAy5kA/versions/y0IrNxfl/sollib-neo-1.21.1-2.1.jar"
+hash-format = "sha512"
+hash = "21008163d34cd47829be12e87bb6a38faae70bbdf68918f4321619ed535450290ac66b19e6b69f69497ff7f1b4fa4fa8365208755538b0925ab7d27d27082550"
+
+[update.modrinth]
+mod-id = "EqvAy5kA"
+version = "y0IrNxfl"

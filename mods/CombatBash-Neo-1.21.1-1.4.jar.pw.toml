@@ -1,0 +1,12 @@
+name = "CombatBash-Neo-1.21.1-1.4"
+filename = "CombatBash-Neo-1.21.1-1.4.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/eYOJnfc4/versions/yKdyI17v/CombatBash-Neo-1.21.1-1.4.jar"
+hash-format = "sha512"
+hash = "80ea941fd5f53f4d9b83ef3a24a60f7525b2949788a6cc41cfbee051f798b30ab63e31519733033373cca17a4b3217525f09d8c53bd6dd6a4374291c6ae32126"
+
+[update.modrinth]
+mod-id = "eYOJnfc4"
+version = "yKdyI17v"
