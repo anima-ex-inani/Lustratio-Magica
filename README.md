@@ -22,7 +22,6 @@ the repository is safe to import into a launcher. For versions safe to import, c
 - Artifacts
 - Back with the Bundle
 - Better Combat
-- Born In Chaos
 - Bosslike Ender Dragon
 - Combat Roll
 - Deeper and Darker
@@ -58,7 +57,6 @@ the repository is safe to import into a launcher. For versions safe to import, c
 ### Bridge Mods
 
 - Better Combat x Cataclysm Spellbooks Compatibility
-- Cataclysm of Chaos
 - Cataclysm x YUNG's Better Nether Fortresses
 - Cataclysm: Spellbooks
 - Deeper and Darker: Spellbooks
