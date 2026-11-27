@@ -67,6 +67,8 @@ the repository is safe to import into a launcher. For versions safe to import, c
 
 ## Rebalance Notes
 
+These notes are relative to the default configurations of the core mods.
+
 *Note: This list is non-exhaustive.*
 
 -   The Ender Dragon has been made quite a bit harder with help from Bosslike Ender Dragon, KubeJS,
@@ -75,7 +77,7 @@ the repository is safe to import into a launcher. For versions safe to import, c
   the Tank Upgrade now gains more capacity per removed slot.
 -   Sophisticated Storage upgraded chests and barrels have been made smaller.
 -   Furnace, Smoking, and Blasting upgrades operate slower than their block counterparts. They still
-  operate at the same efficiency.
+  operate at the same efficiency (i.e.: each fuel smelts the same number of items).
 -   The parry window has been increased to compensate for ping in multiplayer scenarios.
 -   Enchantment levels from Apothic Enchanting have been rebalanced. Some were made completely
   unobtainable.
@@ -83,7 +85,8 @@ the repository is safe to import into a launcher. For versions safe to import, c
 -   You can take damage while incapacitated. Losing all your health while incapacitated kills you
   immediately.
     -   You gain Resistance IV (80% damage reduction) while incapacitated.
--   Getting revived only brings you back to 2 HP and gives Absorption II for 10 seconds.
+-   Getting revived only brings you back to 2 HP and gives Absorption II (i.e.: 8 temporary HP) for
+    10 seconds.
 -   Natural regeneration was brought back to its pre-1.9 levels.
 -   When out of combat (i.e. not taking or not dealing any damage for 15 seconds), you regenerate
   health rapidly without consuming hunger. This can stack with Regeneration.
