@@ -1,0 +1,12 @@
+name = "bettertrailruins-1.0.0-neoforge-1.21.1"
+filename = "bettertrailruins-1.0.0-neoforge-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://edge.forgecdn.net/files/9609/176/bettertrailruins-1.0.0-neoforge-1.21.1.jar"
+hash-format = "sha1"
+hash = "bd33eba877612ce2187855d625f4c93024ec5adc"
+
+[update.curseforge]
+project-id = 1726654
+file-id = 9609176

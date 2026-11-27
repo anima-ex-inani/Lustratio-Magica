@@ -22,9 +22,11 @@ the repository is safe to import into a launcher. For versions safe to import, c
 -   Artifacts
 -   Back with the Bundle
 -   Better Combat
+-   Better Trail Ruins
 -   Bosslike Ender Dragon
 -   Combat Roll
 -   Deeper and Darker
+-   Explorify
 -   Farmer's Delight
 -   Geophilic
 -   Incapacitated
@@ -43,6 +45,8 @@ the repository is safe to import into a launcher. For versions safe to import, c
 -   Sophisticated Backpacks
 -   Sophisticated Storage
 -   Sound Physics Remastered
+-   Structory (added as a datapack through KubeJS)
+-   Structory: Towers (added as a datapack through KubeJS)
 -   Terralith
 -   YUNG's Better Caves
 -   YUNG's Better Desert Temples
