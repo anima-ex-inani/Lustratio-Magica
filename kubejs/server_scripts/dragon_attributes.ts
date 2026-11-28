@@ -74,7 +74,7 @@ import type { $EnderDragon } from "@package/net/minecraft/world/entity/boss/ende
         let damage = event.getDamage();
 
         // @ts-expect-error ProbeJS does not mark $TagKey<$DamageType> as a valid type for $TagKey_<$DamageType>
-        if (damage <= 0.0 || !source.is(DamageTypeTags.BYPASSES_ARMOR)) {
+        if (damage <= 0.0 || source.is(DamageTypeTags.BYPASSES_ARMOR)) {
             return;
         }
 
