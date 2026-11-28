@@ -1,5 +1,7 @@
-ServerEvents.recipes(event => {
-    event.remove({ output: 'riftbound:rift_tablet' });
+(() => {
+    ServerEvents.recipes(event => {
+        event.remove({ output: 'riftbound:rift_tablet' });
 
-    // TODO: Insert actual recipe.
-});
+        // TODO: Insert actual recipe.
+    });
+})();
