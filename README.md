@@ -51,6 +51,7 @@ the repository is safe to import into a launcher. For versions safe to import, c
 -   Structory (added as a datapack through KubeJS)
 -   Structory: Towers (added as a datapack through KubeJS)
 -   Terralith
+-   Wither: Reincarnated
 -   YUNG's Better Caves
 -   YUNG's Better Desert Temples
 -   YUNG's Better Dungeons
@@ -85,6 +86,8 @@ These notes are relative to the default configurations of the core mods.
 
 -   The Ender Dragon has been made quite a bit harder with help from Bosslike Ender Dragon, KubeJS,
     and Apothic Attributes.
+-   The Wither has been made considerably harder with help from Wither: Reincarnated, KubeJS, and
+    Apothic Attributes.
 -   Backpacks have been made much smaller. In accordance, their crafting recipe has been cheapened and
     the Tank Upgrade now gains more capacity per removed slot.
 -   Sophisticated Storage upgraded chests and barrels have been made smaller.
