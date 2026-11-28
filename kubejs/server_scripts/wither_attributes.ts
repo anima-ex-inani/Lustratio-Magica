@@ -22,6 +22,11 @@ import type { $WitherBoss } from "@package/net/minecraft/world/entity/boss/withe
             armorAttribute.setBaseValue(0.0);
         }
 
+        const spellResistAttribute = wither.getAttribute('irons_spellbooks:spell_resist');
+        if (spellResistAttribute) {
+            spellResistAttribute.setBaseValue(1.5);
+        }
+
         const protShredAttribute = wither.getAttribute('apothic_attributes:prot_shred');
         if (protShredAttribute) {
             protShredAttribute.setBaseValue(0.6);
