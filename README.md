@@ -30,6 +30,7 @@ the repository is safe to import into a launcher. For versions safe to import, c
 -   Farmer's Delight
 -   Geophilic
 -   Incapacitated
+-   Incendium
 -   Iron's Spells 'n Spellbooks
 -   KubeJS
 -   KubeLoader
