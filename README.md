@@ -41,6 +41,8 @@ the repository is safe to import into a launcher. For versions safe to import, c
 -   Plasmo Voice
 -   Parry It!
 -   Riftbound
+    -   *Note: The Rift Tablet is currently uncraftable as I am still looking for a way to gate*
+        *its recipe in a way that fits the modpack's vision.*
 -   Simply Bows
 -   Simply Swords
 -   Sophisticated Backpacks
