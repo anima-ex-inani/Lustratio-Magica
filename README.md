@@ -74,6 +74,11 @@ the repository is safe to import into a launcher. For versions safe to import, c
 
 ## Rebalance Notes
 
+This modpack's balance is focused around 3-player groups, though solo and larger groups aren't
+entirely neglected. If you feel like something should be tuned differently,
+[raise an issue](https://gitlab.com/anima-ex-inani/lustratio-magica/-/work_items) about it so I
+can properly evaluate it.
+
 These notes are relative to the default configurations of the core mods.
 
 *Note: This list is non-exhaustive.*
