@@ -41,30 +41,26 @@ import type { $EnderDragon } from "@package/net/minecraft/world/entity/boss/ende
         // letting them deal more damage is a tradeoff for their reduced survivability.
         const spellResistAttribute = dragon.getAttribute('irons_spellbooks:spell_resist');
         if (spellResistAttribute) {
-            spellResistAttribute.setBaseValue(0.8);
+            spellResistAttribute.setBaseValue(0.75);
         }
 
-        // If the dragon were to deal an absurd amount of damage, armor would break much faster even with Unbreaking. To
-        // avoid making Mending (or Life-Mending) a practical requirement for the fight, Armor Shred and Protection Shred
-        // should help it deal more damage against heavily-armored players without dealing too much durability damage.
+        // The goal with this Ender Dragon fight is to have Protection enchantments matter much more than standard
+        // armor. As such, the dragon's attacks receive armor penetration.
         const armorPierceAttribute = dragon.getAttribute('apothic_attributes:armor_pierce');
         if (armorPierceAttribute) {
-            armorPierceAttribute.setBaseValue(7.5);
+            armorPierceAttribute.setBaseValue(5);
         }
 
         const armorShredAttribute = dragon.getAttribute('apothic_attributes:armor_shred');
         if (armorShredAttribute) {
-            armorShredAttribute.setBaseValue(0.40);
+            armorShredAttribute.setBaseValue(0.50);
         }
 
+        // It's a gatekeeper, so some level of Protection penetration is given to keep its damage somewhat
+        // threatening still.
         const protPierceAttribute = dragon.getAttribute('apothic_attributes:prot_pierce');
         if (protPierceAttribute) {
             protPierceAttribute.setBaseValue(5);
-        }
-
-        const protShredAttribute = dragon.getAttribute('apothic_attributes:prot_shred');
-        if (protShredAttribute) {
-            protShredAttribute.setBaseValue(0.20);
         }
     });
 
