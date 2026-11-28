@@ -79,26 +79,28 @@ These notes are relative to the default configurations of the core mods.
 *Note: This list is non-exhaustive.*
 
 -   The Ender Dragon has been made quite a bit harder with help from Bosslike Ender Dragon, KubeJS,
-  and Apothic Attributes.
+    and Apothic Attributes.
 -   Backpacks have been made much smaller. In accordance, their crafting recipe has been cheapened and
-  the Tank Upgrade now gains more capacity per removed slot.
+    the Tank Upgrade now gains more capacity per removed slot.
 -   Sophisticated Storage upgraded chests and barrels have been made smaller.
 -   Furnace, Smoking, and Blasting upgrades operate slower than their block counterparts. They still
-  operate at the same efficiency (i.e.: each fuel smelts the same number of items).
+    operate at the same efficiency (i.e.: each fuel smelts the same number of items).
 -   The parry window has been increased to compensate for ping in multiplayer scenarios.
 -   Enchantment levels from Apothic Enchanting have been rebalanced. Some were made completely
-  unobtainable.
+    unobtainable.
     -   Notable enchantments include Mending and Combat Rolls enchantments, among others.
 -   You can take damage while incapacitated. Losing all your health while incapacitated kills you
-  immediately.
+    immediately.
     -   You gain Resistance IV (80% damage reduction) while incapacitated.
 -   Getting revived only brings you back to 2 HP and gives Absorption II (i.e.: 8 temporary HP) for
     10 seconds.
 -   Natural regeneration was brought back to its pre-1.9 levels.
 -   When out of combat (i.e. not taking or not dealing any damage for 15 seconds), you regenerate
-  health rapidly without consuming hunger. This can stack with Regeneration.
+    health rapidly without consuming hunger. This can stack with Regeneration.
 -   Armor does not degrade upon taking damage. However, upon death, it will lose 20% of its
-  durability.
+    durability.
+    -   Tools and weapons still lose durability on use. Tax Free Levels is included to reduce XP
+        costs with Anvil repairing.
 -   Invulnerability windows are handled per player. Multiple players attacking the same entity will
     no longer have the weaker attack get absorbed.
 
