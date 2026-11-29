@@ -20,8 +20,8 @@ import type { $EnderDragon } from "@package/net/minecraft/world/entity/boss/ende
         if (healthAttribute) {
             healthAttribute.setBaseValue(250);
 
-            // Make sure that the dragon's current health is actually 250 upon spawning
-            dragon.setHealth(250);
+            // Make sure that the dragon's current health matches its new max health
+            dragon.setHealth(dragon.getMaxHealth());
         }
 
         const armorAttribute = dragon.getAttribute('minecraft:generic.armor');
