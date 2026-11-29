@@ -5,9 +5,6 @@
 import type { $EnderDragon } from "@package/net/minecraft/world/entity/boss/enderdragon";
 
 (() => {
-    const CombatRules = Java.loadClass('net.minecraft.world.damagesource.CombatRules');
-    const DamageTypeTags = Java.loadClass('net.minecraft.tags.DamageTypeTags');
-
     EntityEvents.spawned('minecraft:ender_dragon', event => {
         // @ts-expect-error Known valid downcast; casting using `as` causes issues with KubeLoader's
         //                  transpiler.
@@ -62,24 +59,5 @@ import type { $EnderDragon } from "@package/net/minecraft/world/entity/boss/ende
         if (protPierceAttribute) {
             protPierceAttribute.setBaseValue(5);
         }
-    });
-
-    EntityEvents.beforeHurt('minecraft:ender_dragon', event => {
-        const dragon = event.getEntity();
-        const source = event.getSource();
-        let damage = event.getDamage();
-
-        // @ts-expect-error ProbeJS does not mark $TagKey<$DamageType> as a valid type for $TagKey_<$DamageType>
-        if (damage <= 0.0 || source.is(DamageTypeTags.BYPASSES_ARMOR)) {
-            return;
-        }
-
-        const armor = dragon.getAttributeValue('minecraft:generic.armor');
-        const armorToughness = dragon.getAttributeValue('minecraft:generic.armor_toughness');
-
-        // @ts-expect-error ProbeJS does not mark $DamageSource as a valid type for $DamageSource_
-        let mitigatedDamage = CombatRules.getDamageAfterAbsorb(dragon, damage, source, armor, armorToughness);
-
-        event.setDamage(mitigatedDamage);
     });
 })();
