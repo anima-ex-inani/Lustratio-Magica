@@ -43,7 +43,7 @@ import type { $WitherBoss } from "@package/net/minecraft/world/entity/boss/withe
             return;
         }
 
-        const baseProtectionLevel = wither.isPowered() ? 10 : 2;
+        const baseProtectionLevel = wither.isPowered() ? 15 : 10;
         let actualProtectionLevel = baseProtectionLevel;
 
         if (attacker && attacker.isLiving()) {
