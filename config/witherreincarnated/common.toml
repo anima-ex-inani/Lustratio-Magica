@@ -4,7 +4,7 @@
 "Attacks Produce Fire (default: true)" = true
 "Fire Ignores Mob Griefing (default: false)" = false
 "Disable Charge Attack (default: false)" = false
-"Disable Laser Attack (default: false)" = true
+"Disable Laser Attack (default: false)" = false
 "Disable Barrage Attack (default: false)" = false
 "Vanilla Phases (default: false)" = false
 "Max Laser Length (default: 128)" = 128
@@ -17,7 +17,7 @@
 "Dangerous Wither Skull Explosion Damage (default: 18.0)" = 12.5
 "Dangerous Wither Skull Explosion Size (default: 5.0)" = 5.0
 "Dangerous Wither Skull Deflected Damage (default: 30.0)" = 25.0
-"Laser Damage (default: 3.0)" = 3.0
+"Laser Damage (default: 3.0)" = 1.5
 "Charge Damage (default: 30.0)" = 30.0
 "Min Laser Cooldown (in ticks, default: 300)" = 300
 "Max Laser Cooldown (in ticks, default: 900)" = 900
