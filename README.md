@@ -93,6 +93,8 @@ These notes are relative to the default configurations of the core mods.
 -   Sophisticated Storage upgraded chests and barrels have been made smaller.
 -   Furnace, Smoking, and Blasting upgrades operate slower than their block counterparts. They still
     operate at the same efficiency (i.e.: each fuel smelts the same number of items).
+-   Lootr containers give less loot per player when more players are in the server. Despite the scaled
+    loot, more total loot is still available for all players beyond solo play.
 -   The parry window has been increased to compensate for ping in multiplayer scenarios.
 -   Enchantment levels from Apothic Enchanting have been rebalanced. Some were made completely
     unobtainable.
