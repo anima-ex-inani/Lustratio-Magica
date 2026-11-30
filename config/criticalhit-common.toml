@@ -1,0 +1,165 @@
+#默认暴击概率
+#Default crit chance
+#所有攻击的默认暴击概率，武器没有任何自定义暴击率与暴击附魔时同样生效。
+#Default crit chance for every attack, applies even when the weapon has no custom crit chance and no crit enchantment.
+#Default: 0.05 / 默认：0.05
+#Range: 0.0 ~ 1.0
+# Default: 0.05
+# Range: 0.0 ~ 1.0
+default_crit_chance = 0.0
+# 
+#禁止原版跳跃暴击
+#Disable the vanilla jump crit
+#是否禁止原版的跳跃下落暴击；开启后只有自定义暴击率和附魔才能触发暴击。
+#Whether to disable the vanilla falling critical hit; when enabled only custom crit chance and enchantments can trigger crits.
+#Default: true / 默认：true
+disable_vanilla_jump_crit = true
+# 
+#自定义武器暴击列表
+#Custom weapon crit list
+#格式：物品ID,暴击率,暴击伤害倍率，例如 minecraft:diamond_sword,0.3,1.3。
+#Format: item_id,crit_chance,crit_damage, e.g. minecraft:diamond_sword,0.3,1.3.
+#暴击率取值 0.0 ~ 1.0，0.3 即 30%；暴击伤害倍率 = 1 + 加成，1.3 即暴击造成 130% 伤害。
+#crit_chance ranges from 0.0 to 1.0, 0.3 means 30%; crit_damage = 1 + bonus, 1.3 means crits deal 130% damage.
+#近战与远程均生效：弓、弩写入列表后，射出的箭矢与投掷物同样享受暴击率与暴击伤害加成。
+#Applies to melee and ranged alike: arrows and thrown projectiles fired with a listed bow or crossbow also benefit.
+#游戏内可用指令直接添加手持物品：/criticalhit chance <0~1> 与 /criticalhit damage <1~100>。
+#In game you can add the held item with /criticalhit chance <0~1> and /criticalhit damage <1~100>.
+#Default: [] / 默认：[]
+custom_weapons = []
+
+[crit_chance]
+	# 
+	#启用概率暴击附魔
+	#Enable the crit chance enchantment
+	#是否启用【概率暴击】附魔；关闭后该附魔不再提供暴击率，也不再出现在任何获取渠道。
+	#Whether the Crit Chance enchantment is enabled; when disabled it provides no crit chance and never appears in any source.
+	#Default: true / 默认：true
+	enable = false
+	# 
+	#概率暴击每级暴击率
+	#Crit chance per crit chance level
+	#【概率暴击】附魔每级增加的暴击概率。
+	#Crit chance added per level of the Crit Chance enchantment.
+	#Default: 0.2 / 默认：0.2
+	#Range: 0.0 ~ 1.0
+	# Default: 0.2
+	# Range: 0.0 ~ 1.0
+	chance_per_level = 0.2
+	# 
+	#概率暴击附魔等级上限
+	#Max crit chance enchantment level
+	#【概率暴击】附魔的最高等级，影响附魔书、附魔台、村民交易与战利品中可出现的等级；不会超过附魔定义本身的 5 级。
+	#Maximum level of the Crit Chance enchantment, affecting books, the enchanting table, villager trades and loot; never exceeds the definition's own cap of level 5.
+	#修改后立刻生效，无需重启游戏。
+	#Takes effect immediately, no restart required.
+	#Default: 5 / 默认：5
+	#Range: 1 ~ 255
+	# Default: 5
+	# Range: 1 ~ 255
+	max_level = 5
+
+[crit_effect]
+	# 
+	#启用暴击效果附魔
+	#Enable the crit effect enchantment
+	#是否启用【暴击效果】附魔；关闭后该附魔不再提供暴击伤害加成，也不再出现在任何获取渠道。
+	#Whether the Crit Effect enchantment is enabled; when disabled it provides no crit damage bonus and never appears in any source.
+	#Default: true / 默认：true
+	enable = false
+	# 
+	#暴击基础伤害倍率
+	#Base crit damage multiplier
+	#暴击的基础伤害倍率，1.5 即暴击造成 150% 武器伤害，与原版暴击一致。
+	#Base crit damage multiplier; 1.5 means crits deal 150% weapon damage, the vanilla value.
+	#仅在武器没有自定义暴击伤害时作为基准，自定义武器的暴击伤害取自 custom_weapons。
+	#Used only when the weapon has no custom crit damage; custom weapons take their value from custom_weapons.
+	#物品提示里的暴击伤害百分比就是该倍率本身。
+	#The crit damage percentage shown in the item tooltip is this multiplier.
+	#Default: 1.5 / 默认：1.5
+	#Range: 1.0 ~ 100.0
+	# Default: 1.5
+	# Range: 1.0 ~ 100.0
+	initial_damage = 1.5
+	# 
+	#暴击效果每级伤害倍率
+	#Crit damage per crit effect level
+	#【暴击效果】附魔每级在基础倍率上叠加的伤害倍率，0.2 即每级 +20% 武器伤害。
+	#Crit damage multiplier added per level of the Crit Effect enchantment on top of the base value, 0.2 means +20% weapon damage per level.
+	#默认数值下 I 级为 170%，V 级为 250%。
+	#With the default values level I is 170% and level V is 250%.
+	#Default: 0.2 / 默认：0.2
+	#Range: 0.0 ~ 100.0
+	# Default: 0.2
+	# Range: 0.0 ~ 100.0
+	damage_per_level = 0.2
+	# 
+	#暴击效果附魔等级上限
+	#Max crit effect enchantment level
+	#【暴击效果】附魔的最高等级，影响附魔书、附魔台、村民交易与战利品中可出现的等级；不会超过附魔定义本身的 5 级。
+	#Maximum level of the Crit Effect enchantment, affecting books, the enchanting table, villager trades and loot; never exceeds the definition's own cap of level 5.
+	#修改后立刻生效，无需重启游戏。
+	#Takes effect immediately, no restart required.
+	#Default: 5 / 默认：5
+	#Range: 1 ~ 255
+	# Default: 5
+	# Range: 1 ~ 255
+	max_level = 5
+
+	[availability.crit_chance]
+		# 
+		#概率暴击附魔台渠道
+		#Crit chance in enchanting table
+		#【概率暴击】附魔是否可以出现在附魔台的候选里。
+		#Whether the Crit Chance enchantment can show up in the enchanting table.
+		#修改后需重进世界或执行 /reload 生效。
+		#Requires rejoining the world or running /reload to take effect.
+		#Default: true / 默认：true
+		enchanting_table = true
+		# 
+		#概率暴击村民交易渠道
+		#Crit chance in villager trades
+		#【概率暴击】附魔是否可以出现在村民图书管理员的附魔书交易里。
+		#Whether the Crit Chance enchantment can appear in librarian enchanted book trades.
+		#修改后需重进世界或执行 /reload 生效。
+		#Requires rejoining the world or running /reload to take effect.
+		#Default: true / 默认：true
+		villager_trade = true
+		# 
+		#概率暴击战利品渠道
+		#Crit chance in random loot
+		#【概率暴击】附魔是否可以出现在奖励箱战利品与钓鱼获得的物品上。
+		#Whether the Crit Chance enchantment can appear on loot chest items and fishing loot.
+		#修改后需重进世界或执行 /reload 生效。
+		#Requires rejoining the world or running /reload to take effect.
+		#Default: true / 默认：true
+		random_loot = true
+
+	[availability.crit_effect]
+		# 
+		#暴击效果附魔台渠道
+		#Crit effect in enchanting table
+		#【暴击效果】附魔是否可以出现在附魔台的候选里。
+		#Whether the Crit Effect enchantment can show up in the enchanting table.
+		#修改后需重进世界或执行 /reload 生效。
+		#Requires rejoining the world or running /reload to take effect.
+		#Default: true / 默认：true
+		enchanting_table = true
+		# 
+		#暴击效果村民交易渠道
+		#Crit effect in villager trades
+		#【暴击效果】附魔是否可以出现在村民图书管理员的附魔书交易里。
+		#Whether the Crit Effect enchantment can appear in librarian enchanted book trades.
+		#修改后需重进世界或执行 /reload 生效。
+		#Requires rejoining the world or running /reload to take effect.
+		#Default: true / 默认：true
+		villager_trade = true
+		# 
+		#暴击效果战利品渠道
+		#Crit effect in random loot
+		#【暴击效果】附魔是否可以出现在奖励箱战利品与钓鱼获得的物品上。
+		#Whether the Crit Effect enchantment can appear on loot chest items and fishing loot.
+		#修改后需重进世界或执行 /reload 生效。
+		#Requires rejoining the world or running /reload to take effect.
+		#Default: true / 默认：true
+		random_loot = true

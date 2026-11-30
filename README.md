@@ -113,6 +113,8 @@ These notes are relative to the default configurations of the core mods.
         costs with Anvil repairing.
 -   Invulnerability windows are handled per player. Multiple players attacking the same entity will
     no longer have the weaker attack get absorbed.
+-   Critical hits from attacking while falling are disabled.
+    -   This does not prevent maces from dealing extra damage while falling.
 
 ## Resource Packs
 

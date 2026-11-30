@@ -1,0 +1,12 @@
+name = "criticalhit-2.1.0-1.21.1-NeoForge"
+filename = "criticalhit-2.1.0-1.21.1-NeoForge.jar"
+side = "both"
+
+[download]
+url = "https://edge.forgecdn.net/files/9750/148/criticalhit-2.1.0-1.21.1-NeoForge.jar"
+hash-format = "sha1"
+hash = "50bf0401cd4ef469769c1f00fee62560d059157a"
+
+[update.curseforge]
+project-id = 1724137
+file-id = 9750148
