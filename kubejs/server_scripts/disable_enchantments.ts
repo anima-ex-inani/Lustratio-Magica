@@ -8,7 +8,14 @@ import type { RegistryTypes } from "@special/types";
         'combat_roll:acrobat',
         'combat_roll:longfooted',
         'minecraft:mending',
-        'apothic_enchanting:life_mending'
+        'apothic_enchanting:life_mending',
+        'better_weaponry:bleeding',
+        'better_weaponry:execution',
+        'better_weaponry:momentum',
+        'better_weaponry:reflective',
+        'better_weaponry:returning',
+        'better_weaponry:riposte',
+        'better_weaponry:vampirism'
     ]
 
     ServerEvents.tags('enchantment', event => {

@@ -1,0 +1,12 @@
+name = "better_weaponry-2.0.1+1.21.1-neoforge"
+filename = "better_weaponry-2.0.1+1.21.1-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/2cJG8mMz/versions/S2SbIzt8/better_weaponry-2.0.1%2B1.21.1-neoforge.jar"
+hash-format = "sha512"
+hash = "4a11d438225e06c31c7d4145612fcb59158d7e9691a8f423d409a6d910d22edcfdcd0eddf075fa396d4535107cf707a48520ecc1d914c0184059a4a5129620ab"
+
+[update.modrinth]
+mod-id = "2cJG8mMz"
+version = "S2SbIzt8"
