@@ -78,7 +78,7 @@
 	fallDamageExplosionMinBlocks = 10.0
 	#If true, parrying fall damage launches you in the direction you are looking.
 	#Set to false to absorb the fall without being thrown. (Default: true)
-	enableFallDamageLaunch = true
+	enableFallDamageLaunch = false
 	#Multiplier for the launch. Lower values give a gentler hop. (Default: 1.0)
 	# Default: 1.0
 	# Range: 0.0 ~ 5.0
