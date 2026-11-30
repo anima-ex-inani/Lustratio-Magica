@@ -1,0 +1,12 @@
+name = "acedium-0.4.2+mc1.21.1"
+filename = "acedium-0.4.2+mc1.21.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/sBwZemk4/versions/S4wpnnLH/acedium-0.4.2%2Bmc1.21.1.jar"
+hash-format = "sha512"
+hash = "a7854996d89080cdaa1b352439b5de83b9d0125b3a0d7a6046ebe2070c23595723ec3cbf305961140cea97135ea5c22296115abeb8d076e415c96af5a922f81b"
+
+[update.modrinth]
+mod-id = "sBwZemk4"
+version = "S4wpnnLH"
