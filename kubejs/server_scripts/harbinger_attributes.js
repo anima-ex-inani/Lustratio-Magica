@@ -9,31 +9,6 @@
     const HARBINGER_CURRENTLY_POWERED = 'lustratio:harbinger_currently_powered';
     const HARBINGER_EMPOWERED_ARMOR = ResourceLocation.fromNamespaceAndPath('lustratio', 'harbinger_empowered_armor');
 
-    // On Phase 2, apply the following attribute modifiers:
-    // - +5 base Armor
-    // - +100% base Armor Toughness
-    /** @type {{attribute: $Holder_<$Attribute>, modifier: $AttributeModifier}[]} */
-    const PHASE_2_MODIFIERS = [
-        {
-            attribute: 'minecraft:generic.armor',
-            modifier: new AttributeModifier(
-                // @ts-expect-error ProbeJS does not mark $ResourceLocation as assignable to $ResourceLocation_
-                HARBINGER_EMPOWERED_ARMOR,
-                5.0,
-                Operation.ADD_VALUE
-            )
-        },
-        {
-            attribute: 'minecraft:generic.armor_toughness',
-            modifier: new AttributeModifier(
-                // @ts-expect-error ProbeJS does not mark $ResourceLocation as assignable to $ResourceLocation_
-                HARBINGER_EMPOWERED_ARMOR,
-                1.0,
-                Operation.ADD_MULTIPLIED_BASE
-            )
-        }
-    ];
-
     EntityEvents.spawned('cataclysm:the_harbinger', event => {
         /** @type {$The_Harbinger_Entity} */
         // @ts-expect-error Known valid downcast
@@ -73,10 +48,10 @@
             armorShredAttribute.setBaseValue(0.60);
         }
 
-        // Added to compensate against armor also reducing Iron's Spells damage.
+        // Render the Harbinger weak to spells
         const spellResistAttribute = harbinger.getAttribute('irons_spellbooks:spell_resist');
         if (spellResistAttribute) {
-            spellResistAttribute.setBaseValue(0.8);
+            spellResistAttribute.setBaseValue(0.50);
         }
     });
 
@@ -92,23 +67,43 @@
             return;
         }
 
-        for (const modifiers of PHASE_2_MODIFIERS) {
-            const attribute = harbinger.getAttribute(modifiers.attribute);
-            if (!attribute) {
-                continue;
-            }
-
-            // Applying/removing the phase 2 modifiers inside beforeHurt ensures that it
-            // is applied to the incoming attack without doing per-tick checks.
-            // This does result in a momentary visual desync with Jade when the Harbinger enters Phase 2,
-            // but this is a tradeoff for performance.
+        const armorAttribute = harbinger.getAttribute('minecraft:generic.armor');
+        if (armorAttribute) {
             if (actuallyPowered) {
-                // @ts-expect-error ProbeJS does not recognize $AttributeModifier as assignable to $AttributeModifier_
-                attribute.addOrReplacePermanentModifier(modifiers.modifier);
+                // @ts-expect-error ProbeJS does not mark $ResourceLocation as assignable to $ResourceLocation_
+                if (!armorAttribute.hasModifier(HARBINGER_EMPOWERED_ARMOR)) {
+                    // @ts-expect-error ProbeJS does not recognize $AttributeModifier as assignable to $AttributeModifier_
+                    armorAttribute.addPermanentModifier(new AttributeModifier(
+                        // @ts-expect-error ProbeJS does not mark $ResourceLocation as assignable to $ResourceLocation_
+                        HARBINGER_EMPOWERED_ARMOR,
+                        5.0,
+                        Operation.ADD_VALUE
+                    ));
+                }
             }
             else {
                 // @ts-expect-error ProbeJS does not mark $ResourceLocation as assignable to $ResourceLocation_
-                attribute.removeModifier(modifiers.modifier.id());
+                armorAttribute.removeModifier(HARBINGER_EMPOWERED_ARMOR);
+            }
+        }
+
+        const armorToughnessAttribute = harbinger.getAttribute('minecraft:generic.armor_toughness');
+        if (armorToughnessAttribute) {
+            if (actuallyPowered) {
+                // @ts-expect-error ProbeJS does not mark $ResourceLocation as assignable to $ResourceLocation_
+                if (!armorToughnessAttribute.hasModifier(HARBINGER_EMPOWERED_ARMOR)) {
+                    // @ts-expect-error ProbeJS does not recognize $AttributeModifier as assignable to $AttributeModifier_
+                    armorToughnessAttribute.addPermanentModifier(new AttributeModifier(
+                        // @ts-expect-error ProbeJS does not mark $ResourceLocation as assignable to $ResourceLocation_
+                        HARBINGER_EMPOWERED_ARMOR,
+                        1.0,
+                        Operation.ADD_MULTIPLIED_BASE
+                    ));
+                }
+            }
+            else {
+                // @ts-expect-error ProbeJS does not mark $ResourceLocation as assignable to $ResourceLocation_
+                armorToughnessAttribute.removeModifier(HARBINGER_EMPOWERED_ARMOR);
             }
         }
 
