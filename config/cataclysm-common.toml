@@ -552,7 +552,7 @@
 			#Range Cap
 			# Default: 18.0
 			# Range: 1.0 ~ 1000000.0
-			range_cap = 1000000.0
+			range_cap = 76.0
 
 		[mobs.netherite_monstrosity.nature_heal_config]
 			#Nature Heal
