@@ -1,13 +1,17 @@
 // @ts-check
 
+
 (() => {
     const ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation');
     const AttributeModifier = Java.loadClass('net.minecraft.world.entity.ai.attributes.AttributeModifier');
     const AttributeModifier$Operation = Java.loadClass('net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation');
     const EquipmentSlot = Java.loadClass('net.minecraft.world.entity.EquipmentSlot');
     const DamageTypeTags = Java.loadClass('net.minecraft.tags.DamageTypeTags');
+    const EntityTickEvent$Pre = Java.loadClass('net.neoforged.neoforge.event.tick.EntityTickEvent$Pre');
+    const EntityTickEvent$Post = Java.loadClass('net.neoforged.neoforge.event.tick.EntityTickEvent$Post');
 
     const ENTITY_INITIALIZED = 'lustratio:entity_initialized';
+    const MULTIPLAYER_FIGHT = 'lustratio:multiplayer_fight';
 
     const IGNIS_PROXIMITY_DIAMETER = 64 * 2;
 
@@ -65,11 +69,13 @@
 
         const maxHealthAttribute = ignis.getAttribute('minecraft:generic.max_health');
         if (maxHealthAttribute) {
-            if (playerCount > 0) {
+            if (scalingFactor > 0) {
                 let baseMaxHealth = ignis.getAttributeBaseValue('minecraft:generic.max_health');
                 let newMaxHealth = baseMaxHealth * Math.min(1 + 0.15 * scalingFactor, 2.0);
                 // Multiplayer negates Ignis's directional shield. The flat bonus health is compensation for it.
                 maxHealthAttribute.setBaseValue(newMaxHealth);
+
+                persistentData.putBoolean(MULTIPLAYER_FIGHT, true);
             }
 
             ignis.setHealth(ignis.getMaxHealth());
@@ -77,24 +83,21 @@
 
         const armorAttribute = ignis.getAttribute('minecraft:generic.armor');
         if (armorAttribute) {
-            armorAttribute.setBaseValue(15);
+            armorAttribute.setBaseValue(10);
         }
 
         const armorToughnessAttribute = ignis.getAttribute('minecraft:generic.armor_toughness');
         if (armorToughnessAttribute) {
-            armorToughnessAttribute.setBaseValue(20);
+            armorToughnessAttribute.setBaseValue(10);
         }
 
         const spellResistAttribute = ignis.getAttribute('irons_spellbooks:spell_resist');
         if (spellResistAttribute) {
-            // This translates to 20% Spell Vulnerability
             spellResistAttribute.setBaseValue(0.8);
         }
 
         const fireMagicResist = ignis.getAttribute('irons_spellbooks:fire_magic_resist');
         if (fireMagicResist) {
-            // This translates to 50% Fire Magic Resistance.
-            // This stacks on top of the earlier Spell Vulnerability for a total of 20% damage reduction.
             fireMagicResist.setBaseValue(1.5);
         }
 
@@ -227,12 +230,55 @@
                              : currentPhase >= 1 ? maxHealth * 2 / 3
                              : maxHealth;
         const lowerHealthCap = currentPhase >= 2 ? 0
-                             : currentPhase >= 1 ? maxHealth / 3
-                             : maxHealth * 2 / 3;
+                             : currentPhase >= 1 ? maxHealth / 3 - 0.001
+                             : maxHealth * 2 / 3 - 0.001;
 
-        // Prevent this from stopping /kill
-        if (currentHealth > 0) {
-            ignis.setHealth(Math.max(lowerHealthCap, Math.min(currentHealth, upperHealthCap)));
+        ignis.setHealth(Math.max(lowerHealthCap, Math.min(currentHealth, upperHealthCap)));
+    }
+
+    const REACHED_PHASE2_TRANSITION = 'lustratio:reached_phase2_transition';
+    const REACHED_PHASE3_TRANSITION = 'lustratio:reached_phase3_transition';
+
+    /**
+     * Prevent Ignis from healing out of the phase transition threshold when he reaches it.
+     * 
+     * Because Ignis can drop down to the phase transition threshold while he is attacking, the
+     * clamping performed per hit basically guarantees that if he lands another hit during that
+     * attack, he will heal out of the phase transition threshold. This explicitly prevents that
+     * from happening.
+     * 
+     * @param {$Ignis_Entity} ignis 
+     */
+    function stopHealingBeforePhaseTransition(ignis) {
+        const persistentData = ignis.getPersistentData();
+        const currentHealth = ignis.getHealth();
+        const maxHealth = ignis.getMaxHealth();
+        const phase2TransitionThreshold = maxHealth * 2 / 3 - 0.001;
+        const phase3TransitionThreshold = maxHealth / 3 - 0.001;
+
+        // Additional delta to ensure that "approximately equal" is also covered.
+        if (currentHealth <= phase2TransitionThreshold + 0.001) {
+            persistentData.putBoolean(REACHED_PHASE2_TRANSITION, true);
+        }
+
+        if (currentHealth <= phase3TransitionThreshold + 0.001) {
+            persistentData.putBoolean(REACHED_PHASE3_TRANSITION, true);
+        }
+
+        const currentPhase = ignis.getBossPhase();
+
+        if (persistentData.getBoolean(REACHED_PHASE2_TRANSITION) && currentPhase < 1) {
+            ignis.setHealth(phase2TransitionThreshold - 0.001);
+        }
+        else if (currentPhase >= 1) {
+            persistentData.putBoolean(REACHED_PHASE2_TRANSITION, false);
+        }
+
+        if (persistentData.getBoolean(REACHED_PHASE3_TRANSITION) && currentPhase < 2) {
+            ignis.setHealth(phase3TransitionThreshold - 0.001);
+        }
+        else if (currentPhase >= 2) {
+            persistentData.putBoolean(REACHED_PHASE3_TRANSITION, false);
         }
     }
 
@@ -254,22 +300,44 @@
         }
     }
 
-    ServerEvents.tick((event) => {
-        event.getServer().getEntities().forEach((entity) => {
-            if (entity.getType() !== 'cataclysm:ignis') {
-                return;
-            }
+    NativeEvents.onEvent(EntityTickEvent$Pre, event => {
+        const entity = event.getEntity();
+        if (entity.getLevel().isClientSide()) {
+            return;
+        }
+        if (entity.getType() !== 'cataclysm:ignis') {
+            return;
+        }
 
-            /** @type {$Ignis_Entity} */
-            // @ts-expect-error Known valid downcast
-            const ignis = entity;
+        /** @type {$Ignis_Entity} */
+        // @ts-expect-error Known valid downcast
+        const ignis = entity;
 
-            applyPhaseModifiers(ignis);
-            // This is here primarily to ensure that the health bar visuals are synced with their
-            // intended behavior.
-            ensureIgnisHealthCapPerPhase(ignis);
+        applyPhaseModifiers(ignis);
+    })
+
+    NativeEvents.onEvent(EntityTickEvent$Post, event => {
+        const entity = event.getEntity();
+        if (entity.getLevel().isClientSide()) {
+            return;
+        }
+        if (entity.getType() !== 'cataclysm:ignis') {
+            return;
+        }
+
+        /** @type {$Ignis_Entity} */
+        // @ts-expect-error Known valid downcast
+        const ignis = entity;
+
+        // This is here primarily to ensure that the health bar visuals are synced with their
+        // intended behavior.
+        if (ignis.persistentData.getBoolean(MULTIPLAYER_FIGHT)) {
             renderIgnisShieldUnbreakable(ignis);
-        })
+        }
+        if (ignis.getHealth() > 0) {
+            ensureIgnisHealthCapPerPhase(ignis);
+            stopHealingBeforePhaseTransition(ignis);
+        }
     })
 
     // While this is already enforced per tick, this is here specifically to prevent extremely high damage from
@@ -292,9 +360,8 @@
                              : currentPhase >= 1 ? maxHealth * 2 / 3
                              : maxHealth;
         const lowerHealthCap = currentPhase >= 2 ? 0
-                             : currentPhase >= 1 ? maxHealth / 3
-                             : maxHealth * 2 / 3;
-
+                             : currentPhase >= 1 ? (maxHealth / 3) - 0.001
+                             : (maxHealth * 2 / 3) - 0.001;
         ignis.setHealth(Math.max(lowerHealthCap, Math.min(currentHealth, upperHealthCap)));
     })
 })();

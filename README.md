@@ -90,7 +90,7 @@ These notes are relative to the default configurations of the core mods.
     mods.
     -   All damage caps have been removed. This does not mean that you can start skipping phases for
         bosses with multiple phases.
-    -   Ignis's shield no longer breaks beyond going into Phase 3.
+    -   (Multiplayer-only) Ignis's shield no longer breaks beyond going into Phase 3.
 -   Backpacks have been made much smaller. Accordingly, their crafting recipe has been cheapened and
     the Tank Upgrade now gains more capacity per removed slot.
 -   Sophisticated Storage upgraded chests and barrels have been made smaller.
