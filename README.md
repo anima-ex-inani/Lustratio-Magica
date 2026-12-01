@@ -23,6 +23,7 @@ the repository is safe to import into a launcher. For versions safe to import, c
 -   Back with the Bundle
 -   Better Combat
 -   Better Trail Ruins
+-   Better Weaponry
 -   Bosslike Ender Dragon
 -   Combat Roll
 -   Deeper and Darker
@@ -43,8 +44,6 @@ the repository is safe to import into a launcher. For versions safe to import, c
 -   Riftbound
     -   *Note: The Rift Tablet is currently uncraftable as I am still looking for a way to gate*
         *its recipe in a way that fits the modpack's vision.*
--   Simply Bows
--   Simply Swords
 -   Sophisticated Backpacks
 -   Sophisticated Storage
 -   Sound Physics Remastered
@@ -70,7 +69,6 @@ the repository is safe to import into a launcher. For versions safe to import, c
 -   Deeper and Darker: Spellbooks
 -   Iron's Spellbooks KubeJS
 -   KubeJS Curios
--   Simply Swords: Cataclysm
 -   Terraphilic
 
 ## Rebalance Notes
