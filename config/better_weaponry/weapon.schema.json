@@ -1,0 +1,762 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Better Weaponry weapon file",
+  "type": "object",
+  "properties": {
+    "format_version": {
+      "type": "integer",
+      "minimum": 1.0,
+      "maximum": 1.0,
+      "title": "Format version",
+      "description": "Version of the file format. Leave it at 1.\nRange: 1 to 1 · Default: 1",
+      "default": 1
+    },
+    "two_handed": {
+      "type": "boolean",
+      "title": "Two handed",
+      "description": "true: while the weapon is in the main hand, the off hand is hidden and cannot be used, and the weapon cannot be dual wielded.\nDefault: false",
+      "default": false
+    },
+    "dual_wielded": {
+      "type": "boolean",
+      "title": "Dual wielded",
+      "description": "true: this weapon can be used with another dual-wielded weapon in the other hand (hits alternate between the hands, and attacks are faster). Both weapons need this option. Ignored if the weapon is two-handed.\nDefault: false",
+      "default": false
+    },
+    "attack_speed": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 20.0,
+      "title": "Attack speed",
+      "description": "Attacks per second at full strength (vanilla sword: 1.6). Above 2, part of the hits on a single target are lost to its invulnerability time.\nRange: 0.1 to 20 · Default: 1.6",
+      "default": 1.6
+    },
+    "attack_reach": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 64.0,
+      "title": "Attack reach",
+      "description": "How far away you can hit entities, in blocks (vanilla: 3).\nRange: 0.5 to 64 · Default: 3",
+      "default": 3.0
+    },
+    "base_damage": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1024.0,
+      "title": "Base damage",
+      "description": "Damage of the wooden version, as shown on the tooltip. Each material multiplies it by its own factor (stone ×1.25, iron ×1.5, diamond ×1.75, netherite ×2, gold ×1) and rounds it to the nearest half point.\nRange: 0 to 1024 · Default: 4",
+      "default": 4.0
+    },
+    "material_damage": {
+      "type": "object",
+      "properties": {
+        "wooden": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "stone": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "iron": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "golden": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "diamond": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "netherite": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "steel": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "bronze": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "silver": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "lead": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "nickel": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "aluminum": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "electrum": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "constantan": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "osmium": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "refined_obsidian": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "refined_glowstone": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "invar": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "signalum": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "lumium": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "enderium": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "brass": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "andesite_alloy": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "manasteel": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "elementium": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "terrasteel": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "ironwood": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "steeleaf": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "knightmetal": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "fiery": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "certus_quartz": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "fluix": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "zanite": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "gravitite": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "warden": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "dragonbone": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "fire_dragonsteel": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "ice_dragonsteel": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "lightning_dragonsteel": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "cobalt": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "manyullyn": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "allthemodium": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "vibranium": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "unobtainium": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "ignitium": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "cursium": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "cloggrum": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "froststeel": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "utherium": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        },
+        "forgotten": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1024.0
+        }
+      },
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1024.0
+      },
+      "title": "Damage per material",
+      "description": "Forces the damage of some materials, for example { \"golden\": 6 }. Materials that are not listed use base_damage × their factor.\nRange: 0 to 1024"
+    },
+    "armor_penetration": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "title": "Armor penetration",
+      "description": "Percentage of the target's armor ignored by this weapon's hits (0 = armor works normally, 100 = armor is ignored). Melee hits only. Shown on the tooltip when above 0.\nRange: 0 to 100 · Default: 0",
+      "default": 0.0
+    },
+    "disables_shield": {
+      "type": "boolean",
+      "title": "Disables shields",
+      "description": "true: like an axe, a hit on a raised shield disables it for 5 seconds.\nDefault: false",
+      "default": false
+    },
+    "on_hit_effects": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "properties": {
+          "effect": {
+            "type": "string",
+            "examples": [
+              "minecraft:absorption",
+              "cataclysm:abyssal_burn",
+              "cataclysm:abyssal_curse",
+              "cataclysm:abyssal_fear",
+              "irons_spellbooks:abyssal_shroud",
+              "irons_spellbooks:airborne",
+              "irons_spellbooks:angel_wings",
+              "irons_spellbooks:antigravity",
+              "irons_spellbooks:ascension",
+              "mynethersdelight:b_pungent",
+              "minecraft:bad_omen",
+              "cataclysm:blazing_brand",
+              "apothic_attributes:bleeding",
+              "better_weaponry:bleeding",
+              "cataclysm:blessing_of_amethyst",
+              "irons_spellbooks:blight",
+              "minecraft:blindness",
+              "cataclysm:bone_fracture",
+              "irons_spellbooks:burning_dash",
+              "irons_spellbooks:charged",
+              "irons_spellbooks:chilled",
+              "farmers_spell:claw_break",
+              "farmers_spell:cleanse",
+              "farmersdelight:comfort",
+              "minecraft:conduit_power",
+              "cataclysm:curse_of_desert",
+              "minecraft:darkness",
+              "apothic_attributes:detonation",
+              "minecraft:dolphins_grace",
+              "irons_rpg_tweaks:drowsy",
+              "farmers_spell:druid_heal",
+              "irons_spellbooks:echoing_strikes",
+              "irons_spellbooks:evasion",
+              "irons_spellbooks:fall_damage_immunity",
+              "minecraft:fire_resistance",
+              "apothic_attributes:flying",
+              "irons_spellbooks:fortify",
+              "farmers_spell:frost_shield",
+              "irons_spellbooks:frostbite",
+              "mynethersdelight:g_pungent",
+              "cataclysm:ghost_form",
+              "cataclysm:ghost_sickness",
+              "minecraft:glowing",
+              "irons_spellbooks:gluttony",
+              "farmers_spell:golden_armor",
+              "apothic_attributes:grievous",
+              "irons_spellbooks:guided",
+              "minecraft:haste",
+              "irons_spellbooks:hastened",
+              "minecraft:health_boost",
+              "irons_spellbooks:heartstop",
+              "minecraft:hero_of_the_village",
+              "farmers_spell:holy_spirit_oil",
+              "minecraft:hunger",
+              "irons_spellbooks:immolate",
+              "incapacitated:incap_slow",
+              "incapacitated:incap_weak",
+              "minecraft:infested",
+              "minecraft:instant_damage",
+              "minecraft:instant_health",
+              "irons_spellbooks:instant_mana",
+              "minecraft:invisibility",
+              "minecraft:jump_boost",
+              "apothic_attributes:knowledge",
+              "minecraft:levitation",
+              "minecraft:luck",
+              "farmers_spell:magical_ingredient",
+              "artifacts:magnetism",
+              "minecraft:mining_fatigue",
+              "cataclysm:monstrous",
+              "minecraft:nausea",
+              "minecraft:night_vision",
+              "farmersdelight:nourishment",
+              "irons_spellbooks:oakskin",
+              "minecraft:oozing",
+              "irons_spellbooks:planar_sight",
+              "minecraft:poison",
+              "irons_spellbooks:polar_bear_timer",
+              "minecraft:raid_omen",
+              "irons_spellbooks:raise_dead_timer",
+              "minecraft:regeneration",
+              "irons_spellbooks:rend",
+              "minecraft:resistance",
+              "combat_bash:rolling",
+              "irons_spellbooks:sacrificial_mark",
+              "minecraft:saturation",
+              "deeperdarker:sculk_affinity",
+              "deeperdarker:sculk_omen",
+              "farmers_spell:seal_oil",
+              "minecraft:slow_falling",
+              "irons_spellbooks:slowed",
+              "minecraft:slowness",
+              "irons_spellbooks:soul_burn",
+              "minecraft:speed",
+              "irons_spellbooks:spider_aspect",
+              "minecraft:strength",
+              "cataclysm:stun",
+              "irons_spellbooks:summon_horse_timer",
+              "irons_spellbooks:summon_swords_timer",
+              "apothic_attributes:sundering",
+              "irons_spellbooks:thunderstorm",
+              "minecraft:trial_omen",
+              "irons_spellbooks:true_invisibility",
+              "minecraft:unluck",
+              "irons_spellbooks:vex_timer",
+              "irons_spellbooks:vigor",
+              "apothic_attributes:vitality",
+              "irons_spellbooks:volt_strike",
+              "minecraft:water_breathing",
+              "minecraft:weakness",
+              "minecraft:weaving",
+              "cataclysm:wetness",
+              "minecraft:wind_charged",
+              "minecraft:wither"
+            ],
+            "title": "Effect",
+            "description": "Id of the effect, for example minecraft:slowness, minecraft:weakness or minecraft:poison.\nRequired · Examples: minecraft:slowness, minecraft:weakness, minecraft:poison, minecraft:wither"
+          },
+          "duration_seconds": {
+            "type": "number",
+            "minimum": 0.05,
+            "maximum": 3600.0,
+            "title": "Duration",
+            "description": "Duration of the effect, in seconds.\nRange: 0.05 to 3600 · Default: 2",
+            "default": 2.0
+          },
+          "level": {
+            "type": "integer",
+            "minimum": 1.0,
+            "maximum": 255.0,
+            "title": "Level",
+            "description": "Level of the effect (1 = Slowness I, 2 = Slowness II...).\nRange: 1 to 255 · Default: 1",
+            "default": 1
+          },
+          "chance": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 100.0,
+            "title": "Chance",
+            "description": "Chance to give the effect on each hit, in % (100 = always).\nRange: 0 to 100 · Default: 100",
+            "default": 100.0
+          }
+        },
+        "required": [
+          "effect"
+        ],
+        "patternProperties": {
+          "^_": {}
+        },
+        "additionalProperties": false
+      },
+      "title": "On-hit effects",
+      "description": "Effects given to the target that is hit, for example slowness. List of objects: [ { \"effect\": \"minecraft:slowness\", \"duration_seconds\": 2 } ].\nUp to 8 entries"
+    },
+    "sweep": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "title": "Enabled",
+          "description": "false: this weapon never makes a sweep attack (thrusting weapons).\nDefault: true",
+          "default": true
+        },
+        "radius": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 8.0,
+          "title": "Radius",
+          "description": "Size of the zone around the target, in blocks (vanilla sword: 1). Still limited by the attack reach.\nRange: 0 to 8 · Default: 1",
+          "default": 1.0
+        },
+        "damage_ratio": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 100.0,
+          "title": "Damage",
+          "description": "Damage of the sweep attack, in % of the weapon's damage (0 = 1 damage, like a vanilla sword without Sweeping Edge). Adds up with Sweeping Edge.\nRange: 0 to 100 · Default: 0",
+          "default": 0.0
+        }
+      },
+      "patternProperties": {
+        "^_": {}
+      },
+      "additionalProperties": false,
+      "title": "Sweep attack",
+      "description": "The sweep attack that also hits the enemies around the target (fully charged hit, on the ground, without sprinting)."
+    },
+    "ability": {
+      "type": "string",
+      "enum": [
+        "none",
+        "parry",
+        "dash"
+      ],
+      "title": "Right-click ability",
+      "description": "What a right click does with this weapon in the main hand: \"parry\" (hold to block part of the damage, like swords in Minecraft 1.8), \"dash\" (a quick leap) or \"none\" (the right click keeps its normal action).\nValues: none, parry, dash · Default: none",
+      "default": "none"
+    },
+    "parry": {
+      "type": "object",
+      "properties": {
+        "damage_reduction": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 100.0,
+          "title": "Damage reduction",
+          "description": "Part of the damage blocked, in % (100 = no damage). Hits from behind, falls, fire, poison and other damage that a shield cannot block are not reduced.\nRange: 0 to 100 · Default: 50",
+          "default": 50.0
+        },
+        "durability_per_damage": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 10.0,
+          "title": "Durability cost",
+          "description": "Durability lost per point of damage of the parried hit, rounded down (0.5 = half the damage of the hit; 0 = parrying never wears the weapon out). With a weapon in each hand, the wear is shared between both. A perfect parry costs nothing.\nRange: 0 to 10 · Default: 0.5",
+          "default": 0.5
+        },
+        "perfect_window_seconds": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 2.0,
+          "title": "Perfect parry window",
+          "description": "At the very start of a parry, how long a hit is blocked entirely, without wearing the weapon, in seconds. 0: never.\nRange: 0 to 2 · Default: 0.25",
+          "default": 0.25
+        },
+        "perfect_cooldown_seconds": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 10.0,
+          "title": "Delay between perfect parries",
+          "description": "After the window, how long before raising the guard can open a new one, in seconds. Prevents spamming the right click.\nRange: 0 to 10 · Default: 1",
+          "default": 1.0
+        },
+        "guard_break_seconds": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 10.0,
+          "title": "Guard break duration",
+          "description": "How long this weapon cannot parry after being hit by an axe or a weapon that disables shields, in seconds. A perfect parry is never broken. 0: this weapon's guard never breaks.\nRange: 0 to 10 · Default: 1.5",
+          "default": 1.5
+        },
+        "perfect_damage_bonus": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 500.0,
+          "title": "Damage bonus after a perfect parry",
+          "description": "After a perfect parry, extra damage on your next melee hit, in %. 0: no bonus.\nRange: 0 to 500 · Default: 20",
+          "default": 20.0
+        },
+        "perfect_bonus_seconds": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 30.0,
+          "title": "Duration of the bonus",
+          "description": "How long the bonus stays available if you do not hit, in seconds.\nRange: 0.5 to 30 · Default: 3",
+          "default": 3.0
+        }
+      },
+      "patternProperties": {
+        "^_": {}
+      },
+      "additionalProperties": false,
+      "title": "Parry",
+      "description": "Settings of the parry, used when ability is \"parry\". While right click is held, you move slowly and the hits you take from the front are reduced. Only works with the off hand empty, with a two-handed weapon, or, for a dual-wielded weapon, with another dual-wielded weapon in the off hand. A shield in the off hand is raised instead."
+    },
+    "dash": {
+      "type": "object",
+      "properties": {
+        "distance": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 16.0,
+          "title": "Distance",
+          "description": "Approximate length of the dash on flat ground, in blocks. Farther on ice or in mid-air.\nRange: 0.5 to 16 · Default: 4",
+          "default": 4.0
+        },
+        "cooldown_seconds": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 60.0,
+          "title": "Cooldown",
+          "description": "Time before the next dash, in seconds. Shared by every material of this weapon type.\nRange: 0.1 to 60 · Default: 2",
+          "default": 2.0
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "look",
+            "input"
+          ],
+          "title": "Direction",
+          "description": "\"look\": where you are looking (lunge). \"input\": where you are moving with the movement keys, for example sideways to dodge; forward if no key is held.\nValues: look, input · Default: look",
+          "default": "look"
+        },
+        "allow_airborne": {
+          "type": "boolean",
+          "title": "Dash in mid-air",
+          "description": "true: the dash also works while jumping or falling. false: you must be on the ground.\nDefault: false",
+          "default": false
+        },
+        "hunger_cost": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 20.0,
+          "title": "Hunger cost",
+          "description": "Food used by each dash, in food points (1 = half a drumstick; a sprint jump uses about 0.05). Above 0, the dash is impossible when the hunger bar is at 3 drumsticks or less, like sprinting.\nRange: 0 to 20 · Default: 0.1",
+          "default": 0.1
+        }
+      },
+      "patternProperties": {
+        "^_": {}
+      },
+      "additionalProperties": false,
+      "title": "Dash",
+      "description": "Settings of the dash, used when ability is \"dash\". A right click throws you forward, then the weapon type has a cooldown (shown on the hotbar, shared by every material). Only works with the off hand empty or holding a weapon, never while riding, gliding with an elytra or in water or lava."
+    },
+    "combo": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "title": "Enabled",
+          "description": "true: this weapon has a combo.\nDefault: false",
+          "default": false
+        },
+        "reset_after_seconds": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 10.0,
+          "title": "Reset after",
+          "description": "The combo starts over after this many seconds without landing a hit. Switching weapons also resets it.\nRange: 0.5 to 10 · Default: 2",
+          "default": 2.0
+        },
+        "min_charge": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 100.0,
+          "title": "Minimum charge",
+          "description": "A hit charged below this percentage (attack indicator under the crosshair) resets the combo, so spamming clicks does not work. 0 = every hit counts.\nRange: 0 to 100 · Default: 90",
+          "default": 90.0
+        },
+        "steps": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "properties": {
+              "both_hands": {
+                "type": "boolean",
+                "title": "Both weapons",
+                "description": "true: if the off hand holds the same weapon type, this hit strikes with both weapons at once: both arms swing, damage = average of the two weapons, effects and wear of both weapons.\nDefault: false",
+                "default": false
+              },
+              "radius": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 8.0,
+                "title": "Area radius",
+                "description": "0 = normal hit on the target. Above 0, the hit also strikes every enemy within this distance, in blocks, and replaces the sweep attack.\nRange: 0 to 8 · Default: 0",
+                "default": 0.0
+              },
+              "angle": {
+                "type": "number",
+                "minimum": 10.0,
+                "maximum": 360.0,
+                "title": "Area angle",
+                "description": "Width of the area in front of you, in degrees (90 = narrow cone, 180 = half circle, 360 = all around). Only used with a radius.\nRange: 10 to 360 · Default: 360",
+                "default": 360.0
+              },
+              "damage_multiplier": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 10.0,
+                "title": "Damage multiplier",
+                "description": "Damage of this hit × this value (1 = normal, 1.5 = 50% more).\nRange: 0 to 10 · Default: 1",
+                "default": 1.0
+              },
+              "knockback": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 5.0,
+                "title": "Extra knockback",
+                "description": "Extra knockback of this hit, in levels of the Knockback enchantment (1 = like Knockback I).\nRange: 0 to 5 · Default: 0",
+                "default": 0.0
+              },
+              "cooldown_multiplier": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 5.0,
+                "title": "Cooldown multiplier",
+                "description": "Cooldown of the next hit × this value (1.6 = 60% longer): a strong finisher takes time to recover from.\nRange: 0.1 to 5 · Default: 1",
+                "default": 1.0
+              }
+            },
+            "patternProperties": {
+              "^_": {}
+            },
+            "additionalProperties": false
+          },
+          "title": "Hits",
+          "description": "The hits of the combo, in order; after the last one, it starts over. {} = normal hit. Example: [ {}, {}, { \"radius\": 3.5, \"angle\": 360 } ] = the 3rd hit strikes all around.\nUp to 8 entries"
+        }
+      },
+      "patternProperties": {
+        "^_": {}
+      },
+      "additionalProperties": false,
+      "title": "Combo",
+      "description": "A series of hits that repeats, with special hits. Each hit that lands moves the combo forward; a swing that hits nothing does not count. Special hits are always made with the main-hand weapon. On a dual-wielded weapon, the combo only exists with the same weapon type in the other hand."
+    },
+    "items": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "string"
+      },
+      "title": "Also applies to",
+      "description": "Other items that behave like this weapon, separated by commas: item ids, or tags starting with #. They get its parry or dash, combo, effects, sweep, armor penetration, two-handed and dual wield settings, but keep their own damage, speed and reach. The mod's own weapons are never changed.\nExamples: minecraft:diamond_sword, #minecraft:axes"
+    },
+    "$schema": {
+      "type": "string"
+    }
+  },
+  "patternProperties": {
+    "^_": {}
+  },
+  "additionalProperties": false
+}

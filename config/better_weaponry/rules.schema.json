@@ -1,0 +1,130 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Better Weaponry global rules",
+  "type": "object",
+  "properties": {
+    "format_version": {
+      "type": "integer",
+      "minimum": 1.0,
+      "maximum": 1.0,
+      "title": "Format version",
+      "description": "Version of the file format. Leave it at 1.\nRange: 1 to 1 · Default: 1",
+      "default": 1
+    },
+    "combat_changes_enabled": {
+      "type": "boolean",
+      "title": "Combat changes (all)",
+      "description": "false: back to vanilla combat. Turns off every system below at once (reach, sweep, armor penetration, on-hit effects, two-handed, dual wield, parry, dash, combos). The weapons stay in the game with their own damage and attack speed.\nDefault: true",
+      "default": true
+    },
+    "dual_wield_speed_multiplier": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 5.0,
+      "title": "Dual wield speed multiplier",
+      "description": "Attack speed multiplier while holding a weapon in each hand (1.5 = 50% faster).\nRange: 1 to 5 · Default: 1.5",
+      "default": 1.5
+    },
+    "dual_wield_invulnerability_seconds": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "title": "Protection after a dual-wield hit",
+      "description": "How long a target ignores new hits after a hit made while holding a weapon in each hand, in seconds (vanilla: 0.5). Lower values let fast weapons such as daggers land every hit.\nRange: 0 to 1 · Default: 0.25",
+      "default": 0.25
+    },
+    "reach_enabled": {
+      "type": "boolean",
+      "title": "Weapon reach",
+      "description": "false: every weapon has the normal reach of a player (attack_reach is ignored).\nDefault: true",
+      "default": true
+    },
+    "sweep_enabled": {
+      "type": "boolean",
+      "title": "Weapon sweep settings",
+      "description": "false: weapons sweep exactly like a vanilla sword (the sweep object is ignored).\nDefault: true",
+      "default": true
+    },
+    "armor_penetration_enabled": {
+      "type": "boolean",
+      "title": "Armor penetration",
+      "description": "false: no weapon ignores armor, whatever its file says.\nDefault: true",
+      "default": true
+    },
+    "on_hit_effects_enabled": {
+      "type": "boolean",
+      "title": "On-hit effects",
+      "description": "false: weapons never give effects to their target (on_hit_effects is ignored).\nDefault: true",
+      "default": true
+    },
+    "shield_disabling_enabled": {
+      "type": "boolean",
+      "title": "Weapons disable shields",
+      "description": "false: the mod's weapons no longer disable raised shields (disables_shield is ignored).\nDefault: true",
+      "default": true
+    },
+    "two_handed_enabled": {
+      "type": "boolean",
+      "title": "Two-handed weapons",
+      "description": "false: no weapon locks the off hand (two_handed is ignored).\nDefault: true",
+      "default": true
+    },
+    "dual_wield_enabled": {
+      "type": "boolean",
+      "title": "Dual wield",
+      "description": "false: holding a weapon in each hand gives nothing: only the main hand attacks.\nDefault: true",
+      "default": true
+    },
+    "parry_enabled": {
+      "type": "boolean",
+      "title": "Parry enabled",
+      "description": "false: no weapon can parry, whatever its file says (the right click keeps its normal action). Also turns off perfect parries and guard breaks.\nDefault: true",
+      "default": true
+    },
+    "perfect_parry_enabled": {
+      "type": "boolean",
+      "title": "Perfect parry",
+      "description": "false: a hit taken at the very start of a parry is only reduced like any other.\nDefault: true",
+      "default": true
+    },
+    "guard_break_enabled": {
+      "type": "boolean",
+      "title": "Guard break",
+      "description": "false: axes and weapons that disable shields no longer interrupt a parry.\nDefault: true",
+      "default": true
+    },
+    "dash_enabled": {
+      "type": "boolean",
+      "title": "Dash enabled",
+      "description": "false: no weapon can dash, whatever its file says (the right click keeps its normal action).\nDefault: true",
+      "default": true
+    },
+    "combos_enabled": {
+      "type": "boolean",
+      "title": "Combos enabled",
+      "description": "false: no weapon has a combo, whatever its file says.\nDefault: true",
+      "default": true
+    },
+    "balance_abilities": {
+      "type": "boolean",
+      "title": "Count abilities in the balance",
+      "description": "true: weapons with abilities (parry, dash, area combo, on-hit effects, shield disabling, armor penetration) deal slightly less damage, 12% less at most. false: damage only follows raw damage per second.\nDefault: false",
+      "default": false
+    },
+    "pvp_max_hit_percent": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 100.0,
+      "title": "PvP hit limit",
+      "description": "Most damage a single melee hit can deal to another player, after armor, in % of their maximum health. 100: no limit.\nRange: 1 to 100 · Default: 60",
+      "default": 60.0
+    },
+    "$schema": {
+      "type": "string"
+    }
+  },
+  "patternProperties": {
+    "^_": {}
+  },
+  "additionalProperties": false
+}
