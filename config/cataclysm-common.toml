@@ -648,27 +648,27 @@
 		#Harbinger Auto Heal
 		# Default: 2.0
 		# Range: 0.0 ~ 1000000.0
-		harbinger_auto_heal = 2.0
+		harbinger_auto_heal = 0.0
 		#Harbinger Life Steal
 		# Default: 5.0
 		# Range: 0.0 ~ 1000000.0
-		harbinger_life_steal = 5.0
+		harbinger_life_steal = 0.0
 		#Wither Missile Damage
 		# Default: 8.0
 		# Range: 0.0 ~ 1000000.0
-		wither_missile_damage = 8.0
+		wither_missile_damage = 7.5
 		#Laser Damage
 		# Default: 5.0
 		# Range: 0.0 ~ 1000000.0
-		laser_damage = 5.0
+		laser_damage = 4.0
 		#Death Laser Damage
 		# Default: 5.0
 		# Range: 0.0 ~ 1000000.0
-		death_laser_damage = 5.0
+		death_laser_damage = 7.5
 		#Death Laser HP Damage
 		# Default: 0.05
 		# Range: 0.0 ~ 1.0
-		death_laser_hp_damage = 0.05
+		death_laser_hp_damage = 0.0
 		#Charge Attack Hp Damage
 		# Default: 0.06
 		# Range: 0.0 ~ 1.0
