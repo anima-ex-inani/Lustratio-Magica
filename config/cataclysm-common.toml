@@ -612,7 +612,7 @@
 			#Range Cap
 			# Default: 15.0
 			# Range: 1.0 ~ 1000000.0
-			range_cap = 1000000.0
+			range_cap = 64.0
 
 		[mobs.ignis.nature_heal_config]
 			#Nature Heal
