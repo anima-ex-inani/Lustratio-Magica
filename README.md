@@ -86,7 +86,12 @@ These notes are relative to the default configurations of the core mods.
     and Apothic Attributes.
 -   The Wither has been made considerably harder with help from Wither: Reincarnated, KubeJS, and
     Apothic Attributes.
--   Backpacks have been made much smaller. In accordance, their crafting recipe has been cheapened and
+-   All the Cataclysm bosses have been retuned stat-wise to integrate with the modpack's combat
+    mods.
+    -   All damage caps have been removed. This does not mean that you can start skipping phases for
+        bosses with multiple phases.
+    -   Ignis's shield no longer breaks beyond going into Phase 3.
+-   Backpacks have been made much smaller. Accordingly, their crafting recipe has been cheapened and
     the Tank Upgrade now gains more capacity per removed slot.
 -   Sophisticated Storage upgraded chests and barrels have been made smaller.
 -   Furnace, Smoking, and Blasting upgrades operate slower than their block counterparts. They still
@@ -103,7 +108,7 @@ These notes are relative to the default configurations of the core mods.
 -   Getting revived only brings you back to 2 HP and gives Absorption II (i.e.: 8 temporary HP) for
     10 seconds.
 -   Natural regeneration was brought back to its pre-1.9 levels.
--   When out of combat (i.e. not taking or not dealing any damage for 15 seconds), you regenerate
+-   When out of combat (i.e.: not taking or not dealing any damage for 15 seconds), you regenerate
     health rapidly without consuming hunger. This can stack with Regeneration.
 -   Armor does not degrade upon taking damage. However, upon death, it will lose 20% of its
     durability.
