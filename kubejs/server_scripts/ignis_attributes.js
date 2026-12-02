@@ -1,6 +1,5 @@
 // @ts-check
 
-
 (() => {
     const ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation');
     const AttributeModifier = Java.loadClass('net.minecraft.world.entity.ai.attributes.AttributeModifier');
@@ -357,7 +356,26 @@
         event.setAmount(Math.min(event.getAmount(), maxHeal));
     });
 
-    // Clamp health after damage to the interval for the current phase.
+    EntityEvents.beforeHurt('cataclysm:ignis', event => {
+        /** @type {$Ignis_Entity} */
+        // @ts-expect-error Known valid downcast
+        const ignis = event.getEntity();
+
+        // @ts-expect-error ProbeJS does not mark $TagKey<?> as assignable to $TagKey_<?>
+        if (event.getSource().is(DamageTypeTags.IS_PROJECTILE)) {
+            // Match the damage that Ignis takes between regular projectiles and spells.
+            switch (ignis.getBossPhase()) {
+                case 0:
+                    event.setDamage(event.getDamage() * 1.2);
+                    break;
+                case 2:
+                    event.setDamage(event.getDamage() * 0.33);
+                    break;
+
+            }
+        }
+    })
+
     EntityEvents.afterHurt('cataclysm:ignis', event => {
         /** @type {$Ignis_Entity} */
         // @ts-expect-error Known valid downcast
@@ -365,6 +383,7 @@
 
         // @ts-expect-error ProbeJS does not mark $TagKey<?> as assignable to $TagKey_<?>
         if (event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            // Prevent this from stopping /kill
             return;
         }
 
