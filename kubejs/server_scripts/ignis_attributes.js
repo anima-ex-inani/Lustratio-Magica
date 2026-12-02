@@ -9,6 +9,7 @@
     const DamageTypeTags = Java.loadClass('net.minecraft.tags.DamageTypeTags');
     const EntityTickEvent$Pre = Java.loadClass('net.neoforged.neoforge.event.tick.EntityTickEvent$Pre');
     const EntityTickEvent$Post = Java.loadClass('net.neoforged.neoforge.event.tick.EntityTickEvent$Post');
+    const LivingHealEvent = Java.loadClass('net.neoforged.neoforge.event.entity.living.LivingHealEvent');
 
     const ENTITY_INITIALIZED = 'lustratio:entity_initialized';
     const MULTIPLAYER_FIGHT = 'lustratio:multiplayer_fight';
@@ -110,7 +111,7 @@
     });
 
     /**
-     * 
+     *
      * @param {$Ignis_Entity} ignis 
      */
     function applyPhaseModifiers(ignis) {
@@ -212,28 +213,24 @@
     }
 
     /**
-     * Ensure that Ignis doesn't heal or take damage beyond his phase transitions.
-     * 
-     * Due to additional defense modifiers being added after every phase, allowing Ignis to heal
-     * beyond his phase transitions makes the later phases much harder than intended if he manages
-     * to heal back to full health. Additionally, we need to prevent players from dealing more
-     * damage before a phase starts to ensure that the next phase doesn't run easier than intended.
-     * 
-     * @param {$Ignis_Entity} ignis 
+     * Calculate the health interval for Ignis's current phase.
+     * @param {$Ignis_Entity} ignis
      */
-    function ensureIgnisHealthCapPerPhase(ignis) {
-        const currentHealth = ignis.getHealth();
+    function getIgnisHealthCaps(ignis) {
         const maxHealth = ignis.getMaxHealth();
         const currentPhase = ignis.getBossPhase();
 
         const upperHealthCap = currentPhase >= 2 ? maxHealth / 3
                              : currentPhase >= 1 ? maxHealth * 2 / 3
                              : maxHealth;
+        
+        // Lowered by 0.001 to stop potential floating-point rounding errors from stopping Ignis's
+        // actual phase transitions. 
         const lowerHealthCap = currentPhase >= 2 ? 0
                              : currentPhase >= 1 ? maxHealth / 3 - 0.001
                              : maxHealth * 2 / 3 - 0.001;
 
-        ignis.setHealth(Math.max(lowerHealthCap, Math.min(currentHealth, upperHealthCap)));
+        return { upperHealthCap, lowerHealthCap };
     }
 
     const REACHED_PHASE2_TRANSITION = 'lustratio:reached_phase2_transition';
@@ -249,7 +246,7 @@
      * 
      * @param {$Ignis_Entity} ignis 
      */
-    function stopHealingBeforePhaseTransition(ignis) {
+    function updatePhaseTransitionHealthLock(ignis) {
         const persistentData = ignis.getPersistentData();
         const currentHealth = ignis.getHealth();
         const maxHealth = ignis.getMaxHealth();
@@ -294,7 +291,7 @@
     function renderIgnisShieldUnbreakable(ignis) {
         const currentHealth = ignis.getHealth();
         const maxHealth = ignis.getMaxHealth();
-        if (currentHealth * 3 > maxHealth) {
+        if (currentHealth > ((maxHealth / 3) + 0.01)) {
             // This counts up instead of down...
             ignis.setShieldDurability(0);
         }
@@ -329,19 +326,38 @@
         // @ts-expect-error Known valid downcast
         const ignis = entity;
 
-        // This is here primarily to ensure that the health bar visuals are synced with their
-        // intended behavior.
         if (ignis.persistentData.getBoolean(MULTIPLAYER_FIGHT)) {
             renderIgnisShieldUnbreakable(ignis);
         }
-        if (ignis.getHealth() > 0) {
-            ensureIgnisHealthCapPerPhase(ignis);
-            stopHealingBeforePhaseTransition(ignis);
-        }
     })
 
-    // While this is already enforced per tick, this is here specifically to prevent extremely high damage from
-    // one-shotting Ignis.
+    NativeEvents.onEvent(LivingHealEvent, event => {
+        const entity = event.getEntity();
+        if (entity.getLevel().isClientSide()) {
+            return;
+        }
+        if (entity.getType() !== 'cataclysm:ignis') {
+            return;
+        }
+
+        /** @type {$Ignis_Entity} */
+        // @ts-expect-error Known valid downcast
+        const ignis = entity;
+
+        const currentPhase = ignis.getBossPhase();
+        const { upperHealthCap } = getIgnisHealthCaps(ignis);
+
+        const persistentData = ignis.getPersistentData();
+        if ((currentPhase < 1 && persistentData.getBoolean(REACHED_PHASE2_TRANSITION)) || (currentPhase < 2 && persistentData.getBoolean(REACHED_PHASE3_TRANSITION))) {
+            event.setCanceled(true);
+            return;
+        }
+
+        const maxHeal = Math.max(0, upperHealthCap - ignis.getHealth());
+        event.setAmount(Math.min(event.getAmount(), maxHeal));
+    });
+
+    // Clamp health after damage to the interval for the current phase.
     EntityEvents.afterHurt('cataclysm:ignis', event => {
         /** @type {$Ignis_Entity} */
         // @ts-expect-error Known valid downcast
@@ -352,16 +368,9 @@
             return;
         }
 
+        const { upperHealthCap, lowerHealthCap } = getIgnisHealthCaps(ignis);
         const currentHealth = ignis.getHealth();
-        const maxHealth = ignis.getMaxHealth();
-        const currentPhase = ignis.getBossPhase();
-
-        const upperHealthCap = currentPhase >= 2 ? maxHealth / 3
-                             : currentPhase >= 1 ? maxHealth * 2 / 3
-                             : maxHealth;
-        const lowerHealthCap = currentPhase >= 2 ? 0
-                             : currentPhase >= 1 ? (maxHealth / 3) - 0.001
-                             : (maxHealth * 2 / 3) - 0.001;
+        updatePhaseTransitionHealthLock(ignis); 
         ignis.setHealth(Math.max(lowerHealthCap, Math.min(currentHealth, upperHealthCap)));
     })
 })();
