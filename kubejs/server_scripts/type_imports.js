@@ -8,6 +8,10 @@
 /** @import { $ServerPlayer } from "@package/net/minecraft/server/level" */
 /** @import { $WitherBoss } from "@package/net/minecraft/world/entity/boss/wither" */
 /** @import { $LivingEntity, $EntityType, $Entity } from "@package/net/minecraft/world/entity" */
+/** @import { $Player } from "@package/net/minecraft/world/entity/player" */
 /** @import { $ResourceKey_ } from "@package/net/minecraft/resources" */
 /** @import { $TagKey_ } from "@package/net/minecraft/tags" */
 /** @import { $DamageType } from "@package/net/minecraft/world/damagesource" */
+
+/** @import { $UUID } from "@package/java/util" */
+

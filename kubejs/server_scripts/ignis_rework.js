@@ -5,6 +5,7 @@
     const $AttributeModifier$Operation = Java.loadClass('net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation');
     const $EquipmentSlot = Java.loadClass('net.minecraft.world.entity.EquipmentSlot');
     const $DamageTypeTags = Java.loadClass('net.minecraft.tags.DamageTypeTags');
+    const $DamageTypes = Java.loadClass('net.minecraft.world.damagesource.DamageTypes');
     const $ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation');
 
     const $EntityTickEvent$Pre = Java.loadClass('net.neoforged.neoforge.event.tick.EntityTickEvent$Pre');
@@ -17,10 +18,11 @@
     const EXTRA_SHIELD_DURABILITY = 'lustratio:shield_durability.extra';
     const LAST_KNOWN_PHASE = 'lustratio:last_known_phase';
 
-    const TAG_IN_SYSTEM_FORCED_SWITCH_TIME_ALLOWED = 'lustratio:tag_in.time_allowed';
-    const TAG_IN_SWITCH_FORCED_SWITCH_COOLDOWN = 100;
-    const TAG_IN_SWITCH_FORCED_SWITCH_PROXIMITY = 8.0
-    const TAG_IN_SYSTEM_CURRENT_TARGET = 'lustratio:tag_in.current_target';
+    const DUEL_SYSTEM_TARGET_SWITCH_TIME_ALLOWED = 'lustratio:ignis_duel.time_allowed';
+    const DUEL_SYSTEM_TARGET_SWITCH_COOLDOWN = 100;
+    const DUEL_SYSTEM_TARGET_SWITCH_PROXIMITY = 8.0
+    const DUEL_SYSTEM_CURRENT_TARGET = 'lustratio:ignis_duel.current_target';
+    const DUEL_SYSTEM_THIRD_PARTY_DAMAGE_MULTIPLIER = 0.15;
 
     const IGNIS_PROXIMITY_DIAMETER = 64 * 2;
 
@@ -219,8 +221,8 @@
 
         const currentTargetUuid = currentTarget.getUuid();
 
-        if (persistentData.hasUUID(TAG_IN_SYSTEM_CURRENT_TARGET)) {
-            const knownTargetUuid = persistentData.getUUID(TAG_IN_SYSTEM_CURRENT_TARGET);
+        if (persistentData.hasUUID(DUEL_SYSTEM_CURRENT_TARGET)) {
+            const knownTargetUuid = persistentData.getUUID(DUEL_SYSTEM_CURRENT_TARGET);
             // @ts-expect-error ProbeJS does not properly mark $UUID as extending $Object
             if (currentTargetUuid.equals(knownTargetUuid)) {
                 return;
@@ -228,10 +230,10 @@
         }
 
         // @ts-expect-error ProbeJS does not mark $UUID as assignable to $UUID_
-        persistentData.putUUID(TAG_IN_SYSTEM_CURRENT_TARGET, currentTargetUuid);
+        persistentData.putUUID(DUEL_SYSTEM_CURRENT_TARGET, currentTargetUuid);
         persistentData.putLong(
-            TAG_IN_SYSTEM_FORCED_SWITCH_TIME_ALLOWED,
-            entity.getServer().getOverworld().getTime() + TAG_IN_SWITCH_FORCED_SWITCH_COOLDOWN
+            DUEL_SYSTEM_TARGET_SWITCH_TIME_ALLOWED,
+            entity.getServer().getOverworld().getTime() + DUEL_SYSTEM_TARGET_SWITCH_COOLDOWN
         );
     });
 
@@ -387,11 +389,70 @@
         // Reduce the damage that Ignis takes from entities that aren't his target.
         // @ts-expect-error ProbeJS does not properly mark $UUID as extending $Object
         if (!(ignisTarget == null || (attacker && ignisTarget.getUuid().equals(attacker.getUuid())))) {
-            scaledDamage *= 0.15;
+            scaledDamage *= DUEL_SYSTEM_THIRD_PARTY_DAMAGE_MULTIPLIER;
         }
 
         event.setDamage(scaledDamage);
     })
+
+    EntityEvents.beforeHurt('minecraft:player', event => {
+        const damageSource = event.getSource();
+
+        // Do not reduce damage from arena hazards
+        // @ts-expect-error ProbeJS does not mark $ResourceKey<?> as assignable to $ResourceKey_<?>
+        if (damageSource.is($DamageTypes.IN_FIRE) || damageSource.is($DamageTypes.ON_FIRE) || damageSource.is($DamageTypes.LAVA)) {
+            return;
+        }
+
+        /** @type {$Player} */
+        // @ts-expect-error Known valid downcast
+        const player = event.getEntity();
+
+        const attacker = damageSource.getActual();
+
+        const playerPosition = player.position();
+        const scanBox = AABB.ofSize(
+            // @ts-expect-error ProbeJS does not mark $Vec3 as assignable to $Vec3_
+            playerPosition,
+            IGNIS_PROXIMITY_DIAMETER,
+            IGNIS_PROXIMITY_DIAMETER,
+            IGNIS_PROXIMITY_DIAMETER
+        );
+
+        const level = event.getLevel();
+        // @ts-expect-error ProbeJS does not mark $AABB as assignable to $AABB_
+        const entitiesNearby = level.getEntitiesWithin(scanBox);
+
+        let targetedByIgnis = false;
+        let attackedByTargetingIgnis = false;
+
+        const playerUuid = player.getUuid();
+        const attackerUuid = attacker ? attacker.getUuid() : null;
+
+        entitiesNearby.forEach(entity => {
+            if (entity.getType() != 'cataclysm:ignis') {
+                return;
+            }
+
+            /** @type {$Ignis_Entity} */
+            // @ts-expect-error Known valid downcast
+            const ignis = entity;
+
+            const target = ignis.getTarget();
+            // @ts-expect-error ProbeJS does not properly mark $UUID as extending $Object
+            if (target && target.getUuid().equals(playerUuid)) {
+                targetedByIgnis = true;
+                // @ts-expect-error ProbeJS does not properly mark $UUID as extending $Object
+                if (attackerUuid && attackerUuid.equals(ignis.getUuid())) {
+                    attackedByTargetingIgnis = true;
+                }
+            }
+        });
+
+        if (targetedByIgnis && !attackedByTargetingIgnis) {
+            event.setDamage(event.getDamage() * DUEL_SYSTEM_THIRD_PARTY_DAMAGE_MULTIPLIER);
+        }
+    });
 
     EntityEvents.afterHurt('cataclysm:ignis', event => {
         /** @type {$Ignis_Entity} */
@@ -424,7 +485,7 @@
         }
 
         const currentTime = server.getOverworld().getTime();
-        const forcedSwitchTimeAllowed = persistentData.getLong(TAG_IN_SYSTEM_FORCED_SWITCH_TIME_ALLOWED);
+        const forcedSwitchTimeAllowed = persistentData.getLong(DUEL_SYSTEM_TARGET_SWITCH_TIME_ALLOWED);
 
         if (forcedSwitchTimeAllowed > currentTime) {
             return;
@@ -443,16 +504,16 @@
         const targetDist = ignis.distanceToEntity(currentTarget);
         const attackerDist = ignis.distanceToEntity(attacker);
 
-        if (currentTarget && targetDist <= TAG_IN_SWITCH_FORCED_SWITCH_PROXIMITY && attackerDist >= targetDist - 2.0) {
+        if (currentTarget && targetDist <= DUEL_SYSTEM_TARGET_SWITCH_PROXIMITY && attackerDist >= targetDist - 2.0) {
             return;
         }
 
         ignis.setTarget(attacker);
         // @ts-expect-error ProbeJS does not mark $UUID as assignable to $UUID_
-        persistentData.putUUID(TAG_IN_SYSTEM_CURRENT_TARGET, attackerUuid);
+        persistentData.putUUID(DUEL_SYSTEM_CURRENT_TARGET, attackerUuid);
         persistentData.putLong(
-            TAG_IN_SYSTEM_FORCED_SWITCH_TIME_ALLOWED,
-            currentTime + TAG_IN_SWITCH_FORCED_SWITCH_COOLDOWN
+            DUEL_SYSTEM_TARGET_SWITCH_TIME_ALLOWED,
+            currentTime + DUEL_SYSTEM_TARGET_SWITCH_COOLDOWN
         );
     })
 })();
