@@ -11,7 +11,7 @@
     const LivingHealEvent = Java.loadClass('net.neoforged.neoforge.event.entity.living.LivingHealEvent');
 
     const ENTITY_INITIALIZED = 'lustratio:entity_initialized';
-    const MULTIPLAYER_FIGHT = 'lustratio:multiplayer_fight';
+    const MULTIPLAYER_SCALING_FACTOR = 'lustratio:multiplayer_scaling_factor';
 
     const IGNIS_PROXIMITY_DIAMETER = 64 * 2;
 
@@ -66,6 +66,7 @@
         });
 
         const scalingFactor = Math.max(0, playerCount - 1);
+        persistentData.putInt(MULTIPLAYER_SCALING_FACTOR, scalingFactor);
 
         const maxHealthAttribute = ignis.getAttribute('minecraft:generic.max_health');
         if (maxHealthAttribute) {
@@ -74,8 +75,6 @@
                 let newMaxHealth = baseMaxHealth * Math.min(1 + 0.15 * scalingFactor, 2.0);
                 // Multiplayer negates Ignis's directional shield. The flat bonus health is compensation for it.
                 maxHealthAttribute.setBaseValue(newMaxHealth);
-
-                persistentData.putBoolean(MULTIPLAYER_FIGHT, true);
             }
 
             ignis.setHealth(ignis.getMaxHealth());
@@ -99,6 +98,11 @@
         const fireMagicResist = ignis.getAttribute('irons_spellbooks:fire_magic_resist');
         if (fireMagicResist) {
             fireMagicResist.setBaseValue(1.5);
+        }
+
+        const protPierceAttribute = ignis.getAttribute('apothic_attributes:prot_pierce');
+        if (protPierceAttribute) {
+            protPierceAttribute.setBaseValue(Math.min(2 * scalingFactor, 10));
         }
 
         const protShredAttribute = ignis.getAttribute('apothic_attributes:prot_shred');
@@ -325,7 +329,7 @@
         // @ts-expect-error Known valid downcast
         const ignis = entity;
 
-        if (ignis.persistentData.getBoolean(MULTIPLAYER_FIGHT)) {
+        if (ignis.persistentData.getInt(MULTIPLAYER_SCALING_FACTOR) > 0) {
             renderIgnisShieldUnbreakable(ignis);
         }
     })
@@ -352,8 +356,13 @@
             return;
         }
 
+        // More players means more opportunities for Ignis to land hits on less skilled players,
+        // especially on Phase 3. To prevent the fight from being a massive heal-fest for Ignis, his
+        // healing on hit is scaled down when more players are present.
         const maxHeal = Math.max(0, upperHealthCap - ignis.getHealth());
-        event.setAmount(Math.min(event.getAmount(), maxHeal));
+        const scalingFactor = persistentData.getInt(MULTIPLAYER_SCALING_FACTOR);
+        const healingAmount = event.getAmount() / Math.min(1 + 0.075 * scalingFactor, 1.75);
+        event.setAmount(Math.min(healingAmount, maxHeal));
     });
 
     EntityEvents.beforeHurt('cataclysm:ignis', event => {
