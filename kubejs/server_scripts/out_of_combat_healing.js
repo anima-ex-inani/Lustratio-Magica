@@ -49,7 +49,7 @@
         }
 
         if (persistentData.contains(LAST_COMBAT_TICK_DATA_NAME)) {
-            const lastCurrentDamage = persistentData.getLong(LAST_COMBAT_TICK_DATA_NAME);
+            let lastCurrentDamage = persistentData.getLong(LAST_COMBAT_TICK_DATA_NAME);
             if (currentTime - lastCurrentDamage < LAST_COMBAT_TICK_HEALING_THRESHOLD) {
                 // Player took damage recently. Due to how powerful this healing is, this
                 // should not be given to in-combat players.
