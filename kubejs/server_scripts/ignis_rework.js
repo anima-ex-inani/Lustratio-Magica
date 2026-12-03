@@ -20,7 +20,7 @@
 
     const DUEL_SYSTEM_TARGET_SWITCH_TIME_ALLOWED = 'lustratio:ignis_duel.time_allowed';
     const DUEL_SYSTEM_TARGET_SWITCH_COOLDOWN = 100;
-    const DUEL_SYSTEM_TARGET_SWITCH_PROXIMITY = 8.0
+    const DUEL_SYSTEM_TARGET_SWITCH_PROXIMITY = 12.0
     const DUEL_SYSTEM_CURRENT_TARGET = 'lustratio:ignis_duel.current_target';
     const DUEL_SYSTEM_THIRD_PARTY_DAMAGE_MULTIPLIER = 0.15;
 
