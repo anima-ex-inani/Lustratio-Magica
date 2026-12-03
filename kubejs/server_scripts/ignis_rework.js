@@ -17,9 +17,14 @@
     const EXTRA_SHIELD_DURABILITY = 'lustratio:shield_durability.extra';
     const LAST_KNOWN_PHASE = 'lustratio:last_known_phase';
 
+    const TAG_IN_SYSTEM_FORCED_SWITCH_TIME_ALLOWED = 'lustratio:tag_in.time_allowed';
+    const TAG_IN_SWITCH_FORCED_SWITCH_COOLDOWN = 100;
+    const TAG_IN_SWITCH_FORCED_SWITCH_PROXIMITY = 8.0
+    const TAG_IN_SYSTEM_CURRENT_TARGET = 'lustratio:tag_in.current_target';
+
     const IGNIS_PROXIMITY_DIAMETER = 64 * 2;
 
-    const BLUE_FLAME_BUFF_RESOURCE_NAME = $ResourceLocation.fromNamespaceAndPath('lustratio', 'blue_flame_buff');
+    const SOUL_FIRE_BUFF_RESOURCE_NAME = $ResourceLocation.fromNamespaceAndPath('lustratio', 'soul_fire_buff');
     const BERSERK_BUFF_RESOURCE_NAME = $ResourceLocation.fromNamespaceAndPath('lustratio', 'berserk');
 
     /**
@@ -206,6 +211,28 @@
                 ));
             }
         }
+
+        const currentTarget = ignis.getTarget();
+        if (!currentTarget) {
+            return;
+        }
+
+        const currentTargetUuid = currentTarget.getUuid();
+
+        if (persistentData.hasUUID(TAG_IN_SYSTEM_CURRENT_TARGET)) {
+            const knownTargetUuid = persistentData.getUUID(TAG_IN_SYSTEM_CURRENT_TARGET);
+            // @ts-expect-error ProbeJS does not properly mark $UUID as extending $Object
+            if (currentTargetUuid.equals(knownTargetUuid)) {
+                return;
+            }
+        }
+
+        // @ts-expect-error ProbeJS does not mark $UUID as assignable to $UUID_
+        persistentData.putUUID(TAG_IN_SYSTEM_CURRENT_TARGET, currentTargetUuid);
+        persistentData.putLong(
+            TAG_IN_SYSTEM_FORCED_SWITCH_TIME_ALLOWED,
+            entity.getServer().getOverworld().getTime() + TAG_IN_SWITCH_FORCED_SWITCH_COOLDOWN
+        );
     });
 
     /**
@@ -370,9 +397,13 @@
         /** @type {$Ignis_Entity} */
         // @ts-expect-error Known valid downcast
         const ignis = event.getEntity();
+        const persistentData = ignis.getPersistentData();
+        const server = event.getServer();
+
+        const damageSource = event.getSource();
 
         // @ts-expect-error ProbeJS does not mark $TagKey<?> as assignable to $TagKey_<?>
-        if (event.getSource().is($DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+        if (damageSource.is($DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             // Prevent this from stopping /kill
             return;
         }
@@ -381,5 +412,47 @@
         const currentHealth = ignis.getHealth();
         updatePhaseTransitionHealthLock(ignis);
         ignis.setHealth(Math.max(lowerHealthCap, Math.min(currentHealth, upperHealthCap)));
+
+        const attacker = damageSource.getActual();
+        if (!attacker || !attacker.isLiving()) {
+            return;
+        }
+        const currentTarget = ignis.getTarget();
+        if (!currentTarget) {
+            // Let Cataclysm handle how to switch targets when Ignis takes damage without a target.
+            return;
+        }
+
+        const currentTime = server.getOverworld().getTime();
+        const forcedSwitchTimeAllowed = persistentData.getLong(TAG_IN_SYSTEM_FORCED_SWITCH_TIME_ALLOWED);
+
+        if (forcedSwitchTimeAllowed > currentTime) {
+            return;
+        }
+
+        const attackerUuid = attacker.getUuid();
+
+        const currentTargetUuid = currentTarget.getUuid();
+
+        // @ts-expect-error ProbeJS does not properly mark $UUID as extending $Object
+        if (attackerUuid.equals(currentTargetUuid)) {
+            return;
+        }
+
+        // @ts-expect-error ProbeJS does not properly mark $LivingEntity as extending $Entity
+        const targetDist = ignis.distanceToEntity(currentTarget);
+        const attackerDist = ignis.distanceToEntity(attacker);
+
+        if (currentTarget && targetDist <= TAG_IN_SWITCH_FORCED_SWITCH_PROXIMITY && attackerDist >= targetDist - 2.0) {
+            return;
+        }
+
+        ignis.setTarget(attacker);
+        // @ts-expect-error ProbeJS does not mark $UUID as assignable to $UUID_
+        persistentData.putUUID(TAG_IN_SYSTEM_CURRENT_TARGET, attackerUuid);
+        persistentData.putLong(
+            TAG_IN_SYSTEM_FORCED_SWITCH_TIME_ALLOWED,
+            currentTime + TAG_IN_SWITCH_FORCED_SWITCH_COOLDOWN
+        );
     })
 })();
