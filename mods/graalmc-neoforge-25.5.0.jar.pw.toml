@@ -1,0 +1,12 @@
+name = "graalmc-neoforge-25.5.0"
+filename = "graalmc-neoforge-25.5.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/bjcrgPcA/versions/O8qtoV6d/graalmc-neoforge-25.5.0.jar"
+hash-format = "sha512"
+hash = "5d8c6178df066b1f6b9aa122bd370dfeef3c7c50c561a86c5a81537a9d927d11c0b03d92a8d5b22e7b2e259c6c5a379383bb3680aab7304c699f5b1885e865c9"
+
+[update.modrinth]
+mod-id = "bjcrgPcA"
+version = "O8qtoV6d"
