@@ -65,8 +65,7 @@ the repository is safe to import into a launcher. For versions safe to import, c
 
 -   Better Combat x Cataclysm Spellbooks Compatibility
 -   Cataclysm x YUNG's Better Nether Fortresses
--   Cataclysm: Spellbooks
--   Deeper and Darker: Spellbooks
+remove -   Deeper and Darker: Spellbooks
 -   Iron's Spellbooks KubeJS
 -   KubeJS Curios
 -   Terraphilic
