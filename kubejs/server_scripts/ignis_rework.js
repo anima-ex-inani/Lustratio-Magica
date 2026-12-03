@@ -375,14 +375,6 @@
 
         let scaledDamage = event.getDamage();
 
-        // @ts-expect-error ProbeJS does not mark $TagKey<?> as assignable to $TagKey_<?>
-        if (damageSource.is($DamageTypeTags.IS_PROJECTILE)) {
-            // Give arrows and tridents additional damage to make them somewhat comparable to spells
-            if (ignis.getBossPhase() == 0) {
-                scaledDamage *= 1.25;
-            }
-        }
-
         const ignisTarget = ignis.getTarget();
         const attacker = damageSource.getActual();
 
