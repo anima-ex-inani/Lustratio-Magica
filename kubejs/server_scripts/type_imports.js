@@ -7,4 +7,7 @@
 /** @import { $Attribute, $AttributeModifier } from "@package/net/minecraft/world/entity/ai/attributes" */
 /** @import { $ServerPlayer } from "@package/net/minecraft/server/level" */
 /** @import { $WitherBoss } from "@package/net/minecraft/world/entity/boss/wither" */
-/** @import { $LivingEntity } from "@package/net/minecraft/world/entity"; */
+/** @import { $LivingEntity, $EntityType, $Entity } from "@package/net/minecraft/world/entity" */
+/** @import { $ResourceKey_ } from "@package/net/minecraft/resources" */
+/** @import { $TagKey_ } from "@package/net/minecraft/tags" */
+/** @import { $DamageType } from "@package/net/minecraft/world/damagesource" */

@@ -1,6 +1,4 @@
-import type { $ResourceKey_ } from "@package/net/minecraft/resources";
-import type { $TagKey_ } from "@package/net/minecraft/tags";
-import type { $DamageType } from "@package/net/minecraft/world/damagesource";
+// @ts-check
 
 (() => {
     const LAST_COMBAT_TICK_DATA_NAME = 'lustratio:last_damage_taken';
@@ -49,15 +47,39 @@ import type { $DamageType } from "@package/net/minecraft/world/damagesource";
         // player.sendData(OUT_OF_COMBAT_HEALING_CHANNEL, { active: true });
     });
 
+    /** @type {Map<number, Array<$ResourceKey_<$EntityType<$Entity>>>>} */
+    const IN_COMBAT_PROXIMITY = new Map([
+        [48, ['cataclysm:the_harbinger']],
+        [64, ['cataclysm:ignis']],
+        [76, ['cataclysm:netherite_monstrosity']],
+        [128, ['minecraft:wither']]
+    ]);
+
     PlayerEvents.tick((event) => {
         const player = event.getPlayer();
         const persistentData = player.getPersistentData();
+        const currentTime = event.getServer().getOverworld().getTime();
+        const playerPosition = player.position();
+
+        for (const [distance, entitiesToCheck] of IN_COMBAT_PROXIMITY) {
+            // @ts-expect-error ProbeJS does not mark $Vec3 as assignable to $Vec3_
+            let scanBox = AABB.ofSize(playerPosition, distance * 2, distance * 2, distance * 2);
+
+            // @ts-expect-error ProbeJS does not mark $AABB as assignable to $AABB_
+            let nearbyEntities = event.getLevel().getEntitiesWithin(scanBox);
+
+            // @ts-expect-error $Entity#getType returns a string in KubeJS instead of an $EntityType
+            if (!nearbyEntities.filter(entity => entitiesToCheck.includes(entity.getType())).isEmpty()) {
+                persistentData.putBoolean(OUT_OF_COMBAT_HEALING_DATA_NAME, false);
+                persistentData.putLong(LAST_COMBAT_TICK_DATA_NAME, currentTime)
+            }
+        }
+
         if (!persistentData.getBoolean(OUT_OF_COMBAT_HEALING_DATA_NAME)) {
             return;
         }
 
         const healStartTime = persistentData.getLong(OUT_OF_COMBAT_HEALING_START_DATA_NAME);
-        const currentTime = event.getServer().getOverworld().getTime();
         const currentHealTime = currentTime - healStartTime;
 
         if (currentHealTime % 4 !== 0) {
@@ -73,10 +95,12 @@ import type { $DamageType } from "@package/net/minecraft/world/damagesource";
         }
     })
 
-    const IGNORED_DAMAGE_TYPES: $ResourceKey_<$DamageType>[] = [
+    /** @type {$ResourceKey_<$DamageType>[]} */
+    const IGNORED_DAMAGE_TYPES = [
     ];
 
-    const IGNORED_DAMAGE_TYPE_TAGS: $TagKey_<$DamageType>[] = [
+    /** @type {$TagKey_<$DamageType>[]} */
+    const IGNORED_DAMAGE_TYPE_TAGS = [
     ];
 
     EntityEvents.afterHurt((event) => {
