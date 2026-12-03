@@ -6,7 +6,7 @@
 	#Cooldown after a parry attempt in ticks (1 second = 20 ticks).
 	# Default: 20
 	# Range: 0 ~ 1200
-	parryCooldownTicks = 20
+	parryCooldownTicks = 50
 	#If true, landing a successful parry instantly resets the cooldown. (Default: true)
 	enableChainMode = true
 	#If true, you may only parry while holding an item that grants attack damage.
@@ -34,7 +34,7 @@
 	#Share of the parried damage dealt back to a melee attacker. (Default: 0.75)
 	# Default: 0.75
 	# Range: 0.0 ~ 20.0
-	meleeCounterMultiplier = 0.75
+	meleeCounterMultiplier = 0.5
 	#Upper limit on the damage a single counter-attack can deal. (Default: 20.0)
 	# Default: 20.0
 	# Range: 0.0 ~ 2048.0
@@ -42,7 +42,7 @@
 	#Knockback applied to a countered melee attacker. 0.0 disables it. (Default: 1.5)
 	# Default: 1.5
 	# Range: 0.0 ~ 10.0
-	meleeCounterKnockback = 1.5
+	meleeCounterKnockback = 1.0
 
 ["Perfect Parry Settings"]
 	#Rewards parrying at the last possible moment. A parry counts as perfect
@@ -58,7 +58,7 @@
 	#Counter-attack damage multiplier on a perfect parry. (Default: 2.0)
 	# Default: 2.0
 	# Range: 1.0 ~ 20.0
-	perfectDamageMultiplier = 1.75
+	perfectDamageMultiplier = 3.0
 	#Fall-parry launch multiplier on a perfect parry, so a perfectly timed
 	#fall parry throws you twice as far. (Default: 2.0)
 	# Default: 2.0
