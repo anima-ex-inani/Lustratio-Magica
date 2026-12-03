@@ -88,9 +88,10 @@ These notes are relative to the default configurations of the core mods.
     Apothic Attributes.
 -   All the Cataclysm bosses have been retuned stat-wise to integrate with the modpack's combat
     mods.
+    -   Some of them play differently from how they should from their base mods, though none of
+        their core behaviors have been changed.
     -   All damage caps have been removed. This does not mean that you can start skipping phases for
         bosses with multiple phases.
-    -   (Multiplayer-only) Ignis's shield no longer breaks beyond going into Phase 3.
 -   Backpacks have been made much smaller. Accordingly, their crafting recipe has been cheapened and
     the Tank Upgrade now gains more capacity per removed slot.
 -   Sophisticated Storage upgraded chests and barrels have been made smaller.
