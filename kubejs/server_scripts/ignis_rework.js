@@ -39,7 +39,7 @@
      */
     function setProtection(entity, level) {
         // @ts-expect-error Item with attached NBT data is a valid $ItemStack_
-        const dummyBoots = Item.of(`minecraft:leather_boots[unbreakable={},attribute_modifiers=[],enchantments={levels:{"minecraft:protection":${level},"minecraft:vanishing_curse":1}}]`);
+        let dummyBoots = Item.of(`minecraft:leather_boots[unbreakable={},attribute_modifiers=[],enchantments={levels:{"minecraft:protection":${level},"minecraft:vanishing_curse":1}}]`);
         // @ts-expect-error ProbeJS does not mark $EquipmentSlot as assignable to $EquipmentSlot_
         entity.setItemSlot($EquipmentSlot.FEET, dummyBoots);
         // @ts-expect-error ProbeJS does not mark $EquipmentSlot as assignable to $EquipmentSlot_
@@ -49,8 +49,8 @@
     EntityEvents.spawned('cataclysm:ignis', event => {
         /** @type {$Ignis_Entity} */
         // @ts-expect-error Known valid downcast
-        const ignis = event.getEntity();
-        const persistentData = ignis.getPersistentData();
+        let ignis = event.getEntity();
+        let persistentData = ignis.getPersistentData();
 
         if (persistentData.getBoolean(ENTITY_INITIALIZED)) {
             return;
@@ -58,13 +58,13 @@
 
         persistentData.putBoolean(ENTITY_INITIALIZED, true);
 
-        const spawnPosition = ignis.position();
+        let spawnPosition = ignis.position();
         // @ts-expect-error ProbeJS does not mark $Vec3 as assignable to $Vec3_
-        const playerScanBox = AABB.ofSize(spawnPosition, IGNIS_PROXIMITY_DIAMETER, IGNIS_PROXIMITY_DIAMETER, IGNIS_PROXIMITY_DIAMETER);
+        let playerScanBox = AABB.ofSize(spawnPosition, IGNIS_PROXIMITY_DIAMETER, IGNIS_PROXIMITY_DIAMETER, IGNIS_PROXIMITY_DIAMETER);
 
-        const level = event.getLevel();
+        let level = event.getLevel();
         // @ts-expect-error ProbeJS does not mark $AABB as assignable to $AABB_
-        const entitiesNearby = level.getEntitiesWithin(playerScanBox);
+        let entitiesNearby = level.getEntitiesWithin(playerScanBox);
 
         let playerCount = 0;
         entitiesNearby.forEach((entity) => {
@@ -79,35 +79,35 @@
             playerCount += 1;
         });
 
-        const scalingFactor = Math.max(0, playerCount - 1);
+        let scalingFactor = Math.max(0, playerCount - 1);
         persistentData.putInt(MULTIPLAYER_SCALING_FACTOR, scalingFactor);
         persistentData.putInt(EXTRA_SHIELD_DURABILITY, Math.floor(scalingFactor / 2));
         persistentData.putInt(LAST_KNOWN_SHIELD_DURABILITY, ignis.getShieldDurability());
         persistentData.putInt(LAST_KNOWN_PHASE, ignis.getBossPhase());
 
-        const armorAttribute = ignis.getAttribute('minecraft:generic.armor');
+        let armorAttribute = ignis.getAttribute('minecraft:generic.armor');
         if (armorAttribute) {
             armorAttribute.setBaseValue(15);
         }
 
-        const armorToughnessAttribute = ignis.getAttribute('minecraft:generic.armor_toughness');
+        let armorToughnessAttribute = ignis.getAttribute('minecraft:generic.armor_toughness');
         if (armorToughnessAttribute) {
             armorToughnessAttribute.setBaseValue(10);
         }
 
-        const fireMagicResist = ignis.getAttribute('irons_spellbooks:fire_magic_resist');
+        let fireMagicResist = ignis.getAttribute('irons_spellbooks:fire_magic_resist');
         if (fireMagicResist) {
             // -66% damage taken from fire spells; affected by Iron's Spells' softcap formula which
             // is why it isn't 75%.
             fireMagicResist.setBaseValue(1.75);
         }
 
-        const protPierceAttribute = ignis.getAttribute('apothic_attributes:prot_pierce');
+        let protPierceAttribute = ignis.getAttribute('apothic_attributes:prot_pierce');
         if (protPierceAttribute) {
             protPierceAttribute.setBaseValue(Math.min(1 * scalingFactor, 8));
         }
 
-        const protShredAttribute = ignis.getAttribute('apothic_attributes:prot_shred');
+        let protShredAttribute = ignis.getAttribute('apothic_attributes:prot_shred');
         if (protShredAttribute) {
             protShredAttribute.setBaseValue(0.2);
         }
@@ -117,8 +117,8 @@
     });
 
     NativeEvents.onEvent($EntityTickEvent$Pre, event => {
-        const entity = event.getEntity();
-        const level = entity.getLevel();
+        let entity = event.getEntity();
+        let level = entity.getLevel();
         if (level.isClientSide()) {
             return;
         }
@@ -128,17 +128,17 @@
 
         /** @type {$Ignis_Entity} */
         // @ts-expect-error Known valid downcast
-        const ignis = entity;
-        const persistentData = ignis.getPersistentData();
+        let ignis = entity;
+        let persistentData = ignis.getPersistentData();
 
-        const armorAttribute = ignis.getAttribute('minecraft:generic.armor');
-        const armorToughnessAttribute = ignis.getAttribute('minecraft:generic.armor_toughness');
-        const armorShred = ignis.getAttribute('apothic_attributes:armor_shred');
-        const protShredAttribute = ignis.getAttribute('apothic_attributes:prot_shred');
+        let armorAttribute = ignis.getAttribute('minecraft:generic.armor');
+        let armorToughnessAttribute = ignis.getAttribute('minecraft:generic.armor_toughness');
+        let armorShred = ignis.getAttribute('apothic_attributes:armor_shred');
+        let protShredAttribute = ignis.getAttribute('apothic_attributes:prot_shred');
 
-        const currentPhase = ignis.getBossPhase();
-        const lastKnownPhase = persistentData.getInt(LAST_KNOWN_PHASE);
-        const scalingFactor = persistentData.getInt(MULTIPLAYER_SCALING_FACTOR);
+        let currentPhase = ignis.getBossPhase();
+        let lastKnownPhase = persistentData.getInt(LAST_KNOWN_PHASE);
+        let scalingFactor = persistentData.getInt(MULTIPLAYER_SCALING_FACTOR);
 
         if (lastKnownPhase != currentPhase) {
             switch (currentPhase) {
@@ -217,7 +217,7 @@
             }
         }
 
-        const currentTarget = ignis.getTarget();
+        let currentTarget = ignis.getTarget();
         if (!currentTarget) {
             return;
         }
@@ -225,12 +225,12 @@
         if (currentTarget.isPlayer()) {
             if ($Services.PLATFORM.getPlayerData(currentTarget).isIncapacitated()) {
                 // If his current target is incapacitated, switch targets to whoever is reviving his target.
-                const reviverScanBox = currentTarget.getBoundingBox().inflate(3);
+                let reviverScanBox = currentTarget.getBoundingBox().inflate(3);
                 // @ts-expect-error ProbeJS does not mark $AABB as assignable to $AABB_
-                const nearbyEntities = level.getEntitiesWithin(reviverScanBox);
+                let nearbyEntities = level.getEntitiesWithin(reviverScanBox);
 
                 /** @type {Array<$Player>} */
-                const validTargets = [];
+                let validTargets = [];
                 nearbyEntities
                     .filterPlayers()
                     .forEach(player => {
@@ -263,10 +263,10 @@
             }
         }
 
-        const currentTargetUuid = currentTarget.getUuid();
+        let currentTargetUuid = currentTarget.getUuid();
 
         if (persistentData.hasUUID(DUEL_SYSTEM_CURRENT_TARGET)) {
-            const knownTargetUuid = persistentData.getUUID(DUEL_SYSTEM_CURRENT_TARGET);
+            let knownTargetUuid = persistentData.getUUID(DUEL_SYSTEM_CURRENT_TARGET);
             // @ts-expect-error ProbeJS does not properly mark $UUID as extending $Object
             if (currentTargetUuid.equals(knownTargetUuid)) {
                 return;
@@ -286,24 +286,24 @@
      * @param {$Ignis_Entity} ignis
      */
     function getIgnisHealthCaps(ignis) {
-        const maxHealth = ignis.getMaxHealth();
-        const currentPhase = ignis.getBossPhase();
+        let maxHealth = ignis.getMaxHealth();
+        let currentPhase = ignis.getBossPhase();
 
-        const upperHealthCap = currentPhase >= 2 ? maxHealth / 3
+        let upperHealthCap = currentPhase >= 2 ? maxHealth / 3
             : currentPhase >= 1 ? maxHealth * 2 / 3
                 : maxHealth;
 
         // Lowered by 0.001 to stop potential floating-point rounding errors from stopping Ignis's
         // actual phase transitions. 
-        const lowerHealthCap = currentPhase >= 2 ? 0
+        let lowerHealthCap = currentPhase >= 2 ? 0
             : currentPhase >= 1 ? maxHealth / 3 - 0.001
                 : maxHealth * 2 / 3 - 0.001;
 
         return { upperHealthCap, lowerHealthCap };
     }
 
-    const REACHED_PHASE2_TRANSITION = 'lustratio:reached_phase2_transition';
-    const REACHED_PHASE3_TRANSITION = 'lustratio:reached_phase3_transition';
+    let REACHED_PHASE2_TRANSITION = 'lustratio:reached_phase2_transition';
+    let REACHED_PHASE3_TRANSITION = 'lustratio:reached_phase3_transition';
 
     /**
      * Prevent Ignis from healing out of the phase transition threshold when he reaches it.
@@ -316,11 +316,11 @@
      * @param {$Ignis_Entity} ignis 
      */
     function updatePhaseTransitionHealthLock(ignis) {
-        const persistentData = ignis.getPersistentData();
-        const currentHealth = ignis.getHealth();
-        const maxHealth = ignis.getMaxHealth();
-        const phase2TransitionThreshold = maxHealth * 2 / 3 - 0.001;
-        const phase3TransitionThreshold = maxHealth / 3 - 0.001;
+        let persistentData = ignis.getPersistentData();
+        let currentHealth = ignis.getHealth();
+        let maxHealth = ignis.getMaxHealth();
+        let phase2TransitionThreshold = maxHealth * 2 / 3 - 0.001;
+        let phase3TransitionThreshold = maxHealth / 3 - 0.001;
 
         // Additional delta to ensure that "approximately equal" is also covered.
         if (currentHealth <= phase2TransitionThreshold + 0.001) {
@@ -331,7 +331,7 @@
             persistentData.putBoolean(REACHED_PHASE3_TRANSITION, true);
         }
 
-        const currentPhase = ignis.getBossPhase();
+        let currentPhase = ignis.getBossPhase();
 
         if (persistentData.getBoolean(REACHED_PHASE2_TRANSITION) && currentPhase < 1) {
             ignis.setHealth(phase2TransitionThreshold - 0.001);
@@ -349,7 +349,7 @@
     }
 
     NativeEvents.onEvent($EntityTickEvent$Post, event => {
-        const entity = event.getEntity();
+        let entity = event.getEntity();
         if (entity.getLevel().isClientSide()) {
             return;
         }
@@ -359,13 +359,13 @@
 
         /** @type {$Ignis_Entity} */
         // @ts-expect-error Known valid downcast
-        const ignis = entity;
-        const persistentData = ignis.getPersistentData();
-        const lastKnownShieldDurability = persistentData.getInt(LAST_KNOWN_SHIELD_DURABILITY);
-        const currentShieldDurability = ignis.getShieldDurability();
+        let ignis = entity;
+        let persistentData = ignis.getPersistentData();
+        let lastKnownShieldDurability = persistentData.getInt(LAST_KNOWN_SHIELD_DURABILITY);
+        let currentShieldDurability = ignis.getShieldDurability();
 
         if (lastKnownShieldDurability < currentShieldDurability) {
-            const extraShieldDurability = persistentData.getInt(EXTRA_SHIELD_DURABILITY);
+            let extraShieldDurability = persistentData.getInt(EXTRA_SHIELD_DURABILITY);
             if (extraShieldDurability > 0) {
                 ignis.setShieldDurability(lastKnownShieldDurability);
                 persistentData.putInt(EXTRA_SHIELD_DURABILITY, extraShieldDurability - 1);
@@ -386,7 +386,7 @@
     });
 
     NativeEvents.onEvent($LivingHealEvent, event => {
-        const entity = event.getEntity();
+        let entity = event.getEntity();
         if (entity.getLevel().isClientSide()) {
             return;
         }
@@ -396,31 +396,31 @@
 
         /** @type {$Ignis_Entity} */
         // @ts-expect-error Known valid downcast
-        const ignis = entity;
+        let ignis = entity;
 
-        const currentPhase = ignis.getBossPhase();
-        const { upperHealthCap } = getIgnisHealthCaps(ignis);
+        let currentPhase = ignis.getBossPhase();
+        let { upperHealthCap } = getIgnisHealthCaps(ignis);
 
-        const persistentData = ignis.getPersistentData();
+        let persistentData = ignis.getPersistentData();
         if ((currentPhase < 1 && persistentData.getBoolean(REACHED_PHASE2_TRANSITION)) || (currentPhase < 2 && persistentData.getBoolean(REACHED_PHASE3_TRANSITION))) {
             event.setCanceled(true);
             return;
         }
 
-        const maxHeal = Math.max(0, upperHealthCap - ignis.getHealth());
+        let maxHeal = Math.max(0, upperHealthCap - ignis.getHealth());
         event.setAmount(Math.min(event.getAmount(), maxHeal));
     });
 
     EntityEvents.beforeHurt('cataclysm:ignis', event => {
         /** @type {$Ignis_Entity} */
         // @ts-expect-error Known valid downcast
-        const ignis = event.getEntity();
-        const damageSource = event.getSource();
+        let ignis = event.getEntity();
+        let damageSource = event.getSource();
 
         let scaledDamage = event.getDamage();
 
-        const ignisTarget = ignis.getTarget();
-        const attacker = damageSource.getActual();
+        let ignisTarget = ignis.getTarget();
+        let attacker = damageSource.getActual();
 
         // Reduce the damage that Ignis takes from entities that aren't his target.
         // @ts-expect-error ProbeJS does not properly mark $UUID as extending $Object
@@ -432,7 +432,7 @@
     })
 
     EntityEvents.beforeHurt('minecraft:player', event => {
-        const damageSource = event.getSource();
+        let damageSource = event.getSource();
 
         // Do not reduce damage from arena hazards
         // @ts-expect-error ProbeJS does not mark $ResourceKey<?> as assignable to $ResourceKey_<?>
@@ -442,12 +442,12 @@
 
         /** @type {$Player} */
         // @ts-expect-error Known valid downcast
-        const player = event.getEntity();
+        let player = event.getEntity();
 
-        const attacker = damageSource.getActual();
+        let attacker = damageSource.getActual();
 
-        const playerPosition = player.position();
-        const scanBox = AABB.ofSize(
+        let playerPosition = player.position();
+        let scanBox = AABB.ofSize(
             // @ts-expect-error ProbeJS does not mark $Vec3 as assignable to $Vec3_
             playerPosition,
             IGNIS_PROXIMITY_DIAMETER,
@@ -455,15 +455,15 @@
             IGNIS_PROXIMITY_DIAMETER
         );
 
-        const level = event.getLevel();
+        let level = event.getLevel();
         // @ts-expect-error ProbeJS does not mark $AABB as assignable to $AABB_
-        const entitiesNearby = level.getEntitiesWithin(scanBox);
+        let entitiesNearby = level.getEntitiesWithin(scanBox);
 
         let targetedByIgnis = false;
         let attackedByTargetingIgnis = false;
 
-        const playerUuid = player.getUuid();
-        const attackerUuid = attacker ? attacker.getUuid() : null;
+        let playerUuid = player.getUuid();
+        let attackerUuid = attacker ? attacker.getUuid() : null;
 
         entitiesNearby.forEach(entity => {
             if (entity.getType() != 'cataclysm:ignis') {
@@ -472,9 +472,9 @@
 
             /** @type {$Ignis_Entity} */
             // @ts-expect-error Known valid downcast
-            const ignis = entity;
+            let ignis = entity;
 
-            const target = ignis.getTarget();
+            let target = ignis.getTarget();
             // @ts-expect-error ProbeJS does not properly mark $UUID as extending $Object
             if (target && target.getUuid().equals(playerUuid)) {
                 targetedByIgnis = true;
@@ -493,11 +493,11 @@
     EntityEvents.afterHurt('cataclysm:ignis', event => {
         /** @type {$Ignis_Entity} */
         // @ts-expect-error Known valid downcast
-        const ignis = event.getEntity();
-        const persistentData = ignis.getPersistentData();
-        const server = event.getServer();
+        let ignis = event.getEntity();
+        let persistentData = ignis.getPersistentData();
+        let server = event.getServer();
 
-        const damageSource = event.getSource();
+        let damageSource = event.getSource();
 
         // @ts-expect-error ProbeJS does not mark $TagKey<?> as assignable to $TagKey_<?>
         if (damageSource.is($DamageTypeTags.BYPASSES_INVULNERABILITY)) {
@@ -505,27 +505,27 @@
             return;
         }
 
-        const { upperHealthCap, lowerHealthCap } = getIgnisHealthCaps(ignis);
-        const currentHealth = ignis.getHealth();
+        let { upperHealthCap, lowerHealthCap } = getIgnisHealthCaps(ignis);
+        let currentHealth = ignis.getHealth();
         updatePhaseTransitionHealthLock(ignis);
         ignis.setHealth(Math.max(lowerHealthCap, Math.min(currentHealth, upperHealthCap)));
 
-        const attacker = damageSource.getActual();
+        let attacker = damageSource.getActual();
         if (!attacker || !attacker.isLiving()) {
             return;
         }
-        const currentTarget = ignis.getTarget();
+        let currentTarget = ignis.getTarget();
         if (!currentTarget) {
             // Let Cataclysm handle how to switch targets when Ignis takes damage without a target.
             return;
         }
 
-        const currentTime = server.getOverworld().getTime();
-        const forcedSwitchTimeAllowed = persistentData.getLong(DUEL_SYSTEM_TARGET_SWITCH_TIME_ALLOWED);
+        let currentTime = server.getOverworld().getTime();
+        let forcedSwitchTimeAllowed = persistentData.getLong(DUEL_SYSTEM_TARGET_SWITCH_TIME_ALLOWED);
 
-        const attackerUuid = attacker.getUuid();
+        let attackerUuid = attacker.getUuid();
 
-        const currentTargetUuid = currentTarget.getUuid();
+        let currentTargetUuid = currentTarget.getUuid();
 
         // @ts-expect-error ProbeJS does not properly mark $UUID as extending $Object
         if (attackerUuid.equals(currentTargetUuid)) {
@@ -533,15 +533,15 @@
         }
 
         // @ts-expect-error ProbeJS does not properly mark $LivingEntity as extending $Entity
-        const targetDist = ignis.distanceToEntity(currentTarget);
-        const attackerDist = ignis.distanceToEntity(attacker);
+        let targetDist = ignis.distanceToEntity(currentTarget);
+        let attackerDist = ignis.distanceToEntity(attacker);
 
         // Allow a new attacker to take Ignis's aggro away from a downed target
         if (currentTarget.isPlayer()) {
-            const targetIncapData = $Services.PLATFORM.getPlayerData(currentTarget);
+            let targetIncapData = $Services.PLATFORM.getPlayerData(currentTarget);
             if (targetIncapData.isIncapacitated()) {
-                const attackerIncapData = attacker.isPlayer() ? $Services.PLATFORM.getPlayerData(attacker) : null;
-                const attackerIsIncapped = attackerIncapData ? attackerIncapData.isIncapacitated() : false;
+                let attackerIncapData = attacker.isPlayer() ? $Services.PLATFORM.getPlayerData(attacker) : null;
+                let attackerIsIncapped = attackerIncapData ? attackerIncapData.isIncapacitated() : false;
 
                 if (!attackerIsIncapped && attackerDist <= DUEL_SYSTEM_TARGET_SWITCH_PROXIMITY) {
                     ignis.setTarget(attacker);
