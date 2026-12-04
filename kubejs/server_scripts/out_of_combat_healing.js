@@ -1,6 +1,8 @@
 // @ts-check
 
 (() => {
+    const $Services = Java.loadClass('com.cartoonishvillain.incapacitated.platform.Services');
+
     const LAST_COMBAT_TICK_DATA_NAME = 'lustratio:last_damage_taken';
     const LAST_COMBAT_TICK_HEALING_THRESHOLD = 300;
     const OUT_OF_COMBAT_HEALING_DATA_NAME = 'lustratio:out_of_combat_healing';
@@ -29,6 +31,12 @@
         }
 
         const persistentData = player.getPersistentData();
+
+        if ($Services.PLATFORM.getPlayerData(player).isIncapacitated()) {
+            persistentData.putBoolean(OUT_OF_COMBAT_HEALING_DATA_NAME, false);
+            persistentData.putLong(LAST_COMBAT_TICK_DATA_NAME, currentTime)
+            return;
+        }
         
         const playerPosition = player.position();
 
