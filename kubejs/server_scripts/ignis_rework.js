@@ -11,6 +11,7 @@
     const $EntityTickEvent$Pre = Java.loadClass('net.neoforged.neoforge.event.tick.EntityTickEvent$Pre');
     const $EntityTickEvent$Post = Java.loadClass('net.neoforged.neoforge.event.tick.EntityTickEvent$Post');
     const $LivingHealEvent = Java.loadClass('net.neoforged.neoforge.event.entity.living.LivingHealEvent');
+    const $LivingChangeTargetEvent = Java.loadClass('net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent');
 
     const $Services = Java.loadClass('com.cartoonishvillain.incapacitated.platform.Services');
 
@@ -19,6 +20,7 @@
     const LAST_KNOWN_SHIELD_DURABILITY = 'lustratio:shield_durability.last_known'
     const EXTRA_SHIELD_DURABILITY = 'lustratio:shield_durability.extra';
     const LAST_KNOWN_PHASE = 'lustratio:last_known_phase';
+    const INCAP_DATA_OVERRIDE_CHANNEL = 'lustratio:incap_data_override';
 
     const DUEL_SYSTEM_TARGET_SWITCH_TIME_ALLOWED = 'lustratio:ignis_duel.time_allowed';
     const DUEL_SYSTEM_TARGET_SWITCH_COOLDOWN = 100;
@@ -115,6 +117,41 @@
         // @ts-expect-error Known valid upcast
         setProtection(ignis, 10 + Math.min(scalingFactor, 5));
     });
+
+    /**
+     * @param {$Entity} target
+     * @param {number} proximityDistance
+     * 
+     * @returns {$Player | null}
+     */
+    function locateNonIncappedPlayerNearTarget(target, proximityDistance) {
+        let scanBox = target.getBoundingBox().inflate(proximityDistance);
+        // @ts-expect-error ProbeJS does not mark $AABB as assignable to $AABB_
+        let nearbyPlayers = target.getLevel().getEntitiesWithin(scanBox).filterPlayers();
+
+        /** @type {Array<$Player>} */
+        let nonIncappedPlayers = [];
+        nearbyPlayers.forEach(entity => {
+            /** @type {$Player} */
+            // @ts-expect-error Known valid downcast
+            const player = entity;
+
+            if (player.isCreative() || player.isSpectator()) {
+                return;
+            }
+
+            // @ts-expect-error ProbeJS does not mark $UUID as extending $Object
+            if (player.getUuid().equals(target.getUuid())) {
+                return;
+            }
+
+            if (!$Services.PLATFORM.getPlayerData(player).isIncapacitated()) {
+                nonIncappedPlayers.push(player);
+            }
+        });
+
+        return nonIncappedPlayers.length > 0 ? nonIncappedPlayers[0] : null;
+    }
 
     NativeEvents.onEvent($EntityTickEvent$Pre, event => {
         let entity = event.getEntity();
@@ -350,7 +387,8 @@
 
     NativeEvents.onEvent($EntityTickEvent$Post, event => {
         let entity = event.getEntity();
-        if (entity.getLevel().isClientSide()) {
+        let level = entity.getLevel();
+        if (level.isClientSide()) {
             return;
         }
         if (entity.getType() !== 'cataclysm:ignis') {
@@ -383,6 +421,56 @@
             persistentData.putInt(LAST_KNOWN_SHIELD_DURABILITY, currentShieldDurability);
             persistentData.putInt(EXTRA_SHIELD_DURABILITY, Math.floor(persistentData.getInt(MULTIPLAYER_SCALING_FACTOR) / 2));
         }
+
+        if (ignis.isAlive() && ignis.getTarget()) {
+            // Stop players from dying while incapacitated while other players can fight Ignis.
+            let playerScanBox = ignis.getBoundingBox().inflate(IGNIS_PROXIMITY_DIAMETER / 2, 32, IGNIS_PROXIMITY_DIAMETER / 2);
+            // @ts-expect-error ProbeJS does not mark $AABB as assignable to $AABB_
+            let nearbyPlayers = level.getEntitiesWithin(playerScanBox).filterPlayers();
+
+            let allPlayersNearbyIncapped = true;
+
+            nearbyPlayers.forEach(entity => {
+                /** @type {$Player} */
+                // @ts-expect-error Known valid downcast
+                let player = entity;
+                let incapData = $Services.PLATFORM.getPlayerData(player)
+
+                if (player.isCreative() || player.isSpectator()) {
+                    return;
+                }
+
+                if (!incapData.isIncapacitated()) {
+                    allPlayersNearbyIncapped = false;
+                }
+            });
+            nearbyPlayers.forEach(entity => {
+                /** @type {$Player} */
+                // @ts-expect-error Known valid downcast
+                let player = entity;
+                let incapData = $Services.PLATFORM.getPlayerData(player)
+
+                if (player.isCreative() || player.isSpectator()) {
+                    return;
+                }
+
+                if (incapData.isIncapacitated()) {
+                    if (allPlayersNearbyIncapped) {
+                        if (incapData.getTicksUntilDeath() > 150) {
+                            incapData.setTicksUntilDeath(150);
+                            $Services.PLATFORM.writePlayerData(player, incapData);
+                        }
+                    }
+                    else {
+                        if (ignis.getServer().getOverworld().getTime() % 10 === 0) {
+                            player.sendData(INCAP_DATA_OVERRIDE_CHANNEL, {message: "message.lustratio.incap_override.ignis_combat"})
+                        }
+                        incapData.setTicksUntilDeath(1200);
+                        $Services.PLATFORM.writePlayerData(player, incapData);
+                    }
+                }
+            })
+        }
     });
 
     NativeEvents.onEvent($LivingHealEvent, event => {
@@ -410,6 +498,30 @@
         let maxHeal = Math.max(0, upperHealthCap - ignis.getHealth());
         event.setAmount(Math.min(event.getAmount(), maxHeal));
     });
+
+    NativeEvents.onEvent($LivingChangeTargetEvent, event => {
+        let entity = event.getEntity();
+        if (entity.getType() != 'cataclysm:ignis') {
+            return;
+        }
+
+        let newTarget = event.getOriginalAboutToBeSetTarget();
+        if (!newTarget || !newTarget.isPlayer()) {
+            return;
+        }
+
+        let newTargetIncapData = $Services.PLATFORM.getPlayerData(newTarget);
+        if (!newTargetIncapData.isIncapacitated()) {
+            return;
+        }
+
+        // @ts-expect-error ProbeJS does not mark $LivingEntity as extending $Entity
+        let replacementTarget = locateNonIncappedPlayerNearTarget(newTarget, 16);
+        if (replacementTarget) {
+            // @ts-expect-error ProbeJS does not mark $Player as extending $LivingEntity
+            event.setNewAboutToBeSetTarget(replacementTarget);
+        }
+    })
 
     EntityEvents.beforeHurt('cataclysm:ignis', event => {
         /** @type {$Ignis_Entity} */

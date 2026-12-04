@@ -1,5 +1,7 @@
 // @ts-check
 
+/** @import { $IncapacitatedPlayerData } from "@package/com/cartoonishvillain/incapacitated" */
+
 /** @import { $The_Harbinger_Entity, $Ignis_Entity } from "@package/com/github/L_Ender/cataclysm/entity/AnimationMonster/BossMonsters" */
 /** @import { $Netherite_Monstrosity_Entity } from "@package/com/github/L_Ender/cataclysm/entity/InternalAnimationMonster/IABossMonsters/NewNetherite_Monstrosity" */
 
