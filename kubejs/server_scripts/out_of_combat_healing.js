@@ -24,17 +24,17 @@
             return;
         }
 
-        if (!player.isHurt()) {
-            // NeoForge's LivingHealEvent still fires even when the player is at full health.
-            // To avoid bugs with this, don't heal players at full health.
-            return;
-        }
-
         const persistentData = player.getPersistentData();
 
         if ($Services.PLATFORM.getPlayerData(player).isIncapacitated()) {
             persistentData.putBoolean(OUT_OF_COMBAT_HEALING_DATA_NAME, false);
             persistentData.putLong(LAST_COMBAT_TICK_DATA_NAME, currentTime)
+            return;
+        }
+
+        if (!player.isHurt()) {
+            // NeoForge's LivingHealEvent still fires even when the player is at full health.
+            // To avoid bugs with this, don't heal players at full health.
             return;
         }
         
