@@ -13,7 +13,7 @@
   "downTicks": 1200,
   "reviveTicks": 120,
   "downCounter": 3,
-  "someInstantKills": true,
+  "someInstantKills": false,
   "globalIncapMessage": false,
   "globalReviveMessage": false,
   "useSecondsForRevive": true,
@@ -24,7 +24,7 @@
   "shouldDownTimeReset": true,
   "shouldDisableFallFlying": false,
   "shouldDieOnTimeout": true,
-  "shouldDieOnOverkillDamage": true,
+  "shouldDieOnOverkillDamage": false,
   "shouldBlameIncapacitations": false,
   "shouldBlameRevives": false,
   "incapEffectData": [
