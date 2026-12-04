@@ -33,6 +33,9 @@
     const SOUL_FIRE_BUFF_RESOURCE_NAME = $ResourceLocation.fromNamespaceAndPath('lustratio', 'soul_fire_buff');
     const BERSERK_BUFF_RESOURCE_NAME = $ResourceLocation.fromNamespaceAndPath('lustratio', 'berserk');
 
+    const IGNIS_DEFEATED_ONCE = 'lustratio:ignis_defeated_once';
+    const IGNIS_DEFEATED_NETHER_BUFF = $ResourceLocation.fromNamespaceAndPath('lustratio', 'invigorating_flames');
+
     /**
      * Set the Protection level of the provided entity
      * 
@@ -683,5 +686,74 @@
             DUEL_SYSTEM_TARGET_SWITCH_TIME_ALLOWED,
             currentTime + DUEL_SYSTEM_TARGET_SWITCH_COOLDOWN
         );
+    });
+
+    EntityEvents.death('cataclysm:ignis', event => {
+        const serverPersistentData = event.getServer().getPersistentData();
+        serverPersistentData.putBoolean(IGNIS_DEFEATED_ONCE, true);
+    })
+
+    NativeEvents.onEvent($EntityTickEvent$Pre, event => {
+        let entity = event.getEntity();
+        if (!entity.isLiving()) {
+            return;
+        }
+
+        let server = entity.getServer();
+
+        if (!server || server.getTickCount() % 10 != 0) {
+            // This can tick while the server isn't fully initialized, making `entity.getServer()`
+            // return null.
+
+            // Since we're ticking on every entity for this one, throttle this handler to prevent it
+            // from tanking performance too much.
+            return;
+        }
+
+        let serverPersistentData = server.getPersistentData();
+        if (!serverPersistentData.getBoolean(IGNIS_DEFEATED_ONCE)) {
+            return;
+        }
+
+        let armorPierceAttribute = entity.getAttribute('apothic_attributes:armor_pierce');
+        let protPierceAttribute = entity.getAttribute('apothic_attributes:prot_pierce');
+        /** @type {boolean} */
+        // @ts-expect-error ProbeJS does not mark $ResourceLocation as extending $Object
+        let entityInNether = entity.getLevel().getDimension().equals($ResourceLocation.fromNamespaceAndPath('minecraft', 'the_nether'));
+        // @ts-expect-error ProbeJS does not mark $ResourceLocation as assignable to $ResourceLocation_
+        let armorPierceHasIgnisBuff = armorPierceAttribute ? armorPierceAttribute.hasModifier(IGNIS_DEFEATED_NETHER_BUFF) : false;
+        // @ts-expect-error ProbeJS does not mark $ResourceLocation as assignable to $ResourceLocation_
+        let protPierceHasIgnisBuff = protPierceAttribute ? protPierceAttribute.hasModifier(IGNIS_DEFEATED_NETHER_BUFF) : false;
+
+        if (armorPierceAttribute) {
+            if (armorPierceHasIgnisBuff && !entityInNether) {
+                // @ts-expect-error ProbeJS does not mark $ResourceLocation as assignable to $ResourceLocation_
+                armorPierceAttribute['removeModifier(net.minecraft.resources.ResourceLocation)'](IGNIS_DEFEATED_NETHER_BUFF);
+            }
+            else if (!armorPierceHasIgnisBuff && entityInNether) {
+                // @ts-expect-error ProbeJS does not mark $AttributeModifier as assignable to $AttributeModifier_
+                armorPierceAttribute.addTransientModifier(new $AttributeModifier(
+                    // @ts-expect-error ProbeJS does not mark $ResourceLocation as assignable to $ResourceLocation_
+                    IGNIS_DEFEATED_NETHER_BUFF,
+                    5,
+                    $AttributeModifier$Operation.ADD_VALUE
+                ))
+            }
+        }
+        if (protPierceAttribute) {
+            if (protPierceHasIgnisBuff && !entityInNether) {
+                // @ts-expect-error ProbeJS does not mark $ResourceLocation as assignable to $ResourceLocation_
+                protPierceAttribute['removeModifier(net.minecraft.resources.ResourceLocation)'](IGNIS_DEFEATED_NETHER_BUFF);
+            }
+            else if (!protPierceHasIgnisBuff && entityInNether) {
+                // @ts-expect-error ProbeJS does not mark $AttributeModifier as assignable to $AttributeModifier_
+                protPierceAttribute.addTransientModifier(new $AttributeModifier(
+                    // @ts-expect-error ProbeJS does not mark $ResourceLocation as assignable to $ResourceLocation_
+                    IGNIS_DEFEATED_NETHER_BUFF,
+                    5,
+                    $AttributeModifier$Operation.ADD_VALUE
+                ))
+            }
+        }
     })
 })();
