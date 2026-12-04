@@ -404,6 +404,7 @@
         let persistentData = ignis.getPersistentData();
         let lastKnownShieldDurability = persistentData.getInt(LAST_KNOWN_SHIELD_DURABILITY);
         let currentShieldDurability = ignis.getShieldDurability();
+        let scalingFactor = persistentData.getInt(MULTIPLAYER_SCALING_FACTOR);
 
         if (lastKnownShieldDurability < currentShieldDurability) {
             let extraShieldDurability = persistentData.getInt(EXTRA_SHIELD_DURABILITY);
@@ -447,6 +448,8 @@
                     allPlayersNearbyIncapped = false;
                 }
             });
+            
+            let incapTime = scalingFactor > 0 ? 150 : 300;
             nearbyPlayers.forEach(entity => {
                 /** @type {$Player} */
                 // @ts-expect-error Known valid downcast
@@ -459,8 +462,8 @@
 
                 if (incapData.isIncapacitated()) {
                     if (allPlayersNearbyIncapped) {
-                        if (incapData.getTicksUntilDeath() > 150) {
-                            incapData.setTicksUntilDeath(150);
+                        if (incapData.getTicksUntilDeath() > incapTime) {
+                            incapData.setTicksUntilDeath(incapTime);
                             $Services.PLATFORM.writePlayerData(player, incapData);
                         }
                     }
