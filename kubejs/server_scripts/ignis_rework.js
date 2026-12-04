@@ -523,10 +523,6 @@
         const currentTime = server.getOverworld().getTime();
         const forcedSwitchTimeAllowed = persistentData.getLong(DUEL_SYSTEM_TARGET_SWITCH_TIME_ALLOWED);
 
-        if (forcedSwitchTimeAllowed > currentTime) {
-            return;
-        }
-
         const attackerUuid = attacker.getUuid();
 
         const currentTargetUuid = currentTarget.getUuid();
@@ -540,7 +536,31 @@
         const targetDist = ignis.distanceToEntity(currentTarget);
         const attackerDist = ignis.distanceToEntity(attacker);
 
-        if (currentTarget && targetDist <= DUEL_SYSTEM_TARGET_SWITCH_PROXIMITY && attackerDist >= targetDist - 2.0) {
+        // Allow a new attacker to take Ignis's aggro away from a downed target
+        if (currentTarget.isPlayer()) {
+            const targetIncapData = $Services.PLATFORM.getPlayerData(currentTarget);
+            if (targetIncapData.isIncapacitated()) {
+                const attackerIncapData = attacker.isPlayer() ? $Services.PLATFORM.getPlayerData(attacker) : null;
+                const attackerIsIncapped = attackerIncapData ? attackerIncapData.isIncapacitated() : false;
+
+                if (!attackerIsIncapped && attackerDist <= DUEL_SYSTEM_TARGET_SWITCH_PROXIMITY) {
+                    ignis.setTarget(attacker);
+                    // @ts-expect-error ProbeJS does not mark $UUID as assignable to $UUID_
+                    persistentData.putUUID(DUEL_SYSTEM_CURRENT_TARGET, attackerUuid);
+                    persistentData.putLong(
+                        DUEL_SYSTEM_TARGET_SWITCH_TIME_ALLOWED,
+                        currentTime + DUEL_SYSTEM_TARGET_SWITCH_COOLDOWN
+                    );
+                    return;
+                }
+            }
+        }
+
+        if (forcedSwitchTimeAllowed > currentTime) {
+            return;
+        }
+
+        if ((targetDist <= DUEL_SYSTEM_TARGET_SWITCH_PROXIMITY && attackerDist >= targetDist - 2.0)) {
             return;
         }
 
