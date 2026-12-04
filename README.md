@@ -65,7 +65,6 @@ the repository is safe to import into a launcher. For versions safe to import, c
 
 -   Better Combat x Cataclysm Spellbooks Compatibility
 -   Cataclysm x YUNG's Better Nether Fortresses
-remove -   Deeper and Darker: Spellbooks
 -   Iron's Spellbooks KubeJS
 -   KubeJS Curios
 -   Terraphilic
@@ -127,3 +126,30 @@ These notes are relative to the default configurations of the core mods.
     -   Included as an enhancement to Incendium.
     -   **Enabling this resource pack will require Entity Texture Features and Entity Model**
         **Features.** Both are included in the modpack as an optional client-only mod.
+
+## AI Disclosure
+
+### Modpack Code and Self Localization
+
+[![0rwx Disclosure: AI:R](https://img.shields.io/badge/0rwx-AI%3AR-grey?style=flat&logoSize=auto&labelColor=13171f)](https://0rwx.com)
+
+The modpack uses AI to analyze rebalancing decisions. It does not get the final say in what changes
+are included in the modpack, but it does give out feedback for such changes.
+
+It also gets a hand in examining source code of the mods included in the modpack for KubeJS scripts.
+However, it does not get to write scripts or parts of a script for the modpack.
+
+### Localization Overrides
+
+[![0rwx Disclosure: AI:R for English](https://img.shields.io/badge/0rwx-AI%3AR%20for%20English-grey?style=flat&logoSize=auto&labelColor=13171f)](https://0rwx.com)
+[![0rwx Disclosure: AI:X for Other Languages](https://img.shields.io/badge/0rwx-AI%3AX%20for%20Other%20Languages-grey?style=flat&logoSize=auto&labelColor=13171f)](https://0rwx.com)
+
+To enhance the atmosphere and environmental lore for the modpack, the modpack overrides certain
+localization keys for some mods. The intended overrides are written in English, as that is the
+language I am fluent in. It gets a pass with AI to ensure grammatical correctness, but it does not
+write localization overrides on its own.
+
+However, to ensure that the overriden localization keys are not desynchronized in other languages,
+AI translations are used for other languages that the mod with an overriden localization key uses.
+I can't read those languages, so I can't verify that those translations accurately depict the
+atmosphere and environmental lore that I intend to depict with the original overrides.
