@@ -12,6 +12,8 @@
     const $EntityTickEvent$Post = Java.loadClass('net.neoforged.neoforge.event.tick.EntityTickEvent$Post');
     const $LivingHealEvent = Java.loadClass('net.neoforged.neoforge.event.entity.living.LivingHealEvent');
 
+    const $Services = Java.loadClass('com.cartoonishvillain.incapacitated.platform.Services');
+
     const ENTITY_INITIALIZED = 'lustratio:entity_initialized';
     const MULTIPLAYER_SCALING_FACTOR = 'lustratio:multiplayer_scaling_factor';
     const LAST_KNOWN_SHIELD_DURABILITY = 'lustratio:shield_durability.last_known'
@@ -116,7 +118,8 @@
 
     NativeEvents.onEvent($EntityTickEvent$Pre, event => {
         const entity = event.getEntity();
-        if (entity.getLevel().isClientSide()) {
+        const level = entity.getLevel();
+        if (level.isClientSide()) {
             return;
         }
         if (entity.getType() != 'cataclysm:ignis') {
@@ -217,6 +220,47 @@
         const currentTarget = ignis.getTarget();
         if (!currentTarget) {
             return;
+        }
+
+        if (currentTarget.isPlayer()) {
+            if ($Services.PLATFORM.getPlayerData(currentTarget).isIncapacitated()) {
+                // If his current target is incapacitated, switch targets to whoever is reviving his target.
+                const reviverScanBox = currentTarget.getBoundingBox().inflate(3);
+                // @ts-expect-error ProbeJS does not mark $AABB as assignable to $AABB_
+                const nearbyEntities = level.getEntitiesWithin(reviverScanBox);
+
+                /** @type {Array<$Player>} */
+                const validTargets = [];
+                nearbyEntities
+                    .filterPlayers()
+                    .forEach(player => {
+                        // @ts-expect-error ProbeJS does not properly mark $UUID as extending $Object
+                        if (player.getUuid().equals(currentTarget.getUuid())) {
+                            return;
+                        }
+
+                        if (!player.isCrouching()) {
+                            return;
+                        }
+
+                        // @ts-expect-error Known valid downcast
+                        validTargets.push(player);
+                    });
+
+                if (validTargets.length > 0) {
+                    // @ts-expect-error ProbeJS does not properly mark $Player as extending $LivingEntity
+                    ignis.setTarget(validTargets[0]);
+                    // @ts-expect-error ProbeJS does not mark $UUID as assignable to $UUID_
+                    persistentData.putUUID(DUEL_SYSTEM_CURRENT_TARGET, validTargets[0].getUuid());
+                    persistentData.putLong(
+                        DUEL_SYSTEM_TARGET_SWITCH_TIME_ALLOWED,
+                        // Longer forced switch cooldown because why are you reviving someone in front of him?
+                        entity.getServer().getOverworld().getTime() + (DUEL_SYSTEM_TARGET_SWITCH_COOLDOWN * 2)
+                    );
+
+                    return;
+                }
+            }
         }
 
         const currentTargetUuid = currentTarget.getUuid();
