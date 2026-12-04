@@ -13,7 +13,7 @@
   "downTicks": 1200,
   "reviveTicks": 120,
   "downCounter": 3,
-  "someInstantKills": false,
+  "someInstantKills": true,
   "globalIncapMessage": false,
   "globalReviveMessage": false,
   "useSecondsForRevive": true,
