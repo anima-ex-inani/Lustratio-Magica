@@ -5,7 +5,7 @@
     const $AttributeModifier$Operation = Java.loadClass('net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation');
     const $EquipmentSlot = Java.loadClass('net.minecraft.world.entity.EquipmentSlot');
     const $DamageTypeTags = Java.loadClass('net.minecraft.tags.DamageTypeTags');
-    const $DamageTypes = Java.loadClass('net.minecraft.world.damagesource.DamageTypes');
+    const $Tags$DamageTypes = Java.loadClass('net.neoforged.neoforge.common.Tags$DamageTypes');
     const $ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation');
 
     const $EntityTickEvent$Pre = Java.loadClass('net.neoforged.neoforge.event.tick.EntityTickEvent$Pre');
@@ -436,7 +436,7 @@
 
         // Do not reduce damage from arena hazards
         // @ts-expect-error ProbeJS does not mark $ResourceKey<?> as assignable to $ResourceKey_<?>
-        if (damageSource.is($DamageTypes.IN_FIRE) || damageSource.is($DamageTypes.ON_FIRE) || damageSource.is($DamageTypes.LAVA)) {
+        if (damageSource.is($Tags$DamageTypes.IS_ENVIRONMENT)) {
             return;
         }
 
