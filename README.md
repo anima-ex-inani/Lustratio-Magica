@@ -1,5 +1,9 @@
 # Lustratio Magica
 
+[![Minecraft 1.21.1](https://img.shields.io/badge/Minecraft-1.21.1-62b47a?style=flat&logo=minecraft&logoColor=white)](https://www.minecraft.net/)
+[![NeoForge 21.1.265](https://img.shields.io/badge/NeoForge-21.1.265-D77439?style=flat)](https://neoforged.net/)
+[![License: Mozilla Public License 2.0](https://img.shields.io/badge/License-Mozilla%20Public%20License%202.0-blue.svg)](LICENSE.md)
+
 A Minecraft 1.21.1 modpack focused on exploration over a world of ancient magic.
 
 Still undergoing heavy development.
@@ -11,11 +15,12 @@ the repository is safe to import into a launcher. For versions safe to import, c
 [Releases tab](https://gitlab.com/anima-ex-inani/lustratio-magica/-/releases) for Modrinth
 `.mrpack`, CurseForge `.zip` and Packwiz `.zip` versions of the modpack.
 
-## Modlist
+## Included Mods and Resource Packs
 
-*Note: This list is non-exhaustive.*
+*Note: These lists are non-exhaustive.*
 
-### Core Mods
+<details>
+<summary>Core Mods</summary>
 
 -   Apothic Attributes
 -   Apothic Enchanting
@@ -49,6 +54,7 @@ the repository is safe to import into a launcher. For versions safe to import, c
 -   Sound Physics Remastered
 -   Structory (added as a datapack through KubeJS)
 -   Structory: Towers (added as a datapack through KubeJS)
+-   Tax Free Levels
 -   Terralith
 -   Wither: Reincarnated
 -   YUNG's Better Caves
@@ -61,13 +67,30 @@ the repository is safe to import into a launcher. For versions safe to import, c
 -   YUNG's Better Witch Huts
 -   YUNG's Extras
 
-### Bridge Mods
+</details>
+
+<details>
+<summary>Bridge Mods</summary>
 
 -   Better Combat x Cataclysm Spellbooks Compatibility
 -   Cataclysm x YUNG's Better Nether Fortresses
 -   Iron's Spellbooks KubeJS
 -   KubeJS Curios
 -   Terraphilic
+
+</details>
+
+<details>
+<summary>Resource Packs</summary>
+
+*Note: All of these resource packs are considered optional.*
+
+-   Sparkles
+    -   Included as an enhancement to Incendium.
+    -   **Enabling this resource pack will require Entity Texture Features and Entity Model**
+        **Features.** Both are included in the modpack as an optional client-only mod.
+
+</details>
 
 ## Rebalance Notes
 
@@ -80,21 +103,18 @@ These notes are relative to the default configurations of the core mods.
 
 *Note: This list is non-exhaustive.*
 
--   The Ender Dragon has been made quite a bit harder with help from Bosslike Ender Dragon, KubeJS,
-    and Apothic Attributes.
--   The Wither has been made considerably harder with help from Wither: Reincarnated, KubeJS, and
-    Apothic Attributes.
--   All the Cataclysm bosses have been retuned stat-wise to integrate with the modpack's combat
-    mods.
-    -   Some of them play differently from how they should from their base mods, though none of
-        their core behaviors have been changed.
-    -   All damage caps have been removed. This does not mean that you can start skipping phases for
-        bosses with multiple phases.
+<details>
+<summary>Rebalance Notes</summary>
+
+-   All bosses and minibosses in the modpack have been retuned to match the player's additional
+    strength with Iron's Spells, Combat Roll, and Parry It!.
+    -   All damage caps have been removed for Cataclysm bosses. This does not mean that you can
+        start skipping phases for bosses with multiple phases.
 -   Backpacks have been made much smaller. Accordingly, their crafting recipe has been cheapened and
     the Tank Upgrade now gains more capacity per removed slot.
 -   Sophisticated Storage upgraded chests and barrels have been made smaller.
 -   Furnace, Smoking, and Blasting upgrades operate slower than their block counterparts. They still
-    operate at the same efficiency (i.e.: each fuel smelts the same number of items).
+    operate at the same efficiency (i.e.: each unit of fuel smelts the same number of items).
 -   Lootr containers give less loot per player when more players are in the server. Despite the scaled
     loot, more total loot is still available for all players beyond solo play.
 -   The parry window has been increased to compensate for ping in multiplayer scenarios.
@@ -118,14 +138,7 @@ These notes are relative to the default configurations of the core mods.
 -   Critical hits from attacking while falling are disabled.
     -   This does not prevent maces from dealing extra damage while falling.
 
-## Resource Packs
-
-*All of these are marked as optional in the modpack.*
-
--   Sparkles
-    -   Included as an enhancement to Incendium.
-    -   **Enabling this resource pack will require Entity Texture Features and Entity Model**
-        **Features.** Both are included in the modpack as an optional client-only mod.
+</details>
 
 ## AI Disclosure
 
@@ -150,6 +163,6 @@ language I am fluent in. It gets a pass with AI to ensure grammatical correctnes
 write localization overrides on its own.
 
 However, to ensure that the overriden localization keys are not desynchronized in other languages,
-AI translations are used for other languages that the mod with an overriden localization key uses.
+AI translations are used for other languages that a mod with an overriden localization key uses.
 I can't read those languages, so I can't verify that those translations accurately depict the
 atmosphere and environmental lore that I intend to depict with the original overrides.
