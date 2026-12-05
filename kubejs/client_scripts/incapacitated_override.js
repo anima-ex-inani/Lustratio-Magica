@@ -35,8 +35,8 @@
                     // @ts-expect-error ProbeJS does not mark $MutableComponent as extending $Component
                     Component.translatable(
                         'message.lustratio.incap_override.ignis_combat.seek_help'
-                    ).red()
-                ).yellow(),
+                    ).yellow()
+                ).gold(),
                 true
             )
         }
