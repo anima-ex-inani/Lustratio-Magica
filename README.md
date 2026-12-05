@@ -2,7 +2,7 @@
 
 [![Minecraft 1.21.1](https://img.shields.io/badge/Minecraft-1.21.1-62b47a?style=flat&logo=minecraft&logoColor=white)](https://www.minecraft.net/)
 [![NeoForge 21.1.265](https://img.shields.io/badge/NeoForge-21.1.265-D77439?style=flat)](https://neoforged.net/)
-[![License: Mozilla Public License 2.0](https://img.shields.io/badge/License-Mozilla%20Public%20License%202.0-blue.svg)](LICENSE.md)
+[![License: Mozilla Public License 2.0](https://img.shields.io/badge/License-Mozilla%20Public%20License%202.0-blue.svg)](LICENSE.txt)
 
 A Minecraft 1.21.1 modpack focused on exploration over a world of ancient magic.
 
