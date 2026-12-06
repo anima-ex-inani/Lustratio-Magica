@@ -2,13 +2,12 @@
 // other bosses in the modpack. This, along with Bosslike Ender Dragon, should keep it on par with the rest of the
 // boss roster.
 
-import type { $EnderDragon } from "@package/net/minecraft/world/entity/boss/enderdragon";
-
 (() => {
     EntityEvents.spawned('minecraft:ender_dragon', event => {
+        /** @type {$EnderDragon} */
         // @ts-expect-error Known valid downcast; casting using `as` causes issues with KubeLoader's
         //                  transpiler.
-        const dragon = <$EnderDragon>event.entity;
+        const dragon = event.entity;
 
         if (dragon.persistentData.getBoolean('kubejs_attributes_set')) {
             return;

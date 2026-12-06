@@ -1,8 +1,9 @@
-import type { RegistryTypes } from "@special/types";
+// @ts-check
 
 (() => {
     // TODO: Move this into a config file
-    const ENCHANTMENTS_TO_DISABLE: RegistryTypes.Enchantment[] = [
+    /** @type {Array<$ResourceKey_<$Enchantment>>} */
+    const ENCHANTMENTS_TO_DISABLE = [
         'apothic_enchanting:miners_fervor',
         'combat_roll:multi_roll',
         'combat_roll:acrobat',

@@ -1,8 +1,6 @@
-import type { $ItemStack } from "@package/net/minecraft/world/item";
-import type { $BundleContents } from "@package/net/minecraft/world/item/component";
+// @ts-check
 
 (() => {
-
     const BundleContents = Java.loadClass('net.minecraft.world.item.component.BundleContents');
     const ItemStack = Java.loadClass('net.minecraft.world.item.ItemStack');
     const DataComponents = Java.loadClass('net.minecraft.core.component.DataComponents');
@@ -48,7 +46,8 @@ import type { $BundleContents } from "@package/net/minecraft/world/item/componen
     ServerEvents.modifyRecipeResult(MODIFY_RECIPE_ENSURE_BUNDLE_EMPTY, (event) => {
         const grid = event.grid;
         
-        let bundleStack: $ItemStack | null = null;
+        /** @type {$ItemStack | null} */
+        let bundleStack = null;
         for (let item of grid.findAll()) {
             if (item.hasTag('minecraft:bundles')) {
                 bundleStack = item;
@@ -66,12 +65,14 @@ import type { $BundleContents } from "@package/net/minecraft/world/item/componen
             return;
         }
 
-        const bundleContents = (<$BundleContents>bundleStack.getOrDefault(
+        /** @type {$BundleContents} */
+        // @ts-expect-error Known valid return type
+        const bundleContents = bundleStack.getOrDefault(
             // @ts-expect-error ProbeJS uses an output map to map data component names to their expected output.
             //                  It fails to handle passing actual data component types, even if it works closer to Java.
             DataComponents.BUNDLE_CONTENTS,
             BundleContents.EMPTY
-        ));
+        );
 
         if (!bundleContents.isEmpty()) {
             // @ts-expect-error ProbeJS does not expose $ItemStack as extending $Object

@@ -1,3 +1,5 @@
+// @ts-check
+
 (() => {
     ItemEvents.modifyTooltips(event => {
         // @ts-expect-error ProbeJS does not recognize $MutableComponent as assignable to a $Component_

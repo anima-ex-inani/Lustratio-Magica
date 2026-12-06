@@ -1,9 +1,9 @@
+// @ts-check
+
 // With the Ender Dragon buffed as a realm gatekeeper, the Ender Guardian has to be buffed to ensure
 // that it remains a step up from the Ender Dragon.
 //
 // Goal of this buff is to put it on par with Ignis.
-
-import type { $LivingEntity } from "@package/net/minecraft/world/entity";
 
 (() => {
     const AttributeModifier = Java.loadClass('net.minecraft.world.entity.ai.attributes.AttributeModifier');
@@ -15,9 +15,10 @@ import type { $LivingEntity } from "@package/net/minecraft/world/entity";
     const PHASE_2_DEBUFF_NAME = ResourceLocation.parse("lustratio:ender_guardian_phase_2_debuff");
 
     EntityEvents.spawned('cataclysm:ender_guardian', event => {
+        /** @type {$LivingEntity} */
         // @ts-expect-error Known valid downcast; casting using `as` causes issues with KubeLoader's
         //                  transpiler.
-        const enderGuardian = <$LivingEntity>event.entity;
+        const enderGuardian = event.entity;
 
         const persistentData = enderGuardian.getPersistentData();
         if (persistentData.getBoolean(ENTITY_INITIALIZED)) {
