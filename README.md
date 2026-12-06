@@ -11,7 +11,9 @@ Still undergoing heavy development.
 ## Repository Disclaimer
 
 While the repository is structured like a Packwiz modpack, there is no guarantee that any state of
-the repository is safe to import into a launcher. For versions safe to import, check the
+the repository is safe to import into a launcher, including tagged commits. This is due to the
+launcher/mod manager I'm using creating messy `index.toml` diffs whenever I export the working
+version of the modpack. For versions safe to import, check the
 [Releases tab](https://gitlab.com/anima-ex-inani/lustratio-magica/-/releases) for Modrinth
 `.mrpack`, CurseForge `.zip` and Packwiz `.zip` versions of the modpack.
 
