@@ -4,7 +4,8 @@
 [![NeoForge 21.1.265](https://img.shields.io/badge/NeoForge-21.1.265-D77439?style=flat)](https://neoforged.net/)
 [![License: Mozilla Public License 2.0](https://img.shields.io/badge/License-Mozilla%20Public%20License%202.0-blue.svg)](LICENSE.txt)
 
-A Minecraft 1.21.1 modpack focused on exploration over a world of ancient magic.
+A modpack of exploration and combat in a stagnant world. Encounter its ancient magic and revitalize
+the world back to how it should have been.
 
 Still undergoing heavy development.
 
