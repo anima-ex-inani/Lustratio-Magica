@@ -507,6 +507,9 @@
 
     NativeEvents.onEvent($LivingChangeTargetEvent, event => {
         let entity = event.getEntity();
+        if (entity.getLevel().isClientSide()) {
+            return;
+        }
         if (entity.getType() != 'cataclysm:ignis') {
             return;
         }
