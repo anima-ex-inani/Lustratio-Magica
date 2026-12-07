@@ -9,6 +9,23 @@
     const OUT_OF_COMBAT_HEALING_START_DATA_NAME = 'lustratio:out_of_combat_healing_start';
     const OUT_OF_COMBAT_HEALING_CHANNEL = 'lustratio:out_of_combat_healing';
 
+    /** @type {Partial<Record<$ResourceKey_<$EntityType<$Entity>>, number>>} */
+    const COMBAT_PROXIMITY_MAP = {
+        'cataclysm:the_harbinger': 64,
+        'cataclysm:ignis': 64,
+        'cataclysm:netherite_monstrosity': 64,
+        'minecraft:wither': 128,
+        'minecraft:ender_dragon': 128
+    }
+    const MAX_PROXIMITY_DISTANCE = (() => {
+        let proximityDistance = 0;
+        for (let distance of Object.values(COMBAT_PROXIMITY_MAP)) {
+            proximityDistance = Math.max(proximityDistance, distance)
+        }
+
+        return proximityDistance;
+    })();
+
     PlayerEvents.tick(event => {
         const server = event.getServer();
         const currentTime = server.getOverworld().getTime();
@@ -40,16 +57,27 @@
 
         const playerPosition = player.position();
 
-        // Treat players near bosses as always in combat.
-        for (const [distance, entitiesToCheck] of IN_COMBAT_PROXIMITY) {
-            // @ts-expect-error ProbeJS does not mark $Vec3 as assignable to $Vec3_
-            let scanBox = AABB.ofSize(playerPosition, distance * 2, distance * 2, distance * 2);
+        const entityScanBox = player.getBoundingBox().inflate(MAX_PROXIMITY_DISTANCE);
+        // @ts-expect-error ProbeJS does not mark $AABB as assignable to $AABB_
+        const nearbyEntities = event.getLevel().getEntitiesWithin(entityScanBox);
 
-            // @ts-expect-error ProbeJS does not mark $AABB as assignable to $AABB_
-            let nearbyEntities = event.getLevel().getEntitiesWithin(scanBox);
+        for (let entity of nearbyEntities) {
+            /** @type {$ResourceKey_<$EntityType<$Entity>>} */
+            // @ts-expect-error Known valid conversion
+            let entityType = entity.getType();
+            let proximityDistance = COMBAT_PROXIMITY_MAP[entityType];
+            if (!proximityDistance) {
+                continue;
+            }
 
-            // @ts-expect-error $Entity#getType returns a string in KubeJS instead of an $EntityType
-            if (!nearbyEntities.filter(entity => entitiesToCheck.includes(entity.getType())).isEmpty()) {
+            let entityPosition = entity.position();
+            let chessboardDistance = Math.max(
+                Math.abs(playerPosition.x() - entityPosition.x()),
+                Math.abs(playerPosition.y() - entityPosition.y()),
+                Math.abs(playerPosition.z() - entityPosition.z())
+            );
+
+            if (chessboardDistance <= proximityDistance) {
                 persistentData.putBoolean(OUT_OF_COMBAT_HEALING_DATA_NAME, false);
                 persistentData.putLong(LAST_COMBAT_TICK_DATA_NAME, currentTime)
                 return;
@@ -73,13 +101,6 @@
         persistentData.putLong(OUT_OF_COMBAT_HEALING_START_DATA_NAME, currentTime);
         // player.sendData(OUT_OF_COMBAT_HEALING_CHANNEL, { active: true });
     });
-
-    /** @type {Map<number, Array<$ResourceKey_<$EntityType<$Entity>>>>} */
-    const IN_COMBAT_PROXIMITY = new Map([
-        [48, ['cataclysm:the_harbinger']],
-        [64, ['cataclysm:ignis', 'cataclysm:netherite_monstrosity']],
-        [128, ['minecraft:wither']]
-    ]);
 
     PlayerEvents.tick((event) => {
         const player = event.getPlayer();
