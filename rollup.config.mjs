@@ -4,8 +4,6 @@ import { babel } from '@rollup/plugin-babel';
 import commonjs from '@rollup/plugin-commonjs';
 import resolve from '@rollup/plugin-node-resolve';
 
-const SOURCE_MAPS_DIR = 'source_maps';
-
 /**
  * Bundles an explicit ordered list of script files via a virtual entry module.
  * @param {string[]} files
@@ -27,26 +25,30 @@ function explicitEntries(files) {
 }
 
 /**
- * Emits generated source maps into `outDir` instead of next to the KubeJS bundles
+ * Emits generated source maps to `sourceMapOutputFile` instead of next to the KubeJS bundle
  * and rewrites each chunk's `sourceMappingURL` comment accordingly.
- * @param {string} outDir
+ * @param {string} outputFile
+ * @param {string} sourceMapOutputFile
  */
-function externalSourceMaps(outDir) {
-  const resolvedOutDir = path.resolve(outDir);
+function externalSourceMaps(outputFile, sourceMapOutputFile) {
+  const resolvedOutputDir = path.dirname(path.resolve(outputFile));
+  const resolvedMapFile = path.resolve(sourceMapOutputFile);
+  const resolvedMapDir = path.dirname(resolvedMapFile);
+  const relativeMapUrl = path.relative(resolvedOutputDir, resolvedMapFile).replace(/\\/g, '/');
+
   return {
     name: 'external-source-maps',
     generateBundle(_options, bundle) {
-      fs.mkdirSync(resolvedOutDir, { recursive: true });
+      fs.mkdirSync(resolvedMapDir, { recursive: true });
       for (const [fileName, item] of Object.entries(bundle)) {
         if (fileName.endsWith('.map') && item.type === 'asset') {
-          const mapName = path.basename(fileName);
-          fs.writeFileSync(path.join(resolvedOutDir, mapName), item.source);
+          fs.writeFileSync(resolvedMapFile, item.source);
           delete bundle[fileName];
         } else if (item.type === 'chunk') {
-          const mapName = `${path.basename(item.fileName)}.map`;
+          const defaultMapName = `${path.basename(item.fileName)}.map`;
           item.code = item.code.replace(
-            new RegExp(`//# sourceMappingURL=${mapName}`),
-            `//# sourceMappingURL=../../${outDir}/${mapName}`
+            `//# sourceMappingURL=${defaultMapName}`,
+            `//# sourceMappingURL=${relativeMapUrl}`
           );
         }
       }
@@ -55,42 +57,54 @@ function externalSourceMaps(outDir) {
 }
 
 /**
- * @param {{ entries: string[], outputFile: string }} options
+ * @param {{ entries: string[], outputFile: string, sourceMapOutputFile?: string }} options
  */
-function createBundleConfig({ entries, outputFile }) {
+function createBundleConfig({ entries, outputFile, sourceMapOutputFile }) {
+  const resolvedMapDir = sourceMapOutputFile
+    ? path.dirname(path.resolve(sourceMapOutputFile))
+    : null;
+
+  const plugins = [
+    explicitEntries(entries),
+    resolve({
+      extensions: ['.js', '.ts'],
+    }),
+    commonjs(),
+    babel({
+      babelHelpers: 'bundled',
+      exclude: 'node_modules/**',
+      extensions: ['.js', '.ts'],
+    }),
+  ];
+
+  if (sourceMapOutputFile) {
+    plugins.push(externalSourceMaps(outputFile, sourceMapOutputFile));
+  }
+
   return {
     input: '\0explicit-entries',
     output: {
       file: outputFile,
       format: 'iife',
       sourcemap: true,
-      sourcemapPathTransform(relativeSourcePath, sourcemapPath) {
-        const absSource = path.resolve(path.dirname(sourcemapPath), relativeSourcePath);
-        if (fs.existsSync(absSource)) {
-          return path.relative(path.resolve(SOURCE_MAPS_DIR), absSource).replace(/\\/g, '/');
-        }
-        return relativeSourcePath.replace(/\\/g, '/');
-      },
+      ...(resolvedMapDir && {
+        sourcemapPathTransform(relativeSourcePath, sourcemapPath) {
+          const absSource = path.resolve(path.dirname(sourcemapPath), relativeSourcePath);
+          if (fs.existsSync(absSource)) {
+            return path.relative(resolvedMapDir, absSource).replace(/\\/g, '/');
+          }
+          return relativeSourcePath.replace(/\\/g, '/');
+        },
+      }),
     },
-    plugins: [
-      explicitEntries(entries),
-      resolve({
-        extensions: ['.js', '.ts'],
-      }),
-      commonjs(),
-      babel({
-        babelHelpers: 'bundled',
-        exclude: 'node_modules/**',
-        extensions: ['.js', '.ts'],
-      }),
-      externalSourceMaps(SOURCE_MAPS_DIR),
-    ],
+    plugins,
   };
 }
 
 export default [
   createBundleConfig({
     outputFile: 'kubejs/client_scripts/client-bundle.js',
+    sourceMapOutputFile: 'source_maps/client-bundle.js.map',
     entries: [
       'src/client_scripts/bundle_crafting_tooltip.ts',
       'src/client_scripts/incapacitated_override.ts',
@@ -99,6 +113,7 @@ export default [
   }),
   createBundleConfig({
     outputFile: 'kubejs/server_scripts/server-bundle.js',
+    sourceMapOutputFile: 'source_maps/server-bundle.js.map',
     entries: [
       'src/server_scripts/change_backpack_recipe.ts',
       'src/server_scripts/change_rift_tablet_recipe.ts',
@@ -115,6 +130,7 @@ export default [
   }),
   createBundleConfig({
     outputFile: 'kubejs/startup_scripts/startup-bundle.js',
+    sourceMapOutputFile: 'source_maps/startup-bundle.js.map',
     entries: [
       'src/startup_scripts/index.ts',
     ],
