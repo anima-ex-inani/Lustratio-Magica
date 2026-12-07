@@ -1,3 +1,7 @@
 {
+    "advancements.cataclysm.kill_revenant.title": "Korlaşan Muhafız",
+    "advancements.cataclysm.kill_ignis.title": "Savaş Alevi",
+    "advancements.cataclysm.kill_ignis.description": "Ignis'e meydan okuyun ve onu yenin",
+
     "entity.cataclysm.ignis.defeat_message": "Savaşın alevleri tüm Nether boyunca şiddetle yanmaya devam ediyor."
 }

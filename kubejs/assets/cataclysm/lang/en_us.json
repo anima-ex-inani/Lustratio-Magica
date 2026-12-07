@@ -1,3 +1,7 @@
 {
+    "advancements.cataclysm.kill_revenant.title": "Smoldering Guardian",
+    "advancements.cataclysm.kill_ignis.title": "Blaze of Combat",
+    "advancements.cataclysm.kill_ignis.description": "Challenge and defeat Ignis",
+
     "entity.cataclysm.ignis.defeat_message": "The flames of the battle rage on across the Nether."
 }

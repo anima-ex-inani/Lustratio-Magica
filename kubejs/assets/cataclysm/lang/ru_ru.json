@@ -1,3 +1,7 @@
 {
+    "advancements.cataclysm.kill_revenant.title": "Тлеющий страж",
+    "advancements.cataclysm.kill_ignis.title": "Пламя боя",
+    "advancements.cataclysm.kill_ignis.description": "Бросьте вызов Игнису и победите его",
+
     "entity.cataclysm.ignis.defeat_message": "Пламя битвы продолжает бушевать по всему Незеру."
 }

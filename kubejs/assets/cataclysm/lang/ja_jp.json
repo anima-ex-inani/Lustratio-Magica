@@ -1,3 +1,7 @@
 {
+    "advancements.cataclysm.kill_revenant.title": "くすぶる守護者",
+    "advancements.cataclysm.kill_ignis.title": "闘争の烈火",
+    "advancements.cataclysm.kill_ignis.description": "イグニスに挑み、打ち倒す",
+
     "entity.cataclysm.ignis.defeat_message": "戦いの炎は今もネザー全土で荒れ狂っている。"
 }

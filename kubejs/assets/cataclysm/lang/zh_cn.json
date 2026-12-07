@@ -1,3 +1,7 @@
 {
+    "advancements.cataclysm.kill_revenant.title": "阴燃守卫",
+    "advancements.cataclysm.kill_ignis.title": "烈焰交锋",
+    "advancements.cataclysm.kill_ignis.description": "挑战并击败焰魔",
+
     "entity.cataclysm.ignis.defeat_message": "战斗的烈焰仍在整个下界肆虐。"
 }

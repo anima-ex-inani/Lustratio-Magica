@@ -1,3 +1,7 @@
 {
+    "advancements.cataclysm.kill_revenant.title": "Guardián ardiente",
+    "advancements.cataclysm.kill_ignis.title": "Llamarada de combate",
+    "advancements.cataclysm.kill_ignis.description": "Desafía y derrota a Ignis",
+
     "entity.cataclysm.ignis.defeat_message": "Las llamas de la batalla siguen rugiendo por todo el Nether."
 }

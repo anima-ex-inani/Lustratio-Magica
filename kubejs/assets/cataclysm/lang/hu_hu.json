@@ -1,3 +1,7 @@
 {
+    "advancements.cataclysm.kill_revenant.title": "Parázsló őrző",
+    "advancements.cataclysm.kill_ignis.title": "A harc lángja",
+    "advancements.cataclysm.kill_ignis.description": "Hívd ki és győzd le Ignist",
+
     "entity.cataclysm.ignis.defeat_message": "A csata lángjai tovább tombolnak szerte a Netherben."
 }

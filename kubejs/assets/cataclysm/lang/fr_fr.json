@@ -1,3 +1,7 @@
 {
+    "advancements.cataclysm.kill_revenant.title": "Gardien rougeoyant",
+    "advancements.cataclysm.kill_ignis.title": "Brasier de combat",
+    "advancements.cataclysm.kill_ignis.description": "Défiez et terrassez Ignis",
+
     "entity.cataclysm.ignis.defeat_message": "Les flammes de la bataille continuent de faire rage à travers le Nether."
 }

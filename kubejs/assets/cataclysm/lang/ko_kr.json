@@ -1,3 +1,7 @@
 {
+    "advancements.cataclysm.kill_revenant.title": "잔불의 수호자",
+    "advancements.cataclysm.kill_ignis.title": "전투의 화염",
+    "advancements.cataclysm.kill_ignis.description": "이그니스에게 도전하여 물리치세요",
+
     "entity.cataclysm.ignis.defeat_message": "전투의 불길이 네더 전역에서 계속해서 거세게 타오르고 있습니다."
 }

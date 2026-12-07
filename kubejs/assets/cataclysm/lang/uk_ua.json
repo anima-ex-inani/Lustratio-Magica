@@ -1,3 +1,7 @@
 {
-    "entity.cataclysm.ignis.defeat_message": "Полум'я битви продовжує вирувати по всьому Незеру."
+    "advancements.cataclysm.kill_revenant.title": "Вартовий жару",
+    "advancements.cataclysm.kill_ignis.title": "Пломінь бою",
+    "advancements.cataclysm.kill_ignis.description": "Киньте виклик Ігнісу та здолайте його",
+
+    "entity.cataclysm.ignis.defeat_message": "Полум'я битви і далі вирує по всьому Незері."
 }
