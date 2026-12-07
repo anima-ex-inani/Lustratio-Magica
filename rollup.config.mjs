@@ -3,6 +3,7 @@ import path from 'node:path';
 import { babel } from '@rollup/plugin-babel';
 import commonjs from '@rollup/plugin-commonjs';
 import resolve from '@rollup/plugin-node-resolve';
+import alias from '@rollup/plugin-alias';
 
 /**
  * Bundles an explicit ordered list of script files via a virtual entry module.
@@ -66,6 +67,11 @@ function createBundleConfig({ entries, outputFile, sourceMapOutputFile }) {
 
   const plugins = [
     explicitEntries(entries),
+    alias({
+      entries: [
+        { find: '@common', replacement: path.resolve('src/common_scripts') }
+      ]
+    }),
     resolve({
       extensions: ['.js', '.ts'],
     }),
@@ -106,7 +112,9 @@ export default [
     outputFile: 'kubejs/client_scripts/client-bundle.js',
     sourceMapOutputFile: 'source_maps/client-bundle.js.map',
     entries: [
+      'src/common_scripts/entity_scan_helper.ts',
       'src/client_scripts/bundle_crafting_tooltip.ts',
+      'src/client_scripts/entity_scan_cache_reset.ts',
       'src/client_scripts/incapacitated_override.ts',
       'src/client_scripts/out_of_combat_healing_flash.ts',
     ],
@@ -115,12 +123,14 @@ export default [
     outputFile: 'kubejs/server_scripts/server-bundle.js',
     sourceMapOutputFile: 'source_maps/server-bundle.js.map',
     entries: [
+      'src/common_scripts/entity_scan_helper.ts',
       'src/server_scripts/change_backpack_recipe.ts',
       'src/server_scripts/change_rift_tablet_recipe.ts',
       'src/server_scripts/disable_enchantments.ts',
       'src/server_scripts/dragon_attributes.ts',
       'src/server_scripts/ender_golem_buff.ts',
       'src/server_scripts/ender_guardian_buff.ts',
+      'src/server_scripts/entity_scan_cache_reset.ts',
       'src/server_scripts/harbinger_attributes.ts',
       'src/server_scripts/ignis_rework.ts',
       'src/server_scripts/monstrosity_attributes.ts',

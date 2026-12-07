@@ -167,13 +167,18 @@ source maps should also be available in `source_maps/client-bundle.js.map`,
 
 ### Modpack Code and Self Localization
 
-[![0rwx Disclosure: AI:R](https://img.shields.io/badge/0rwx-AI%3AR-grey?style=flat&logoSize=auto&labelColor=13171f)](https://0rwx.com)
+[![0rwx Disclosure: AI:R for Code and Localization](https://img.shields.io/badge/0rwx-AI%3AR%20for%20Code%20and%20Localization-grey?style=flat&logoSize=auto&labelColor=13171f)](https://0rwx.com)
+[![0rwx Disclosure: AI:W for Documentation](https://img.shields.io/badge/0rwx-AI%3AW%20for%20Documentation-grey?style=flat&logoSize=auto&labelColor=13171f)](https://0rwx.com)
 
 The modpack uses AI to analyze rebalancing decisions. It does not get the final say in what changes
 are included in the modpack, but it does give out feedback for such changes.
 
 It also gets a hand in examining source code of the mods included in the modpack for KubeJS scripts.
 However, it does not get to write scripts or parts of a script for the modpack.
+
+To streamline documentation generation, class and function documentations are AI-generated, reviewed
+to ensure accuracy and completeness. Comments within function definitions are human written just
+like the code surrounding it.
 
 ### Build System Configuration
 

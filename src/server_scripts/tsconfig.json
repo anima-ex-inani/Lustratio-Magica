@@ -13,7 +13,9 @@
       "@side-only/server": ["../../.probe/@side-only/server"],
       "@side-only/server/*": ["../../.probe/@side-only/server/*"],
       "@special": ["../../.probe/@special"],
-      "@special/*": ["../../.probe/@special/*"]
+      "@special/*": ["../../.probe/@special/*"],
+      "@common": ["../common_scripts"],
+      "@common/*": ["../common_scripts/*"]
     }
   },
   "include": [
