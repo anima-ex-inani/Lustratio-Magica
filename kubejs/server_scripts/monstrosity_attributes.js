@@ -5,10 +5,11 @@
     const AttributeModifier = Java.loadClass('net.minecraft.world.entity.ai.attributes.AttributeModifier');
     const AttributeModifier$Operation = Java.loadClass('net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation');
 
+    const $EntityTickEvent$Pre = Java.loadClass('net.neoforged.neoforge.event.tick.EntityTickEvent$Pre')
+
     const ENTITY_INITIALIZED = 'lustratio:entity_initialized';
 
-    const PROXIMITY_DIAMETER = 76 * 2;
-
+    const SCALING_FACTOR_DATA_NAME = 'lustratio:scaling_factor';
     const PLAYER_SCALING_RESOURCE_NAME = ResourceLocation.fromNamespaceAndPath('lustratio', 'player_scaling');
 
     EntityEvents.spawned('cataclysm:netherite_monstrosity', event => {
@@ -60,50 +61,45 @@
         }
     });
 
-    EntityEvents.beforeHurt('cataclysm:netherite_monstrosity', event => {
+    NativeEvents.onEvent($EntityTickEvent$Pre, event => {
+        const entity = event.getEntity();
+        if (entity.getLevel().isClientSide()) {
+            return;
+        }
+        if (entity.getType() != 'cataclysm:netherite_monstrosity') {
+            return;
+        }
+
         /** @type {$Netherite_Monstrosity_Entity} */
         // @ts-expect-error Known valid downcast
-        const monstrosity = event.getEntity();
+        const monstrosity = entity;
+        if (!monstrosity.getIsAwaken()) {
+            return;
+        }
+
+        const persistentData = monstrosity.getPersistentData();
+        let scalingFactor = 0;
+        if (!persistentData.contains(SCALING_FACTOR_DATA_NAME)) {
+            // This is populated by Cataclysm when the Netherite Monstrosity awakens. This resolves to a 64-block-radius
+            // player scan around the Netherite Monstrosity when it awakens.
+            const playerCount = monstrosity.getLife();
+            scalingFactor = Math.max(0, playerCount - 1);
+            persistentData.putInt(SCALING_FACTOR_DATA_NAME, scalingFactor);
+        }
+        else {
+            scalingFactor = persistentData.getInt(SCALING_FACTOR_DATA_NAME);
+        }
 
         const maxHealthAttribute = monstrosity.getAttribute('minecraft:generic.max_health');
         // @ts-expect-error ProbeJS does not mark $ResourceLocation as assignable to $ResourceLocation_
         if (maxHealthAttribute && !maxHealthAttribute.hasModifier(PLAYER_SCALING_RESOURCE_NAME)) {
-            const monstrosityPosition = monstrosity.position();
-            // @ts-expect-error ProbeJS does not mark $Vec3 as assignable to $Vec3_
-            const scanBox = AABB.ofSize(monstrosityPosition, PROXIMITY_DIAMETER, PROXIMITY_DIAMETER, PROXIMITY_DIAMETER);
-            // @ts-expect-error ProbeJS does not mark $AABB as assignable to $AABB_
-            const nearbyEntities = event.getLevel().getEntitiesWithin(scanBox);
-
-            let nearbyPlayers = 0;
-            nearbyEntities.forEach((entity) => {
-                if (!entity.isServerPlayer()) {
-                    return;
-                }
-
-                if (entity.isCreative() || entity.isSpectator()) {
-                    return;
-                }
-
-                nearbyPlayers += 1;
-            })
-
-            const scalingFactor = Math.max(0, nearbyPlayers - 1);
-
-            // While this is expected to only run while the Netherite Monstrosity is at full health,
-            // this should ensure that its health bar does not jump when the modifier gets applied.
-            const healthPercentage = monstrosity.getHealth() / monstrosity.getMaxHealth();
-
             // @ts-expect-error ProbeJS does not mark $AttributeModifier as assignable to $AttributeModifier_
-            maxHealthAttribute.addOrReplacePermanentModifier(new AttributeModifier(
+            maxHealthAttribute.addTransientModifier(new AttributeModifier(
                 // @ts-expect-error ProbeJS does not mark $ResourceLocation as assignable to $ResourceLocation_
                 PLAYER_SCALING_RESOURCE_NAME,
-                // Even if this resolves to no change, this still adds the modifier which prevents this entire
-                // section from running again in solo play.
                 0.25 * scalingFactor,
                 AttributeModifier$Operation.ADD_MULTIPLIED_BASE
             ));
-
-            monstrosity.setHealth(healthPercentage * monstrosity.getMaxHealth());
         }
-    })
+    });
 })();

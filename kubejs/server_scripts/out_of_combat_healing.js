@@ -37,7 +37,7 @@
             // To avoid bugs with this, don't heal players at full health.
             return;
         }
-        
+
         const playerPosition = player.position();
 
         // Treat players near bosses as always in combat.
@@ -77,8 +77,7 @@
     /** @type {Map<number, Array<$ResourceKey_<$EntityType<$Entity>>>>} */
     const IN_COMBAT_PROXIMITY = new Map([
         [48, ['cataclysm:the_harbinger']],
-        [64, ['cataclysm:ignis']],
-        [76, ['cataclysm:netherite_monstrosity']],
+        [64, ['cataclysm:ignis', 'cataclysm:netherite_monstrosity']],
         [128, ['minecraft:wither']]
     ]);
 
@@ -131,7 +130,7 @@
         }
 
         const currentTime = event.getServer().getOverworld().getTime();
-        
+
         const hurtEntity = event.getEntity();
         if (hurtEntity.isPlayer()) {
             hurtEntity.getPersistentData().putLong(LAST_COMBAT_TICK_DATA_NAME, currentTime);
