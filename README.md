@@ -33,7 +33,6 @@ Still undergoing heavy development.
 -   Incendium
 -   Iron's Spells 'n Spellbooks
 -   KubeJS
--   KubeLoader
 -   L_Ender's Cataclysm
 -   Lootr
 -   Natural Healing Control
