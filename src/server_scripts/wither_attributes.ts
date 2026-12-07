@@ -19,7 +19,8 @@ import type { $WitherBoss } from '@package/net/minecraft/world/entity/boss/withe
     }
 
     EntityEvents.spawned('minecraft:wither', (event) => {
-        const wither = event.getEntity() as unknown as $WitherBoss;
+        // @ts-expect-error Known valid downcast
+        const wither = event.getEntity() as $WitherBoss;
         const persistentData = wither.getPersistentData();
 
         if (persistentData.getBoolean(ENTITY_INITIALIZED)) {
@@ -48,7 +49,8 @@ import type { $WitherBoss } from '@package/net/minecraft/world/entity/boss/withe
     });
 
     EntityEvents.beforeHurt('minecraft:wither', (event) => {
-        const wither = event.getEntity() as unknown as $WitherBoss;
+        // @ts-expect-error Known valid downcast
+        const wither = event.getEntity() as $WitherBoss;
 
         if (wither.isPowered()) {
             // @ts-expect-error Known valid upcast

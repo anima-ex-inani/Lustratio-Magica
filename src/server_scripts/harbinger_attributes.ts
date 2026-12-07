@@ -10,7 +10,8 @@ import type { $The_Harbinger_Entity } from '@package/com/github/L_Ender/cataclys
     const HARBINGER_EMPOWERED_ARMOR = ResourceLocation.fromNamespaceAndPath('lustratio', 'harbinger_empowered_armor');
 
     EntityEvents.spawned('cataclysm:the_harbinger', event => {
-        const harbinger = event.getEntity() as unknown as $The_Harbinger_Entity;
+        // @ts-expect-error Known valid downcast
+        const harbinger = event.getEntity() as $The_Harbinger_Entity;
         const persistentData = harbinger.getPersistentData();
 
         if (persistentData.getBoolean(ENTITY_INITIALIZED)) {
@@ -54,7 +55,8 @@ import type { $The_Harbinger_Entity } from '@package/com/github/L_Ender/cataclys
     });
 
     EntityEvents.beforeHurt('cataclysm:the_harbinger', event => {
-        const harbinger = event.getEntity() as unknown as $The_Harbinger_Entity;
+        // @ts-expect-error Known valid downcast
+        const harbinger = event.getEntity() as $The_Harbinger_Entity;
         const persistentData = harbinger.getPersistentData();
         const currentlyPowered = persistentData.getBoolean(HARBINGER_CURRENTLY_POWERED);
         const actuallyPowered = harbinger.isPowered();

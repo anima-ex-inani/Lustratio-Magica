@@ -5,7 +5,8 @@ import type { $LivingEntity } from '@package/net/minecraft/world/entity';
 
 (() => {
     EntityEvents.spawned('cataclysm:ender_golem', event => {
-        const enderGolem = event.entity as unknown as $LivingEntity;
+        // @ts-expect-error Known valid downcast
+        const enderGolem = event.entity as $LivingEntity;
         const persistentData = enderGolem.getPersistentData();
 
         if (persistentData.getBoolean('lustratio:entity_initialized')) {

@@ -51,7 +51,8 @@ import type { $Player } from '@package/net/minecraft/world/entity/player';
     }
 
     EntityEvents.spawned('cataclysm:ignis', event => {
-        let ignis = event.getEntity() as unknown as $Ignis_Entity;
+        // @ts-expect-error Known valid downcast
+        let ignis = event.getEntity() as $Ignis_Entity;
         let persistentData = ignis.getPersistentData();
 
         if (persistentData.getBoolean(ENTITY_INITIALIZED)) {
@@ -125,7 +126,8 @@ import type { $Player } from '@package/net/minecraft/world/entity/player';
 
         let nonIncappedPlayers: Array<$Player> = [];
         nearbyPlayers.forEach(entity => {
-            const player = entity as unknown as $Player;
+            // @ts-expect-error Known valid downcast
+            const player = entity as $Player;
 
             if (player.isCreative() || player.isSpectator()) {
                 return;
@@ -154,7 +156,8 @@ import type { $Player } from '@package/net/minecraft/world/entity/player';
             return;
         }
 
-        let ignis = entity as unknown as $Ignis_Entity;
+        // @ts-expect-error Known valid downcast
+        let ignis = entity as $Ignis_Entity;
         let persistentData = ignis.getPersistentData();
 
         let armorAttribute = ignis.getAttribute('minecraft:generic.armor');
@@ -268,7 +271,8 @@ import type { $Player } from '@package/net/minecraft/world/entity/player';
                             return;
                         }
 
-                        validTargets.push(player as unknown as $Player);
+                        // @ts-expect-error Known valid downcast
+                        validTargets.push(player as $Player);
                     });
 
                 if (validTargets.length > 0) {
@@ -379,7 +383,8 @@ import type { $Player } from '@package/net/minecraft/world/entity/player';
             return;
         }
 
-        let ignis = entity as unknown as $Ignis_Entity;
+        // @ts-expect-error Known valid downcast
+        let ignis = entity as $Ignis_Entity;
         let persistentData = ignis.getPersistentData();
         let lastKnownShieldDurability = persistentData.getInt(LAST_KNOWN_SHIELD_DURABILITY);
         let currentShieldDurability = ignis.getShieldDurability();
@@ -414,7 +419,8 @@ import type { $Player } from '@package/net/minecraft/world/entity/player';
             let allPlayersNearbyIncapped = true;
 
             nearbyPlayers.forEach(entity => {
-                let player = entity as unknown as $Player;
+                // @ts-expect-error Known valid downcast
+                let player = entity as $Player;
                 let incapData = $Services.PLATFORM.getPlayerData(player)
 
                 if (player.isCreative() || player.isSpectator()) {
@@ -428,7 +434,8 @@ import type { $Player } from '@package/net/minecraft/world/entity/player';
 
             let incapTime = scalingFactor > 0 ? 150 : 300;
             nearbyPlayers.forEach(entity => {
-                let player = entity as unknown as $Player;
+                // @ts-expect-error Known valid downcast
+                let player = entity as $Player;
                 let incapData = $Services.PLATFORM.getPlayerData(player)
 
                 if (player.isCreative() || player.isSpectator()) {
@@ -444,7 +451,7 @@ import type { $Player } from '@package/net/minecraft/world/entity/player';
                     }
                     else {
                         if (ignis.getServer().getOverworld().getTime() % 10 === 0) {
-                            player.sendData(INCAP_DATA_OVERRIDE_CHANNEL, {message: "message.lustratio.incap_override.ignis_combat"})
+                            player.sendData(INCAP_DATA_OVERRIDE_CHANNEL, { message: "message.lustratio.incap_override.ignis_combat" })
                         }
                         incapData.setTicksUntilDeath(1200);
                         $Services.PLATFORM.writePlayerData(player, incapData);
@@ -463,7 +470,8 @@ import type { $Player } from '@package/net/minecraft/world/entity/player';
             return;
         }
 
-        let ignis = entity as unknown as $Ignis_Entity;
+        // @ts-expect-error Known valid downcast
+        let ignis = entity as $Ignis_Entity;
 
         let currentPhase = ignis.getBossPhase();
         let { upperHealthCap } = getIgnisHealthCaps(ignis);
@@ -506,7 +514,8 @@ import type { $Player } from '@package/net/minecraft/world/entity/player';
     })
 
     EntityEvents.beforeHurt('cataclysm:ignis', event => {
-        let ignis = event.getEntity() as unknown as $Ignis_Entity;
+        // @ts-expect-error Known valid downcast
+        let ignis = event.getEntity() as $Ignis_Entity;
         let damageSource = event.getSource();
 
         let scaledDamage = event.getDamage();
@@ -532,7 +541,8 @@ import type { $Player } from '@package/net/minecraft/world/entity/player';
             return;
         }
 
-        let player = event.getEntity() as unknown as $Player;
+        // @ts-expect-error Known valid downcast
+        let player = event.getEntity() as $Player;
 
         let attacker = damageSource.getActual();
 
@@ -560,7 +570,8 @@ import type { $Player } from '@package/net/minecraft/world/entity/player';
                 return;
             }
 
-            let ignis = entity as unknown as $Ignis_Entity;
+            // @ts-expect-error Known valid downcast
+            let ignis = entity as $Ignis_Entity;
 
             let target = ignis.getTarget();
             // @ts-expect-error ProbeJS does not properly mark $UUID as extending $Object
@@ -579,7 +590,8 @@ import type { $Player } from '@package/net/minecraft/world/entity/player';
     });
 
     EntityEvents.afterHurt('cataclysm:ignis', event => {
-        let ignis = event.getEntity() as unknown as $Ignis_Entity;
+        // @ts-expect-error Known valid downcast
+        let ignis = event.getEntity() as $Ignis_Entity;
         let persistentData = ignis.getPersistentData();
         let server = event.getServer();
 

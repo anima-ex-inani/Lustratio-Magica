@@ -15,7 +15,8 @@ import type { $LivingEntity } from '@package/net/minecraft/world/entity';
     const PHASE_2_DEBUFF_NAME = ResourceLocation.parse("lustratio:ender_guardian_phase_2_debuff");
 
     EntityEvents.spawned('cataclysm:ender_guardian', event => {
-        const enderGuardian = event.entity as unknown as $LivingEntity;
+        // @ts-expect-error Known valid downcast
+        const enderGuardian = event.entity as $LivingEntity;
 
         const persistentData = enderGuardian.getPersistentData();
         if (persistentData.getBoolean(ENTITY_INITIALIZED)) {

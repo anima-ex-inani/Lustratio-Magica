@@ -6,12 +6,13 @@ import type { $EnderDragon } from '@package/net/minecraft/world/entity/boss/ende
 
 (() => {
     EntityEvents.spawned('minecraft:ender_dragon', event => {
-        const dragon = event.entity as unknown as $EnderDragon;
+        // @ts-expect-error Known valid downcast
+        const dragon = event.entity as $EnderDragon;
 
         if (dragon.persistentData.getBoolean('kubejs_attributes_set')) {
             return;
         }
-        dragon.persistentData.putBoolean('kubejs_attributes_set' , true);
+        dragon.persistentData.putBoolean('kubejs_attributes_set', true);
 
         // Set the dragon's max HP to 250
         const healthAttribute = dragon.getAttribute('minecraft:generic.max_health');

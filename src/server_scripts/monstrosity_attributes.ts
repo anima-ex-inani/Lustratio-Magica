@@ -13,7 +13,8 @@ import type { $Netherite_Monstrosity_Entity } from '@package/com/github/L_Ender/
     const PLAYER_SCALING_RESOURCE_NAME = ResourceLocation.fromNamespaceAndPath('lustratio', 'player_scaling');
 
     EntityEvents.spawned('cataclysm:netherite_monstrosity', event => {
-        const monstrosity = event.getEntity() as unknown as $Netherite_Monstrosity_Entity;
+        // @ts-expect-error Known valid downcast
+        const monstrosity = event.getEntity() as $Netherite_Monstrosity_Entity;
         const persistentData = monstrosity.getPersistentData();
 
         if (persistentData.getBoolean(ENTITY_INITIALIZED)) {
@@ -68,7 +69,8 @@ import type { $Netherite_Monstrosity_Entity } from '@package/com/github/L_Ender/
             return;
         }
 
-        const monstrosity = entity as unknown as $Netherite_Monstrosity_Entity;
+        // @ts-expect-error Known valid downcast
+        const monstrosity = entity as $Netherite_Monstrosity_Entity;
         if (!monstrosity.getIsAwaken()) {
             return;
         }
