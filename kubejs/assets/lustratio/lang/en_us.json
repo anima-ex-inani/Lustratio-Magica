@@ -1,4 +1,10 @@
 {
     "message.lustratio.incap_override.ignis_combat": "The battle stokes the fire in your soul. %s and fight once more.",
-    "message.lustratio.incap_override.ignis_combat.seek_help": "Seek help"
+    "message.lustratio.incap_override.ignis_combat.seek_help": "Seek help",
+
+    "advancement.lustratio.mastery.ignis_no_third_party": "Rules of the Arena",
+    "advancement.lustratio.mastery.ignis_no_third_party.description": "Defeat Ignis again without attacking him when he isn't targeting you",
+
+    "advancement.lustratio.mastery.ignis_low_damage_taken": "Mastery of Combat",
+    "advancement.lustratio.mastery.ignis_low_damage_taken.desc": "Defeat Ignis again without your party taking 60 damage total"
 }

@@ -1,0 +1,27 @@
+{
+    "parent": "cataclysm:kill_ignis",
+    "display": {
+        "icon": {
+            "id": "cataclysm:bulwark_of_the_flame"
+        },
+        "title": {
+            "type": "translatable",
+            "translate": "advancement.lustratio.mastery.ignis_no_third_party",
+            "fallback": "Rules of the Arena"
+        },
+        "description": {
+            "type": "translatable",
+            "translate": "advancement.lustratio.mastery.ignis_no_third_party.description",
+            "fallback": "Defeat Ignis again without striking him while another is his focus"
+        },
+        "frame": "challenge"
+    },
+    "criteria": {
+        "obtainable_from_script": {
+            "trigger": "minecraft:impossible"
+        }
+    },
+    "rewards": {
+        "experience": 1000
+    }
+}

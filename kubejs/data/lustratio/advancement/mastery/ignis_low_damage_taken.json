@@ -1,0 +1,27 @@
+{
+    "parent": "cataclysm:kill_ignis",
+    "display": {
+        "icon": {
+            "id": "cataclysm:the_incinerator"
+        },
+        "title": {
+            "type": "translatable",
+            "translate": "advancement.lustratio.mastery.ignis_low_damage_taken",
+            "fallback": "Mastery of Combat"
+        },
+        "description": {
+            "type": "translatable",
+            "translate": "advancement.lustratio.mastery.ignis_low_damage_taken.description",
+            "fallback": "Defeat Ignis again without any party member taking 60 total damage"
+        },
+        "frame": "challenge"
+    },
+    "criteria": {
+        "obtainable_from_script": {
+            "trigger": "minecraft:impossible"
+        }
+    },
+    "rewards": {
+        "experience": 2000
+    }
+}
