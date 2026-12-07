@@ -1,4 +1,7 @@
-// @ts-check
+import type { $DamageType } from '@package/net/minecraft/world/damagesource';
+import type { $Entity, $EntityType } from '@package/net/minecraft/world/entity';
+import type { $ResourceKey_ } from '@package/net/minecraft/resources';
+import type { $TagKey_ } from '@package/net/minecraft/tags';
 
 (() => {
     const $Services = Java.loadClass('com.cartoonishvillain.incapacitated.platform.Services');
@@ -9,8 +12,7 @@
     const OUT_OF_COMBAT_HEALING_START_DATA_NAME = 'lustratio:out_of_combat_healing_start';
     const OUT_OF_COMBAT_HEALING_CHANNEL = 'lustratio:out_of_combat_healing';
 
-    /** @type {Partial<Record<$ResourceKey_<$EntityType<$Entity>>, number>>} */
-    const COMBAT_PROXIMITY_MAP = {
+    const COMBAT_PROXIMITY_MAP: Partial<Record<$ResourceKey_<$EntityType<$Entity>>, number>> = {
         'cataclysm:the_harbinger': 64,
         'cataclysm:ignis': 64,
         'cataclysm:netherite_monstrosity': 64,
@@ -61,10 +63,9 @@
         // @ts-expect-error ProbeJS does not mark $AABB as assignable to $AABB_
         const nearbyEntities = event.getLevel().getEntitiesWithin(entityScanBox);
 
-        for (let entity of nearbyEntities) {
-            /** @type {$ResourceKey_<$EntityType<$Entity>>} */
-            // @ts-expect-error Known valid conversion
-            let entityType = entity.getType();
+        for (let i = 0; i < nearbyEntities.size(); i++) {
+            const entity = nearbyEntities.get(i);
+            let entityType = entity.getType() as $ResourceKey_<$EntityType<$Entity>>;
             let proximityDistance = COMBAT_PROXIMITY_MAP[entityType];
             if (!proximityDistance) {
                 continue;
@@ -127,12 +128,10 @@
         }
     })
 
-    /** @type {$ResourceKey_<$DamageType>[]} */
-    const IGNORED_DAMAGE_TYPES = [
+    const IGNORED_DAMAGE_TYPES: $ResourceKey_<$DamageType>[] = [
     ];
 
-    /** @type {$TagKey_<$DamageType>[]} */
-    const IGNORED_DAMAGE_TYPE_TAGS = [
+    const IGNORED_DAMAGE_TYPE_TAGS: $TagKey_<$DamageType>[] = [
     ];
 
     EntityEvents.afterHurt((event) => {

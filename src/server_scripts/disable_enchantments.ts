@@ -1,9 +1,9 @@
-// @ts-check
+import type { $ResourceKey_ } from '@package/net/minecraft/resources';
+import type { $Enchantment } from '@package/net/minecraft/world/item/enchantment';
 
 (() => {
     // TODO: Move this into a config file
-    /** @type {Array<$ResourceKey_<$Enchantment>>} */
-    const ENCHANTMENTS_TO_DISABLE = [
+    const ENCHANTMENTS_TO_DISABLE: Array<$ResourceKey_<$Enchantment>> = [
         'apothic_enchanting:miners_fervor',
         'combat_roll:multi_roll',
         'combat_roll:acrobat',

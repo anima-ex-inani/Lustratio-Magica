@@ -1,4 +1,4 @@
-// @ts-check
+import type { $The_Harbinger_Entity } from '@package/com/github/L_Ender/cataclysm/entity/AnimationMonster/BossMonsters';
 
 (() => {
     const ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation');
@@ -10,9 +10,7 @@
     const HARBINGER_EMPOWERED_ARMOR = ResourceLocation.fromNamespaceAndPath('lustratio', 'harbinger_empowered_armor');
 
     EntityEvents.spawned('cataclysm:the_harbinger', event => {
-        /** @type {$The_Harbinger_Entity} */
-        // @ts-expect-error Known valid downcast
-        const harbinger = event.getEntity();
+        const harbinger = event.getEntity() as unknown as $The_Harbinger_Entity;
         const persistentData = harbinger.getPersistentData();
 
         if (persistentData.getBoolean(ENTITY_INITIALIZED)) {
@@ -56,9 +54,7 @@
     });
 
     EntityEvents.beforeHurt('cataclysm:the_harbinger', event => {
-        /** @type {$The_Harbinger_Entity} */
-        // @ts-expect-error Known valid downcast
-        const harbinger = event.getEntity();
+        const harbinger = event.getEntity() as unknown as $The_Harbinger_Entity;
         const persistentData = harbinger.getPersistentData();
         const currentlyPowered = persistentData.getBoolean(HARBINGER_CURRENTLY_POWERED);
         const actuallyPowered = harbinger.isPowered();

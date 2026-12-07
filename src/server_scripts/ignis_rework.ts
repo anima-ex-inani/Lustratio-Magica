@@ -1,4 +1,6 @@
-// @ts-check
+import type { $Ignis_Entity } from '@package/com/github/L_Ender/cataclysm/entity/AnimationMonster/BossMonsters';
+import type { $Entity, $LivingEntity } from '@package/net/minecraft/world/entity';
+import type { $Player } from '@package/net/minecraft/world/entity/player';
 
 (() => {
     const $AttributeModifier = Java.loadClass('net.minecraft.world.entity.ai.attributes.AttributeModifier');
@@ -38,11 +40,8 @@
 
     /**
      * Set the Protection level of the provided entity
-     * 
-     * @param {$LivingEntity} entity 
-     * @param {number} level 
      */
-    function setProtection(entity, level) {
+    function setProtection(entity: $LivingEntity, level: number) {
         // @ts-expect-error Item with attached NBT data is a valid $ItemStack_
         let dummyBoots = Item.of(`minecraft:leather_boots[unbreakable={},attribute_modifiers=[],enchantments={levels:{"minecraft:protection":${level},"minecraft:vanishing_curse":1}}]`);
         // @ts-expect-error ProbeJS does not mark $EquipmentSlot as assignable to $EquipmentSlot_
@@ -52,9 +51,7 @@
     }
 
     EntityEvents.spawned('cataclysm:ignis', event => {
-        /** @type {$Ignis_Entity} */
-        // @ts-expect-error Known valid downcast
-        let ignis = event.getEntity();
+        let ignis = event.getEntity() as unknown as $Ignis_Entity;
         let persistentData = ignis.getPersistentData();
 
         if (persistentData.getBoolean(ENTITY_INITIALIZED)) {
@@ -121,23 +118,14 @@
         setProtection(ignis, 10 + Math.min(scalingFactor, 5));
     });
 
-    /**
-     * @param {$Entity} target
-     * @param {number} proximityDistance
-     * 
-     * @returns {$Player | null}
-     */
-    function locateNonIncappedPlayerNearTarget(target, proximityDistance) {
+    function locateNonIncappedPlayerNearTarget(target: $Entity, proximityDistance: number): $Player | null {
         let scanBox = target.getBoundingBox().inflate(proximityDistance);
         // @ts-expect-error ProbeJS does not mark $AABB as assignable to $AABB_
         let nearbyPlayers = target.getLevel().getEntitiesWithin(scanBox).filterPlayers();
 
-        /** @type {Array<$Player>} */
-        let nonIncappedPlayers = [];
+        let nonIncappedPlayers: Array<$Player> = [];
         nearbyPlayers.forEach(entity => {
-            /** @type {$Player} */
-            // @ts-expect-error Known valid downcast
-            const player = entity;
+            const player = entity as unknown as $Player;
 
             if (player.isCreative() || player.isSpectator()) {
                 return;
@@ -166,9 +154,7 @@
             return;
         }
 
-        /** @type {$Ignis_Entity} */
-        // @ts-expect-error Known valid downcast
-        let ignis = entity;
+        let ignis = entity as unknown as $Ignis_Entity;
         let persistentData = ignis.getPersistentData();
 
         let armorAttribute = ignis.getAttribute('minecraft:generic.armor');
@@ -269,8 +255,7 @@
                 // @ts-expect-error ProbeJS does not mark $AABB as assignable to $AABB_
                 let nearbyEntities = level.getEntitiesWithin(reviverScanBox);
 
-                /** @type {Array<$Player>} */
-                let validTargets = [];
+                let validTargets: Array<$Player> = [];
                 nearbyEntities
                     .filterPlayers()
                     .forEach(player => {
@@ -283,8 +268,7 @@
                             return;
                         }
 
-                        // @ts-expect-error Known valid downcast
-                        validTargets.push(player);
+                        validTargets.push(player as unknown as $Player);
                     });
 
                 if (validTargets.length > 0) {
@@ -323,9 +307,8 @@
 
     /**
      * Calculate the health interval for Ignis's current phase.
-     * @param {$Ignis_Entity} ignis
      */
-    function getIgnisHealthCaps(ignis) {
+    function getIgnisHealthCaps(ignis: $Ignis_Entity) {
         let maxHealth = ignis.getMaxHealth();
         let currentPhase = ignis.getBossPhase();
 
@@ -334,7 +317,7 @@
                 : maxHealth;
 
         // Lowered by 0.001 to stop potential floating-point rounding errors from stopping Ignis's
-        // actual phase transitions. 
+        // actual phase transitions.
         let lowerHealthCap = currentPhase >= 2 ? 0
             : currentPhase >= 1 ? maxHealth / 3 - 0.001
                 : maxHealth * 2 / 3 - 0.001;
@@ -347,15 +330,13 @@
 
     /**
      * Prevent Ignis from healing out of the phase transition threshold when he reaches it.
-     * 
+     *
      * Because Ignis can drop down to the phase transition threshold while he is attacking, the
      * clamping performed per hit basically guarantees that if he lands another hit during that
      * attack, he will heal out of the phase transition threshold. This explicitly prevents that
      * from happening.
-     * 
-     * @param {$Ignis_Entity} ignis 
      */
-    function updatePhaseTransitionHealthLock(ignis) {
+    function updatePhaseTransitionHealthLock(ignis: $Ignis_Entity) {
         let persistentData = ignis.getPersistentData();
         let currentHealth = ignis.getHealth();
         let maxHealth = ignis.getMaxHealth();
@@ -398,9 +379,7 @@
             return;
         }
 
-        /** @type {$Ignis_Entity} */
-        // @ts-expect-error Known valid downcast
-        let ignis = entity;
+        let ignis = entity as unknown as $Ignis_Entity;
         let persistentData = ignis.getPersistentData();
         let lastKnownShieldDurability = persistentData.getInt(LAST_KNOWN_SHIELD_DURABILITY);
         let currentShieldDurability = ignis.getShieldDurability();
@@ -435,9 +414,7 @@
             let allPlayersNearbyIncapped = true;
 
             nearbyPlayers.forEach(entity => {
-                /** @type {$Player} */
-                // @ts-expect-error Known valid downcast
-                let player = entity;
+                let player = entity as unknown as $Player;
                 let incapData = $Services.PLATFORM.getPlayerData(player)
 
                 if (player.isCreative() || player.isSpectator()) {
@@ -448,12 +425,10 @@
                     allPlayersNearbyIncapped = false;
                 }
             });
-            
+
             let incapTime = scalingFactor > 0 ? 150 : 300;
             nearbyPlayers.forEach(entity => {
-                /** @type {$Player} */
-                // @ts-expect-error Known valid downcast
-                let player = entity;
+                let player = entity as unknown as $Player;
                 let incapData = $Services.PLATFORM.getPlayerData(player)
 
                 if (player.isCreative() || player.isSpectator()) {
@@ -488,9 +463,7 @@
             return;
         }
 
-        /** @type {$Ignis_Entity} */
-        // @ts-expect-error Known valid downcast
-        let ignis = entity;
+        let ignis = entity as unknown as $Ignis_Entity;
 
         let currentPhase = ignis.getBossPhase();
         let { upperHealthCap } = getIgnisHealthCaps(ignis);
@@ -533,9 +506,7 @@
     })
 
     EntityEvents.beforeHurt('cataclysm:ignis', event => {
-        /** @type {$Ignis_Entity} */
-        // @ts-expect-error Known valid downcast
-        let ignis = event.getEntity();
+        let ignis = event.getEntity() as unknown as $Ignis_Entity;
         let damageSource = event.getSource();
 
         let scaledDamage = event.getDamage();
@@ -561,9 +532,7 @@
             return;
         }
 
-        /** @type {$Player} */
-        // @ts-expect-error Known valid downcast
-        let player = event.getEntity();
+        let player = event.getEntity() as unknown as $Player;
 
         let attacker = damageSource.getActual();
 
@@ -591,9 +560,7 @@
                 return;
             }
 
-            /** @type {$Ignis_Entity} */
-            // @ts-expect-error Known valid downcast
-            let ignis = entity;
+            let ignis = entity as unknown as $Ignis_Entity;
 
             let target = ignis.getTarget();
             // @ts-expect-error ProbeJS does not properly mark $UUID as extending $Object
@@ -612,9 +579,7 @@
     });
 
     EntityEvents.afterHurt('cataclysm:ignis', event => {
-        /** @type {$Ignis_Entity} */
-        // @ts-expect-error Known valid downcast
-        let ignis = event.getEntity();
+        let ignis = event.getEntity() as unknown as $Ignis_Entity;
         let persistentData = ignis.getPersistentData();
         let server = event.getServer();
 

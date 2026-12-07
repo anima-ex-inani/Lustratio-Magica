@@ -10,3 +10,10 @@ kubejs/config/web_server.json
 .github/agents/kubejs-planner.agent.md
 .github/agents/kubejs-survey.agent.md
 kubejs/package.json
+
+## Build & Bundler outputs
+node_modules/
+source_maps/
+kubejs/client_scripts/client-bundle.js
+kubejs/server_scripts/server-bundle.js
+kubejs/startup_scripts/startup-bundle.js

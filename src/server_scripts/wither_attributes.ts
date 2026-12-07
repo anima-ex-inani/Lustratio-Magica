@@ -1,4 +1,5 @@
-// @ts-check
+import type { $LivingEntity } from '@package/net/minecraft/world/entity';
+import type { $WitherBoss } from '@package/net/minecraft/world/entity/boss/wither';
 
 (() => {
     const EquipmentSlot = Java.loadClass('net.minecraft.world.entity.EquipmentSlot');
@@ -7,11 +8,8 @@
 
     /**
      * Set the Protection level of the given entity.
-     * 
-     * @param {$LivingEntity} entity 
-     * @param {number} level
      */
-    function setProtection(entity, level) {
+    function setProtection(entity: $LivingEntity, level: number) {
         // @ts-expect-error Item with attached NBT data is a valid $ItemStack_
         const dummyBoots = Item.of(`minecraft:leather_boots[unbreakable={},attribute_modifiers=[],enchantments={levels:{"minecraft:protection":${level},"minecraft:vanishing_curse":1}}]`);
         // @ts-expect-error ProbeJS does not mark $EquipmentSlot as assignable to $EquipmentSlot_
@@ -21,9 +19,7 @@
     }
 
     EntityEvents.spawned('minecraft:wither', (event) => {
-        /** @type {$WitherBoss} */
-        // @ts-expect-error Known valid downcast
-        const wither = event.getEntity();
+        const wither = event.getEntity() as unknown as $WitherBoss;
         const persistentData = wither.getPersistentData();
 
         if (persistentData.getBoolean(ENTITY_INITIALIZED)) {
@@ -52,9 +48,7 @@
     });
 
     EntityEvents.beforeHurt('minecraft:wither', (event) => {
-        /** @type {$WitherBoss} */
-        // @ts-expect-error Known valid downcast
-        const wither = event.getEntity();
+        const wither = event.getEntity() as unknown as $WitherBoss;
 
         if (wither.isPowered()) {
             // @ts-expect-error Known valid upcast

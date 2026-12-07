@@ -1,5 +1,3 @@
-// @ts-check
-
 (() => {
     const $Services = Java.loadClass('com.cartoonishvillain.incapacitated.platform.Services');
 

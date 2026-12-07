@@ -1,0 +1,21 @@
+{
+  "name": "lustratio-magica-scripts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "rollup -c",
+    "watch": "rollup -c -w",
+    "typecheck": "tsc -p src/client_scripts/tsconfig.json --noEmit && tsc -p src/server_scripts/tsconfig.json --noEmit && tsc -p src/startup_scripts/tsconfig.json --noEmit",
+    "clean": "node -e \"import('node:fs').then(fs => { for (const p of ['source_maps', 'kubejs/client_scripts/client-bundle.js', 'kubejs/server_scripts/server-bundle.js', 'kubejs/startup_scripts/startup-bundle.js']) fs.rmSync(p, { recursive: true, force: true }); })\""
+  },
+  "devDependencies": {
+    "@babel/core": "^7.26.0",
+    "@babel/preset-env": "^7.26.0",
+    "@babel/preset-typescript": "^7.29.17",
+    "@rollup/plugin-babel": "^6.0.4",
+    "@rollup/plugin-commonjs": "^28.0.2",
+    "@rollup/plugin-node-resolve": "^16.0.0",
+    "rollup": "^4.30.0",
+    "typescript": "^7.0.2"
+  }
+}

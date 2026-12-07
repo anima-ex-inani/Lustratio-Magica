@@ -1,13 +1,12 @@
+import type { $EnderDragon } from '@package/net/minecraft/world/entity/boss/enderdragon';
+
 // With Iron's Spells, Cataclysm, and Apothic Enchanting, the vanilla Ender Dragon fight becomes trivial compared to
 // other bosses in the modpack. This, along with Bosslike Ender Dragon, should keep it on par with the rest of the
 // boss roster.
 
 (() => {
     EntityEvents.spawned('minecraft:ender_dragon', event => {
-        /** @type {$EnderDragon} */
-        // @ts-expect-error Known valid downcast; casting using `as` causes issues with KubeLoader's
-        //                  transpiler.
-        const dragon = event.entity;
+        const dragon = event.entity as unknown as $EnderDragon;
 
         if (dragon.persistentData.getBoolean('kubejs_attributes_set')) {
             return;

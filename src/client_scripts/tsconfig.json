@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "skipLibCheck": true,
+    "noEmit": true,
+    "strict": true,
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "paths": {
+      "@package": ["../../.probe/@package"],
+      "@package/*": ["../../.probe/@package/*"],
+      "@side-only/client": ["../../.probe/@side-only/client"],
+      "@side-only/client/*": ["../../.probe/@side-only/client/*"],
+      "@special": ["../../.probe/@special"],
+      "@special/*": ["../../.probe/@special/*"]
+    }
+  },
+  "include": [
+    "./**/*.ts",
+    "./**/*.d.ts",
+    "../../.probe/@package/**/*.d.ts",
+    "../../.probe/@side-only/client/**/*.d.ts",
+    "../../.probe/@special/**/*.d.ts"
+  ]
+}
