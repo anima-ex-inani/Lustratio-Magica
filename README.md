@@ -9,15 +9,6 @@ the world back to how it should have been.
 
 Still undergoing heavy development.
 
-## Repository Disclaimer
-
-While the repository is structured like a Packwiz modpack, there is no guarantee that any state of
-the repository is safe to import into a launcher, including tagged commits. This is due to the
-launcher/mod manager I'm using creating messy `index.toml` diffs whenever I export the working
-version of the modpack. For versions safe to import, check the
-[Releases tab](https://gitlab.com/anima-ex-inani/lustratio-magica/-/releases) for Modrinth
-`.mrpack`, CurseForge `.zip` and Packwiz `.zip` versions of the modpack.
-
 ## Included Mods and Resource Packs
 
 *Note: These lists are non-exhaustive.*
@@ -142,6 +133,36 @@ These notes are relative to the default configurations of the core mods.
     -   This does not prevent maces from dealing extra damage while falling.
 
 </details>
+
+## Building
+
+The modpack uses a bundler to transpile all the KubeJS scripts into one bundled script. To avoid
+messy diffs on both the bundled script and the source maps, they are excluded from this repository.
+This section details how to create both the bundled scripts and their source maps.
+
+### Prerequisites
+
+-   Node.js
+-   pnpm (optional, but this is what the project uses)
+
+### Steps
+
+1.  Install dependencies
+
+    ```bash
+    pnpm install
+    ```
+
+2.  Build the script bundles
+
+    ```bash
+    pnpm run build
+    ```
+
+The script bundles should now be in `kubejs/client_scripts/client-bundle.js`,
+`kubejs/server_scripts/server-bundle.js`, and `kubejs/startup_scripts/startup-bundle.js`. The
+source maps should also be available in `source_maps/client-bundle.js.map`,
+`source_maps/server-bundle.js.map`, and `source_maps/startup-bundle.js.map`.
 
 ## AI Disclosure
 
