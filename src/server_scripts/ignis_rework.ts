@@ -1,3 +1,4 @@
+import { EntityScanner } from '@common/entity_scan_helper';
 import type { $Ignis_Entity } from '@package/com/github/L_Ender/cataclysm/entity/AnimationMonster/BossMonsters';
 import type { $Entity, $LivingEntity } from '@package/net/minecraft/world/entity';
 import type { $Player } from '@package/net/minecraft/world/entity/player';
@@ -61,13 +62,8 @@ import type { $Player } from '@package/net/minecraft/world/entity/player';
 
         persistentData.putBoolean(ENTITY_INITIALIZED, true);
 
-        let spawnPosition = ignis.position();
-        // @ts-expect-error ProbeJS does not mark $Vec3 as assignable to $Vec3_
-        let playerScanBox = AABB.ofSize(spawnPosition, IGNIS_PROXIMITY_DIAMETER, IGNIS_PROXIMITY_DIAMETER, IGNIS_PROXIMITY_DIAMETER);
-
-        let level = event.getLevel();
-        // @ts-expect-error ProbeJS does not mark $AABB as assignable to $AABB_
-        let entitiesNearby = level.getEntitiesWithin(playerScanBox);
+        // @ts-expect-error ProbeJS does not mark $Ignis_Entity as extending $Entity
+        let entitiesNearby = EntityScanner.scanAroundEntityPosition(ignis, IGNIS_PROXIMITY_DIAMETER / 2);
 
         let playerCount = 0;
         entitiesNearby.forEach((entity) => {
@@ -120,9 +116,7 @@ import type { $Player } from '@package/net/minecraft/world/entity/player';
     });
 
     function locateNonIncappedPlayerNearTarget(target: $Entity, proximityDistance: number): $Player | null {
-        let scanBox = target.getBoundingBox().inflate(proximityDistance);
-        // @ts-expect-error ProbeJS does not mark $AABB as assignable to $AABB_
-        let nearbyPlayers = target.getLevel().getEntitiesWithin(scanBox).filterPlayers();
+        let nearbyPlayers = EntityScanner.scanAroundEntityBoundingBox(target, proximityDistance);
 
         let nonIncappedPlayers: Array<$Player> = [];
         nearbyPlayers.forEach(entity => {
@@ -254,9 +248,8 @@ import type { $Player } from '@package/net/minecraft/world/entity/player';
         if (currentTarget.isPlayer()) {
             if ($Services.PLATFORM.getPlayerData(currentTarget).isIncapacitated()) {
                 // If his current target is incapacitated, switch targets to whoever is reviving his target.
-                let reviverScanBox = currentTarget.getBoundingBox().inflate(3);
-                // @ts-expect-error ProbeJS does not mark $AABB as assignable to $AABB_
-                let nearbyEntities = level.getEntitiesWithin(reviverScanBox);
+                // @ts-expect-error ProbeJS does not mark $LivingEntity as extending $Entity
+                let nearbyEntities = EntityScanner.scanAroundEntityBoundingBox(currentTarget, 3)
 
                 let validTargets: Array<$Player> = [];
                 nearbyEntities
@@ -411,10 +404,8 @@ import type { $Player } from '@package/net/minecraft/world/entity/player';
         }
 
         if (ignis.isAlive() && ignis.getTarget()) {
-            // Stop players from dying while incapacitated while other players can fight Ignis.
-            let playerScanBox = ignis.getBoundingBox().inflate(IGNIS_PROXIMITY_DIAMETER / 2, 32, IGNIS_PROXIMITY_DIAMETER / 2);
-            // @ts-expect-error ProbeJS does not mark $AABB as assignable to $AABB_
-            let nearbyPlayers = level.getEntitiesWithin(playerScanBox).filterPlayers();
+            // @ts-expect-error ProbeJS does not mark $Ignis_Entity as extending $LivingEntity
+            let nearbyPlayers = EntityScanner.scanAroundEntityBoundingBox(ignis, IGNIS_PROXIMITY_DIAMETER / 2, 32);
 
             let allPlayersNearbyIncapped = true;
 
@@ -546,18 +537,8 @@ import type { $Player } from '@package/net/minecraft/world/entity/player';
 
         let attacker = damageSource.getActual();
 
-        let playerPosition = player.position();
-        let scanBox = AABB.ofSize(
-            // @ts-expect-error ProbeJS does not mark $Vec3 as assignable to $Vec3_
-            playerPosition,
-            IGNIS_PROXIMITY_DIAMETER,
-            IGNIS_PROXIMITY_DIAMETER,
-            IGNIS_PROXIMITY_DIAMETER
-        );
-
-        let level = event.getLevel();
-        // @ts-expect-error ProbeJS does not mark $AABB as assignable to $AABB_
-        let entitiesNearby = level.getEntitiesWithin(scanBox);
+        // @ts-expect-error ProbeJS does not mark $Player as extending $LivingEntity
+        let entitiesNearby = EntityScanner.scanAroundEntityPosition(player, IGNIS_PROXIMITY_DIAMETER / 2);
 
         let targetedByIgnis = false;
         let attackedByTargetingIgnis = false;

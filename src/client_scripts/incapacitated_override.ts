@@ -1,3 +1,5 @@
+import { EntityScanner } from "@common/entity_scan_helper";
+
 (() => {
     const $Services = Java.loadClass('com.cartoonishvillain.incapacitated.platform.Services');
 
@@ -5,22 +7,21 @@
         // console.infof("Received override message for Incapacitated: %s", event.getData().toString());
 
         let player = event.getPlayer();
-        let level = player.getLevel();
-        let reviverScanBox = player.getBoundingBox().inflate(3);
 
-        let isBeingRevived = false;
-        // @ts-expect-error ProbeJS does not mark $AABB as assignable to $AABB_
-        let nearbyPlayers = level.getEntitiesWithin(reviverScanBox).filterPlayers();
-        nearbyPlayers.forEach(entity => {
-            // @ts-expect-error Known valid downcast
-            if (!$Services.PLATFORM.getPlayerData(entity).isIncapacitated() && entity.isCrouching()) {
-                isBeingRevived = true;
+        // @ts-expect-error ProbeJS does not mark $Player as extending $Entity
+        let nearbyEntities = EntityScanner.scanAroundEntityBoundingBox(player, 3);
+        
+        let nearbyEntityCount = nearbyEntities.size();
+        for (let i = 0; i < nearbyEntityCount; i += 1) {
+            const entity = nearbyEntities.get(i);
+            if (!entity || !entity.isPlayer()) {
+                continue;
             }
-        });
 
-        if (isBeingRevived) {
-            // Do not override Incapacitated's message when the player is being revived.
-            return;
+            if (!$Services.PLATFORM.getPlayerData(entity).isIncapacitated() && entity.isCrouching()) {
+                // Do not override Incapacitated's message when the player is being revived.
+                return;
+            }
         }
 
         let messageType = event.getData().getString('message');

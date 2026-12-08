@@ -2,6 +2,7 @@ import type { $DamageType } from '@package/net/minecraft/world/damagesource';
 import type { $Entity, $EntityType } from '@package/net/minecraft/world/entity';
 import type { $ResourceKey_ } from '@package/net/minecraft/resources';
 import type { $TagKey_ } from '@package/net/minecraft/tags';
+import { EntityScanner } from '@common/entity_scan_helper';
 
 (() => {
     const $Services = Java.loadClass('com.cartoonishvillain.incapacitated.platform.Services');
@@ -58,10 +59,8 @@ import type { $TagKey_ } from '@package/net/minecraft/tags';
         }
 
         const playerPosition = player.position();
-
-        const entityScanBox = player.getBoundingBox().inflate(MAX_PROXIMITY_DISTANCE);
-        // @ts-expect-error ProbeJS does not mark $AABB as assignable to $AABB_
-        const nearbyEntities = event.getLevel().getEntitiesWithin(entityScanBox);
+        // @ts-expect-error ProbeJS does not mark $Player as extending $Entity
+        const nearbyEntities = EntityScanner.scanAroundEntityPosition(player, MAX_PROXIMITY_DISTANCE);
 
         for (let i = 0; i < nearbyEntities.size(); i++) {
             const entity = nearbyEntities.get(i);
