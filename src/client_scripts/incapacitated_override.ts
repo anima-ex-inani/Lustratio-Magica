@@ -18,6 +18,11 @@ import { EntityScanner } from "@common/entity_scan_helper";
                 continue;
             }
 
+            if (entity.isSpectator()) {
+                // Creative players are not excluded because they can also revive players.
+                continue;
+            }
+
             if (!$Services.PLATFORM.getPlayerData(entity).isIncapacitated() && entity.isCrouching()) {
                 // Do not override Incapacitated's message when the player is being revived.
                 return;
