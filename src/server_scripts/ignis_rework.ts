@@ -29,7 +29,7 @@ import type { $Player } from '@package/net/minecraft/world/entity/player';
     const DUEL_SYSTEM_TARGET_SWITCH_COOLDOWN = 100;
     const DUEL_SYSTEM_TARGET_SWITCH_PROXIMITY = 10.0
     const DUEL_SYSTEM_CURRENT_TARGET = 'lustratio:ignis_duel.current_target';
-    const DUEL_SYSTEM_THIRD_PARTY_DAMAGE_MULTIPLIER = 0.15;
+    const DUEL_SYSTEM_THIRD_PARTY_DAMAGE_MULTIPLIER = 0.30;
 
     const IGNIS_PROXIMITY_DIAMETER = 64 * 2;
 
