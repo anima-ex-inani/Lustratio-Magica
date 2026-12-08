@@ -116,7 +116,7 @@ import type { $Player } from '@package/net/minecraft/world/entity/player';
     });
 
     function locateNonIncappedPlayerNearTarget(target: $Entity, proximityDistance: number): $Player | null {
-        let nearbyPlayers = EntityScanner.scanAroundEntityBoundingBox(target, proximityDistance);
+        let nearbyPlayers = EntityScanner.scanAroundEntityBoundingBox(target, proximityDistance).filterPlayers();
 
         let nonIncappedPlayers: Array<$Player> = [];
         nearbyPlayers.forEach(entity => {
@@ -404,7 +404,7 @@ import type { $Player } from '@package/net/minecraft/world/entity/player';
 
         if (ignis.isAlive() && ignis.getTarget()) {
             // @ts-expect-error ProbeJS does not mark $Ignis_Entity as extending $LivingEntity
-            let nearbyPlayers = EntityScanner.scanAroundEntityBoundingBox(ignis, IGNIS_PROXIMITY_DIAMETER / 2, 32);
+            let nearbyPlayers = EntityScanner.scanAroundEntityBoundingBox(ignis, IGNIS_PROXIMITY_DIAMETER / 2, 32).filterPlayers();
 
             let allPlayersNearbyIncapped = true;
 
