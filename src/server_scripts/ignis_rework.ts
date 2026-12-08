@@ -34,7 +34,7 @@ import type { $Player } from '@package/net/minecraft/world/entity/player';
     const IGNIS_PROXIMITY_DIAMETER = 64 * 2;
 
     const SOUL_FIRE_BUFF_RESOURCE_NAME = $ResourceLocation.fromNamespaceAndPath('lustratio', 'soul_fire_buff');
-    const BERSERK_BUFF_RESOURCE_NAME = $ResourceLocation.fromNamespaceAndPath('lustratio', 'berserk');
+    const OVERHEAT_BUFF_RESOURCE_NAME = $ResourceLocation.fromNamespaceAndPath('lustratio', 'overheat');
 
     const IGNIS_DEFEATED_ONCE = 'lustratio:ignis_defeated_once';
     const IGNIS_DEFEATED_NETHER_BUFF = $ResourceLocation.fromNamespaceAndPath('lustratio', 'invigorating_flames');
@@ -207,33 +207,33 @@ import type { $Player } from '@package/net/minecraft/world/entity/player';
 
         if (currentPhase >= 2) {
             // @ts-expect-error ProbeJS does not mark $ResourceLocation as assignable to $ResourceLocation_
-            if (armorAttribute && !armorAttribute.hasModifier(BERSERK_BUFF_RESOURCE_NAME)) {
+            if (armorAttribute && !armorAttribute.hasModifier(OVERHEAT_BUFF_RESOURCE_NAME)) {
                 // @ts-expect-error ProbeJS does not mark $AttributeModifier as assignable to $AttributeModifier_
                 armorAttribute.addPermanentModifier(new $AttributeModifier(
                     // @ts-expect-error ProbeJS does not mark $ResourceLocation as assignable to $ResourceLocation_
-                    BERSERK_BUFF_RESOURCE_NAME,
+                    OVERHEAT_BUFF_RESOURCE_NAME,
                     -5,
                     $AttributeModifier$Operation.ADD_VALUE
                 ));
             }
 
             // @ts-expect-error ProbeJS does not mark $ResourceLocation as assignable to $ResourceLocation_
-            if (armorToughnessAttribute && !armorToughnessAttribute.hasModifier(BERSERK_BUFF_RESOURCE_NAME)) {
+            if (armorToughnessAttribute && !armorToughnessAttribute.hasModifier(OVERHEAT_BUFF_RESOURCE_NAME)) {
                 // @ts-expect-error ProbeJS does not mark $AttributeModifier as assignable to $AttributeModifier_
                 armorToughnessAttribute.addPermanentModifier(new $AttributeModifier(
                     // @ts-expect-error ProbeJS does not mark $ResourceLocation as assignable to $ResourceLocation_
-                    BERSERK_BUFF_RESOURCE_NAME,
+                    OVERHEAT_BUFF_RESOURCE_NAME,
                     0.5,
                     $AttributeModifier$Operation.ADD_MULTIPLIED_BASE
                 ));
             }
 
             // @ts-expect-error ProbeJS does not mark $ResourceLocation as assignable to $ResourceLocation_
-            if (protShredAttribute && !protShredAttribute.hasModifier(BERSERK_BUFF_RESOURCE_NAME)) {
+            if (protShredAttribute && !protShredAttribute.hasModifier(OVERHEAT_BUFF_RESOURCE_NAME)) {
                 // @ts-expect-error ProbeJS does not mark $AttributeModifier as assignable to $AttributeModifier_
                 protShredAttribute.addPermanentModifier(new $AttributeModifier(
                     // @ts-expect-error ProbeJS does not mark $ResourceLocation as assignable to $ResourceLocation_
-                    BERSERK_BUFF_RESOURCE_NAME,
+                    OVERHEAT_BUFF_RESOURCE_NAME,
                     0.15,
                     $AttributeModifier$Operation.ADD_VALUE
                 ));
