@@ -17,6 +17,7 @@ import { EntityScanner } from "@common/entity_scan_helper";
     const IGNIS_MASTERY_TRACKER = 'lustratio:mastery/ignis';
     const MULTIPLAYER_SCALING_FACTOR = 'lustratio:multiplayer_scaling_factor';
     const MASTERY_ALERT_CHANNEL = 'lustratio:mastery_alerts';
+    const MASTERY_DROP_TEAM_NAME = 'lustratio_mastery_drop';
 
     const NO_THIRD_PARTY_ADVANCEMENT_RESOURCE_NAME = $ResourceLocation.fromNamespaceAndPath('lustratio', 'mastery/ignis_no_third_party');
     const LOW_DAMAGE_TAKEN_ADVANCEMENT_RESOURCE_NAME = $ResourceLocation.fromNamespaceAndPath('lustratio', 'mastery/ignis_low_damage_taken');
@@ -269,6 +270,13 @@ import { EntityScanner } from "@common/entity_scan_helper";
         const ignis = event.getEntity() as unknown as $Ignis_Entity
         const persistentData = ignis.getPersistentData();
 
+        const scoreboard = ignis.getServer().getScoreboard();
+        let masteryDropTeam = scoreboard.getPlayerTeam(MASTERY_DROP_TEAM_NAME);
+        if (!masteryDropTeam) {
+            masteryDropTeam = scoreboard.addPlayerTeam(MASTERY_DROP_TEAM_NAME);
+            masteryDropTeam.setColor('gold');
+        }
+
         if (!persistentData.contains(IGNIS_MASTERY_TRACKER)) {
             return;
         }
@@ -288,7 +296,9 @@ import { EntityScanner } from "@common/entity_scan_helper";
 
         if (!masteryTracker.attackedByThirdParty || masteryTracker.thirdPartyDamageLeniencyTimer > 0) {
             giveNoThirdPartyAdvancement = true;
-            event.addDrop('cataclysm:bulwark_of_the_flame');
+            const drop = event.addDrop('cataclysm:bulwark_of_the_flame');
+            drop.setGlowing(true);
+            scoreboard.addPlayerToTeam(drop.scoreboardName, masteryDropTeam);
         }
 
         if (masteryTracker.damageDealt <= 60.0) {
@@ -297,7 +307,9 @@ import { EntityScanner } from "@common/entity_scan_helper";
             for (let i = 0; i <= dropCount; i += 1) {
                 // Scaled to player count since Ignis gains extra Protection and Protection Pierce
                 // for every extra player, making this advancement harder with larger groups.
-                event.addDrop('cataclysm:the_incinerator');
+                const drop = event.addDrop('cataclysm:the_incinerator');
+                drop.setGlowing(true);
+                scoreboard.addPlayerToTeam(drop.scoreboardName, masteryDropTeam);
             }
         }
 
