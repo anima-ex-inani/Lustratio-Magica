@@ -5,6 +5,6 @@
     "advancement.lustratio.mastery.ignis_no_third_party": "Rules of the Arena",
     "advancement.lustratio.mastery.ignis_no_third_party.description": "Defeat Ignis again without attacking him when he isn't targeting you",
 
-    "advancement.lustratio.mastery.ignis_low_damage_taken": "Mastery of Combat",
-    "advancement.lustratio.mastery.ignis_low_damage_taken.desc": "Defeat Ignis again without your party taking 60 damage total"
+    "advancement.lustratio.mastery.ignis_low_damage_taken": "Unscathed by Flame",
+    "advancement.lustratio.mastery.ignis_low_damage_taken.desc": "Defeat Ignis again without letting Ignis's attacks deal more than 60 damage total"
 }

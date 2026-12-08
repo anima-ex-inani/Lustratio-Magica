@@ -7,12 +7,12 @@
         "title": {
             "type": "translatable",
             "translate": "advancement.lustratio.mastery.ignis_low_damage_taken",
-            "fallback": "Mastery of Combat"
+            "fallback": "Unscathed by Flame"
         },
         "description": {
             "type": "translatable",
             "translate": "advancement.lustratio.mastery.ignis_low_damage_taken.description",
-            "fallback": "Defeat Ignis again without any party member taking 60 total damage"
+            "fallback": "Defeat Ignis again without letting Ignis's attacks deal more than 60 damage"
         },
         "frame": "challenge"
     },
