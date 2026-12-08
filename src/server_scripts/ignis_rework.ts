@@ -337,25 +337,24 @@ import type { $Player } from '@package/net/minecraft/world/entity/player';
         let persistentData = ignis.getPersistentData();
         let currentHealth = ignis.getHealth();
         let maxHealth = ignis.getMaxHealth();
-        let phase2TransitionThreshold = maxHealth * 2 / 3 - 0.001;
-        let phase3TransitionThreshold = maxHealth / 3 - 0.001;
+        let phase2TransitionThreshold = maxHealth * 2 / 3;
+        let phase3TransitionThreshold = maxHealth / 3;
+        let currentPhase = ignis.getBossPhase();
 
         // Additional delta to ensure that "approximately equal" is also covered.
         if (currentHealth <= phase2TransitionThreshold + 0.001) {
             persistentData.putBoolean(REACHED_PHASE2_TRANSITION, true);
         }
 
-        if (currentHealth <= phase3TransitionThreshold + 0.001) {
-            persistentData.putBoolean(REACHED_PHASE3_TRANSITION, true);
-        }
-
-        let currentPhase = ignis.getBossPhase();
-
         if (persistentData.getBoolean(REACHED_PHASE2_TRANSITION) && currentPhase < 1) {
             ignis.setHealth(phase2TransitionThreshold - 0.001);
         }
         else if (currentPhase >= 1) {
             persistentData.putBoolean(REACHED_PHASE2_TRANSITION, false);
+        }
+
+        if (currentHealth <= phase3TransitionThreshold + 0.001) {
+            persistentData.putBoolean(REACHED_PHASE3_TRANSITION, true);
         }
 
         if (persistentData.getBoolean(REACHED_PHASE3_TRANSITION) && currentPhase < 2) {
