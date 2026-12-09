@@ -125,6 +125,7 @@ export default [
     sourceMapOutputFile: 'source_maps/server-bundle.js.map',
     entries: [
       'src/common_scripts/entity_scan_helper.ts',
+      'src/server_scripts/attribute_helpers.ts',
       'src/server_scripts/change_backpack_recipe.ts',
       'src/server_scripts/change_rift_tablet_recipe.ts',
       'src/server_scripts/disable_enchantments.ts',
@@ -136,6 +137,7 @@ export default [
       'src/server_scripts/ignis_items_retune.ts',
       'src/server_scripts/ignis_mastery.ts',
       'src/server_scripts/ignis_rework.ts',
+      'src/server_scripts/maledictus_attributes.ts',
       'src/server_scripts/monstrosity_attributes.ts',
       'src/server_scripts/out_of_combat_healing.ts',
       'src/server_scripts/wither_attributes.ts',
