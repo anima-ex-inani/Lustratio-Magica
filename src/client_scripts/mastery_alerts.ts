@@ -23,7 +23,7 @@
                     // @ts-expect-error ProbeJS does not mark $Component (extended by $MutableComponent) as assignable to $Component_
                         Component.translatableWithFallback(
                             'alert.lustratio.mastery.ignis_low_damage_taken.failure.multiplayer',
-                            "Traces of your party's souls burn in Ignis's blade. It expects better from all of you."
+                            "Traces of your party's souls burn in Ignis's blade. It calls for a better fight."
                         ).red().bold(),
                         false
                     )
@@ -33,7 +33,7 @@
                         // @ts-expect-error ProbeJS does not mark $Component (extended by $MutableComponent) as assignable to $Component_
                         Component.translatableWithFallback(
                             'alert.lustratio.mastery.ignis_low_damage_taken.failure',
-                            "Traces of your soul burn in Ignis's blade. It expects better from you."
+                            "Traces of your soul burn in Ignis's blade. It calls for a better fight."
                         ).red().bold(),
                         false
                     );

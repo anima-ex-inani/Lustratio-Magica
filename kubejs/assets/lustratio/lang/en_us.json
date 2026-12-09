@@ -4,7 +4,10 @@
 
     "advancement.lustratio.mastery.ignis_no_third_party": "Rules of the Arena",
     "advancement.lustratio.mastery.ignis_no_third_party.description": "Defeat Ignis again without attacking him when he isn't targeting you",
+    "alert.lustratio.mastery.ignis_no_third_party.failure": "The flames of the arena wane slightly. Its rules have been disrespected.",
 
     "advancement.lustratio.mastery.ignis_low_damage_taken": "Tempered by Fire",
-    "advancement.lustratio.mastery.ignis_low_damage_taken.desc": "Defeat Ignis again without letting Ignis's attacks deal more than 60 damage total"
+    "advancement.lustratio.mastery.ignis_low_damage_taken.desc": "Defeat Ignis again without letting Ignis's attacks deal more than 60 damage total",
+    "alert.lustratio.mastery.ignis_low_damage_taken.failure": "Traces of your soul burn in The Incinerator. It calls for a better fight.",
+    "alert.lustratio.mastery.ignis_low_damage_taken.failure.multiplayer": "Traces of your party's souls burn in The Incinerator. It calls for a better fight."
 }
