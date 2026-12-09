@@ -326,5 +326,5 @@ import { EntityScanner } from "@common/entity_scan_helper";
                 player.unlockAdvancement(LOW_DAMAGE_TAKEN_ADVANCEMENT_RESOURCE_NAME);
             }
         }
-    })
+    });
 })();

@@ -133,6 +133,7 @@ export default [
       'src/server_scripts/ender_guardian_buff.ts',
       'src/server_scripts/entity_scan_cache_reset.ts',
       'src/server_scripts/harbinger_attributes.ts',
+      'src/server_scripts/ignis_items_retune.ts',
       'src/server_scripts/ignis_mastery.ts',
       'src/server_scripts/ignis_rework.ts',
       'src/server_scripts/monstrosity_attributes.ts',
@@ -144,7 +145,7 @@ export default [
     outputFile: 'kubejs/startup_scripts/startup-bundle.js',
     sourceMapOutputFile: 'source_maps/startup-bundle.js.map',
     entries: [
-      'src/startup_scripts/index.ts',
+      'src/startup_scripts/ignis_items_retune.ts',
     ],
   }),
 ];
