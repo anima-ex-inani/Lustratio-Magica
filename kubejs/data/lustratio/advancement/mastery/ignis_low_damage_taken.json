@@ -7,7 +7,7 @@
         "title": {
             "type": "translatable",
             "translate": "advancement.lustratio.mastery.ignis_low_damage_taken",
-            "fallback": "Unscathed by Flame"
+            "fallback": "Tempered by Fire"
         },
         "description": {
             "type": "translatable",
