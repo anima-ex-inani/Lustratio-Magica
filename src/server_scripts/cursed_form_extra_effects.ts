@@ -46,7 +46,7 @@ import { EntityScanner } from "@common/entity_scan_helper";
             return this.internalTag.getInt(CursedFormData.INCAP_TIME_OVERRIDE_DATA_NAME);
         }
         set incapTimeOverride(value: number | null) {
-            if (value) {
+            if (value !== null) {
                 this.internalTag.putInt(CursedFormData.INCAP_TIME_OVERRIDE_DATA_NAME, value);
             }
             else {
