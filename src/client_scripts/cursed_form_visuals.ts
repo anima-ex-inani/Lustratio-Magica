@@ -1,5 +1,6 @@
 import type { $Object } from "@package/java/lang";
 
+import type { $Component_ } from "@package/net/minecraft/network/chat";
 import type { $Entity } from "@package/net/minecraft/world/entity";
 
 import { EntityScanner } from "@common/entity_scan_helper";
@@ -7,6 +8,8 @@ import { EntityScanner } from "@common/entity_scan_helper";
 (() => {
     const $Minecraft = Java.loadClass('net.minecraft.client.Minecraft');
     const $CameraType = Java.loadClass('net.minecraft.client.CameraType');
+
+    const $MobEffectEvent$Added = Java.loadClass('net.neoforged.neoforge.event.entity.living.MobEffectEvent$Added');
 
     ClientEvents.highlight((event) => {
         const player = event.getEntity();
@@ -30,5 +33,24 @@ import { EntityScanner } from "@common/entity_scan_helper";
                 event.addEntity(entity, 0x39D2B2)
             }
         })
+    });
+
+    NativeEvents.onEvent($MobEffectEvent$Added, (event) => {
+        const entity = event.getEntity();
+        if (!(entity.getUuid() as unknown as $Object).equals(Client.player.getUuid() as unknown as $Object)) {
+            return;
+        }
+
+        if (event.getEffectInstance().getDescriptionId() != 'effect.lustratio.cursed_form') {
+            return;
+        }
+
+        Client.player.displayClientMessage(
+            Component.translatableWithFallback(
+                'message.lustratio.cursed_soul.applied',
+                "Your body feels weak, yet you feel compelled to continue."
+            ).aqua() as unknown as $Component_,
+            true
+        );
     })
 })();

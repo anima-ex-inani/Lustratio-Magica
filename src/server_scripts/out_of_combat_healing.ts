@@ -16,6 +16,7 @@ import { EntityScanner } from '@common/entity_scan_helper';
     const COMBAT_PROXIMITY_MAP: Partial<Record<$ResourceKey_<$EntityType<$Entity>>, number>> = {
         'cataclysm:the_harbinger': 64,
         'cataclysm:ignis': 64,
+        'cataclysm:maledictus': 64,
         'cataclysm:netherite_monstrosity': 64,
         'minecraft:wither': 128,
         'minecraft:ender_dragon': 128

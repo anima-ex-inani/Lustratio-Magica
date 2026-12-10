@@ -10,24 +10,24 @@
             .modifyAttribute(
                 'irons_spellbooks:mana_regen',
                 'lustratio:cursed_form',
-                -0.5,
+                -1,
                 'add_multiplied_total'
             )
             .modifyAttribute(
                 'irons_spellbooks:spell_power',
                 'lustratio:cursed_form',
-                0.5,
+                0.75,
                 'add_multiplied_total'
             )
+            .modifyAttribute(
+                'apothic_attributes:armor_shred',
+                'lustratio:cursed_form',
+                1.0,
+                'add_value'
+            );
 
         event.create('lustratio:broken_soul')
             .color(0x39D2B2)
-            .category('harmful')
-            .modifyAttribute(
-                'irons_spellbooks:mana_regen',
-                'lustratio:broken_soul',
-                -0.25,
-                'add_multiplied_total'
-            );
+            .category('harmful');
     })
 })();
