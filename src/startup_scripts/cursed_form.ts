@@ -19,5 +19,15 @@
                 0.5,
                 'add_multiplied_total'
             )
+
+        event.create('lustratio:broken_soul')
+            .color(0x39D2B2)
+            .category('harmful')
+            .modifyAttribute(
+                'irons_spellbooks:mana_regen',
+                'lustratio:broken_soul',
+                -0.25,
+                'add_multiplied_total'
+            );
     })
 })();

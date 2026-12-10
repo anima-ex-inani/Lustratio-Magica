@@ -12,6 +12,8 @@ import { EntityScanner } from "@common/entity_scan_helper";
     const $LivingIncomingDamageEvent = Java.loadClass('net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent');
     const $EntityTickEvent$Pre = Java.loadClass('net.neoforged.neoforge.event.tick.EntityTickEvent$Pre');
 
+    const $MobEffectInstance = Java.loadClass('net.minecraft.world.effect.MobEffectInstance');
+
     const $PacketDistributor = Java.loadClass('net.neoforged.neoforge.network.PacketDistributor');
     const $MagicData = Java.loadClass('io.redspace.ironsspellbooks.api.magic.MagicData');
     const $SyncManaPacket = Java.loadClass('io.redspace.ironsspellbooks.network.SyncManaPacket');
@@ -22,6 +24,7 @@ import { EntityScanner } from "@common/entity_scan_helper";
         static DATA_NAME = 'lustratio:cursed_form_data';
         private static INCAP_ON_EXIT_DATA_NAME = 'incap_on_exit';
         private static INCAP_TIME_OVERRIDE_DATA_NAME = 'incap_time_override';
+        private static MANA_DEBT_DATA_NAME = 'mana_debt';
 
         private internalTag: $CompoundTag;
 
@@ -48,9 +51,17 @@ import { EntityScanner } from "@common/entity_scan_helper";
             }
         }
 
+        get manaDebt(): number {
+            return this.internalTag.getFloat(CursedFormData.MANA_DEBT_DATA_NAME);
+        }
+        set manaDebt(value: number) {
+            this.internalTag.putFloat(CursedFormData.MANA_DEBT_DATA_NAME, value);
+        }
+
         reset() {
             this.incapOnExit = true;
             this.incapTimeOverride = null;
+            this.manaDebt = 0;
         }
 
         getInternalTag(): $CompoundTag {
@@ -162,11 +173,35 @@ import { EntityScanner } from "@common/entity_scan_helper";
             return;
         }
 
+        const cursedFormData = new CursedFormData(
+            target.getPersistentData().getCompound(CursedFormData.DATA_NAME)
+        );
         event.setAmount(0);
 
         const magicData = $MagicData.getPlayerMagicData(target);
         if (magicData) {
-            magicData.addMana(event.getOriginalAmount() * -1.5);
+            const targetBroken = target.hasEffect('lustratio:broken_soul');
+            const manaDrainMultiplier = targetBroken ? -1.0 : -1.5;
+
+            magicData.addMana(event.getOriginalAmount() * manaDrainMultiplier);
+            
+            const newMana = magicData.getMana();
+            if (newMana < 0) {
+                if (!targetBroken) {
+                    target.addEffect(new $MobEffectInstance(
+                        'lustratio:broken_soul',
+                        -1,
+                        0,
+                        true,
+                        true,
+                        true
+                    ));
+                }
+
+                cursedFormData.manaDebt -= newMana;
+                magicData.setMana(0);
+            }
+
             if (target.isServerPlayer()) {
                 $PacketDistributor.sendToPlayer(target, new $SyncManaPacket(magicData) as unknown as $CustomPacketPayload_);
             }
@@ -175,6 +210,7 @@ import { EntityScanner } from "@common/entity_scan_helper";
 
     NativeEvents.onEvent($EntityTickEvent$Pre, (event) => {
         const entity = event.getEntity();
+        const persistentData = entity.getPersistentData();
         if (!entity.isLiving() || !entity.hasEffect('lustratio:cursed_form')) {
             return;
         }
@@ -184,15 +220,45 @@ import { EntityScanner } from "@common/entity_scan_helper";
             return;
         }
 
-        const nearbyEntities = EntityScanner.scanAroundEntityPosition(entity, 64);
-        const nearbyEntityCount = nearbyEntities.size();
-        for (let i = 0; i < nearbyEntityCount; i += 1) {
-            const nearbyEntity = nearbyEntities.get(i);
-            if (nearbyEntity.getType() == 'cataclysm:maledictus') {
-                return;
+        if (entity.hasEffect('lustratio:cursed_form')) {
+            const nearbyEntities = EntityScanner.scanAroundEntityPosition(entity, 64);
+            const nearbyEntityCount = nearbyEntities.size();
+            let removeEffect = true;
+            for (let i = 0; i < nearbyEntityCount; i += 1) {
+                const nearbyEntity = nearbyEntities.get(i);
+                if (nearbyEntity.getType() == 'cataclysm:maledictus') {
+                    removeEffect = false;
+                    break;
+                }
+            }
+
+            if (removeEffect) {
+                entity.removeEffect('lustratio:cursed_form');
             }
         }
+        if (entity.hasEffect('lustratio:broken_soul')) {
+            const magicData = $MagicData.getPlayerMagicData(entity);
+            if (!magicData) {
+                return;
+            }
 
-        entity.removeEffect('lustratio:cursed_form');
+            const cursedFormData = new CursedFormData(persistentData.getCompound(CursedFormData.DATA_NAME));
+            const currentMana = magicData.getMana();
+            const manaDebt = cursedFormData.manaDebt;
+
+            if (currentMana < manaDebt) {
+                cursedFormData.manaDebt -= currentMana;
+                magicData.setMana(0);
+            }
+            else {
+                cursedFormData.manaDebt = 0;
+                magicData.addMana(-manaDebt);
+                entity.removeEffect('lustratio:broken_soul');
+            }
+
+            if (entity.isServerPlayer()) {
+                $PacketDistributor.sendToPlayer(entity, new $SyncManaPacket(magicData) as unknown as $CustomPacketPayload_);
+            }
+        }
     });
 })();
