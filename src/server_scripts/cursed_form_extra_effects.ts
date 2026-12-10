@@ -15,6 +15,7 @@ import { CursedFormData } from './cursed_form_class';
     const $LivingHealEvent = Java.loadClass('net.neoforged.neoforge.event.entity.living.LivingHealEvent');
     const $LivingIncomingDamageEvent = Java.loadClass('net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent');
     const $EntityTickEvent$Pre = Java.loadClass('net.neoforged.neoforge.event.tick.EntityTickEvent$Pre');
+    const $EntityTickEvent$Post = Java.loadClass('net.neoforged.neoforge.event.tick.EntityTickEvent$Post');
 
     const $MobEffectInstance = Java.loadClass('net.minecraft.world.effect.MobEffectInstance');
     const $DamageTypeTags = Java.loadClass('net.minecraft.tags.DamageTypeTags');
@@ -69,9 +70,21 @@ import { CursedFormData } from './cursed_form_class';
             if (persistentData.contains(CursedFormData.DATA_NAME)) {
                 const existingData = new CursedFormData(persistentData.getCompound(CursedFormData.DATA_NAME));
                 existingData.reset();
+                if (entity.isPlayer()) {
+                    const foodData = entity.getFoodData();
+                    existingData.savedHunger = foodData.getFoodLevel();
+                    existingData.savedSaturation = foodData.getSaturationLevel();
+                    existingData.savedExhaustion = foodData.getExhaustionLevel();
+                }
             }
             else {
                 const newData = new CursedFormData();
+                if (entity.isPlayer()) {
+                    const foodData = entity.getFoodData();
+                    newData.savedHunger = foodData.getFoodLevel();
+                    newData.savedSaturation = foodData.getSaturationLevel();
+                    newData.savedExhaustion = foodData.getExhaustionLevel();
+                }
                 persistentData.put(CursedFormData.DATA_NAME, newData.getInternalTag());
             }
             return;
@@ -122,6 +135,13 @@ import { CursedFormData } from './cursed_form_class';
             if (cure && cure.name() == 'milk') {
                 event.setCanceled(true);
                 return;
+            }
+
+            if (entity.isPlayer()) {
+                const foodData = entity.getFoodData();
+                foodData.setFoodLevel(cursedFormData.savedHunger);
+                foodData.setSaturation(cursedFormData.savedSaturation);
+                foodData.setExhaustion(cursedFormData.savedExhaustion);
             }
 
             if (cursedFormData.incapOnExit) {
@@ -380,4 +400,26 @@ import { CursedFormData } from './cursed_form_class';
             }
         }
     });
+
+    NativeEvents.onEvent($EntityTickEvent$Post, (event) => {
+        const entity = event.getEntity();
+        const persistentData = entity.getPersistentData();
+        if (!entity.isLiving()) {
+            return;
+        }
+
+        const level = entity.getLevel();
+        if (level.isClientSide()) {
+            return;
+        }
+
+        if (entity.hasEffect('lustratio:cursed_form')) {
+            if (entity.isPlayer()) {
+                const foodData = entity.getFoodData();
+                foodData.setFoodLevel(20);
+                foodData.setSaturation(20);
+                foodData.setExhaustion(0);
+            }            
+        }
+    })
 })();

@@ -5,6 +5,9 @@ export class CursedFormData {
     private static INCAP_ON_EXIT_DATA_NAME = 'incap_on_exit';
     private static INCAP_TIME_OVERRIDE_DATA_NAME = 'incap_time_override';
     private static MANA_DEBT_DATA_NAME = 'mana_debt';
+    private static SAVED_HUNGER = 'saved_hunger';
+    private static SAVED_SATURATION = 'saved_saturation';
+    private static SAVED_EXHAUSTION = 'saved_exhaustion';
 
     private internalTag: InstanceType<typeof $CompoundTag>;
 
@@ -36,6 +39,27 @@ export class CursedFormData {
     }
     set manaDebt(value: number) {
         this.internalTag.putFloat(CursedFormData.MANA_DEBT_DATA_NAME, value);
+    }
+
+    get savedHunger(): number {
+        return this.internalTag.getInt(CursedFormData.SAVED_HUNGER);
+    }
+    set savedHunger(value: number) {
+        this.internalTag.putInt(CursedFormData.SAVED_HUNGER, value);
+    }
+
+    get savedSaturation(): number {
+        return this.internalTag.getFloat(CursedFormData.SAVED_SATURATION);
+    }
+    set savedSaturation(value: number) {
+        this.internalTag.putFloat(CursedFormData.SAVED_SATURATION, value);
+    }
+
+    get savedExhaustion(): number {
+        return this.internalTag.getFloat(CursedFormData.SAVED_EXHAUSTION);
+    }
+    set savedExhaustion(value: number) {
+        this.internalTag.putFloat(CursedFormData.SAVED_EXHAUSTION, value);
     }
 
     reset() {
