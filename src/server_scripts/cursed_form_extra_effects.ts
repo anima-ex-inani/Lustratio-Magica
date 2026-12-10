@@ -1,10 +1,12 @@
-import { EntityScanner } from "@common/entity_scan_helper";
-import type { $Holder } from "@package/net/minecraft/core";
+import type{ $CompoundTag } from "@package/net/minecraft/nbt";
 import type { $CustomPacketPayload_ } from "@package/net/minecraft/network/protocol/common/custom";
 import type { $ServerPlayer } from "@package/net/minecraft/server/level";
-import type { $MobEffect } from "@package/net/minecraft/world/effect";
+
+import { EntityScanner } from "@common/entity_scan_helper";
 
 (() => {
+    const $CompoundTag = Java.loadClass('net.minecraft.nbt.CompoundTag');
+
     const $MobEffectEvent$Added = Java.loadClass('net.neoforged.neoforge.event.entity.living.MobEffectEvent$Added');
     const $MobEffectEvent$Remove = Java.loadClass('net.neoforged.neoforge.event.entity.living.MobEffectEvent$Remove');
     const $LivingIncomingDamageEvent = Java.loadClass('net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent');
@@ -16,8 +18,59 @@ import type { $MobEffect } from "@package/net/minecraft/world/effect";
 
     const $Services = Java.loadClass('com.cartoonishvillain.incapacitated.platform.Services');
 
-    const CURSED_FORM_INCAP_ON_EXIT = 'lustratio:cursed_form.incap_on_exit';
-    const CURSED_FORM_EXIT_INCAP_TIME_OVERRIDE_DATA_NAME = 'lustratio:cursed_form.incap_time_override';
+    class CursedFormData {
+        static DATA_NAME = 'lustratio:cursed_form_data';
+        private static INCAP_ON_EXIT_DATA_NAME = 'incap_on_exit';
+        private static INCAP_TIME_OVERRIDE_DATA_NAME = 'incap_time_override';
+
+        private internalTag: $CompoundTag;
+
+        get incapOnExit(): boolean {
+            return this.internalTag.getBoolean(CursedFormData.INCAP_ON_EXIT_DATA_NAME);
+        }
+        set incapOnExit(value: boolean) {
+            this.internalTag.putBoolean(CursedFormData.INCAP_ON_EXIT_DATA_NAME, value);
+        }
+
+        get incapTimeOverride(): number | null {
+            if (!this.internalTag.contains(CursedFormData.INCAP_TIME_OVERRIDE_DATA_NAME)) {
+                return null;
+            }
+
+            return this.internalTag.getInt(CursedFormData.INCAP_TIME_OVERRIDE_DATA_NAME);
+        }
+        set incapTimeOverride(value: number | null) {
+            if (value) {
+                this.internalTag.putInt(CursedFormData.INCAP_TIME_OVERRIDE_DATA_NAME, value);
+            }
+            else {
+                this.internalTag.remove(CursedFormData.INCAP_TIME_OVERRIDE_DATA_NAME);
+            }
+        }
+
+        reset() {
+            this.incapOnExit = true;
+            this.incapTimeOverride = null;
+        }
+
+        getInternalTag(): $CompoundTag {
+            return this.internalTag;
+        }
+
+        constructor();
+
+        constructor(tagToWrap: $CompoundTag);
+
+        constructor(tagToWrap?: $CompoundTag) {
+            if (tagToWrap) {
+                this.internalTag = tagToWrap;
+            }
+            else {
+                this.internalTag = new $CompoundTag();
+                this.reset();
+            }
+        }
+    }
 
     NativeEvents.onEvent($MobEffectEvent$Added, (event) => {
         const effect = event.getEffectInstance();
@@ -32,14 +85,23 @@ import type { $MobEffect } from "@package/net/minecraft/world/effect";
             return;
         }
 
-        persistentData.putBoolean(CURSED_FORM_INCAP_ON_EXIT, true);
-        persistentData.remove(CURSED_FORM_EXIT_INCAP_TIME_OVERRIDE_DATA_NAME);
+        if (persistentData.contains(CursedFormData.DATA_NAME)) {
+            const existingData = new CursedFormData(persistentData.getCompound(CursedFormData.DATA_NAME));
+            existingData.reset();
+        }
+        else {
+            const newData = new CursedFormData();
+            persistentData.put(CursedFormData.DATA_NAME, newData.getInternalTag());
+        }
     });
 
     NativeEvents.onEvent($MobEffectEvent$Remove, (event) => {
         const entity = event.getEntity();
         const persistentData = entity.getPersistentData();
         if (entity.getLevel().isClientSide()) {
+            return;
+        }
+        if (!persistentData.contains(CursedFormData.DATA_NAME)) {
             return;
         }
 
@@ -54,13 +116,15 @@ import type { $MobEffect } from "@package/net/minecraft/world/effect";
             return;
         }
 
-        if (persistentData.getBoolean(CURSED_FORM_INCAP_ON_EXIT)) {
+        const cursedFormData = new CursedFormData(persistentData.getCompound(CursedFormData.DATA_NAME));
+
+        if (cursedFormData.incapOnExit) {
             if (entity.isPlayer()) {
                 const playerIncapData = $Services.PLATFORM.getPlayerData(entity);
                 playerIncapData.setIncapacitated(true);
 
-                if (persistentData.contains(CURSED_FORM_EXIT_INCAP_TIME_OVERRIDE_DATA_NAME)) {
-                    const timeOverride = persistentData.getInt(CURSED_FORM_EXIT_INCAP_TIME_OVERRIDE_DATA_NAME);
+                const timeOverride = cursedFormData.incapTimeOverride;
+                if (timeOverride) {
                     playerIncapData.setTicksUntilDeath(timeOverride);
                 }
                 else {
