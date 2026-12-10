@@ -1,3 +1,5 @@
+import type { $Component_ } from "@package/net/minecraft/network/chat";
+
 import { EntityScanner } from "@common/entity_scan_helper";
 
 (() => {
@@ -43,6 +45,23 @@ import { EntityScanner } from "@common/entity_scan_helper";
                 ).gold(),
                 true
             )
+        }
+        if (messageType == 'message.lustratio.incap_override.broken_soul') {
+            const inCursedForm = player.hasEffect('lustratio:cursed_form');
+            const localizationKey = inCursedForm
+                ? 'message.lustratio.incap_override.broken_soul.cursed'
+                : 'message.lustratio.incap_override.broken_soul.normal';
+            const localizationFallback = inCursedForm
+                ? "You feel yourself separating from your body, yet something is forcing you to stay with it."
+                : "Your soul feels too weak for you to be helped up."
+
+            player.displayClientMessage(
+                Component.translatableWithFallback(
+                    localizationKey,
+                    localizationFallback
+                ).aqua() as unknown as $Component_,
+                true
+            );
         }
     })
 })();

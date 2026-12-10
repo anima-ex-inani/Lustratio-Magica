@@ -21,6 +21,8 @@ import { EntityScanner } from "@common/entity_scan_helper";
 
     const $Services = Java.loadClass('com.cartoonishvillain.incapacitated.platform.Services');
 
+    const INCAP_DATA_OVERRIDE_CHANNEL = 'lustratio:incap_data_override';
+
     class CursedFormData {
         static DATA_NAME = 'lustratio:cursed_form_data';
         private static INCAP_ON_EXIT_DATA_NAME = 'incap_on_exit';
@@ -323,6 +325,9 @@ import { EntityScanner } from "@common/entity_scan_helper";
                 if (incapData.isIncapacitated()) {
                     incapData.setTicksUntilDeath(1200);
                     $Services.PLATFORM.writePlayerData(entity as unknown as $Player, incapData);
+                    if (entity.getServer().getOverworld().getTime() % 10 == 0) {
+                        entity.sendData(INCAP_DATA_OVERRIDE_CHANNEL, { message: 'message.lustratio.incap_override.broken_soul' })
+                    }
                 }
 
                 $PacketDistributor.sendToPlayer(entity, new $SyncManaPacket(magicData) as unknown as $CustomPacketPayload_);
