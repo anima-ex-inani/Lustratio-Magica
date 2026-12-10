@@ -214,27 +214,24 @@ import { CursedFormData } from './cursed_form_class';
             return;
         }
 
+        const target = event.getEntity();
         const attacker = damageSource.getActual();
-        const attackerPersistentData = attacker.getPersistentData();
-
         if (!attacker) {
             return;
         }
+
+        const attackerPersistentData = attacker.getPersistentData();
         if (!attacker.isLiving() || !attacker.hasEffect('lustratio:cursed_form')) {
             return;
         }
-        if (damageSource.is($Tags$DamageTypes.IS_MAGIC as unknown as $TagKey_<$DamageType>)) {
-            // This also covers Iron's Spells' damage types.
+        if (attacker.getType() == 'cataclysm:maledictus' && !target.hasEffect('lustratio:cursed_form')) {
+            // Maledictus has no way to damage entities otherwise.
             return;
         }
 
         const attackerCursedFormData = new CursedFormData(attackerPersistentData.getCompound(CursedFormData.DATA_NAME));
 
         if ((damageSource.getImmediate().getUuid() as unknown as $Object).equals((attacker.getUuid() as unknown as $Object))) {
-            if (!attacker.isLiving()) {
-                return;
-            }
-
             const originalDamageAmount = event.getOriginalAmount();
             const manaSteal = originalDamageAmount * attackerCursedFormData.manaStealMultiplier;
 
@@ -249,15 +246,18 @@ import { CursedFormData } from './cursed_form_class';
                 }
             }
 
-            const target = event.getEntity();
-            const targetMagicData = $MagicData.getPlayerMagicData(target);
-            if (targetMagicData) {
-                targetMagicData.addMana(-manaSteal);
-                if (target.isServerPlayer()) {
-                    $PacketDistributor.sendToPlayer(
-                        target,
-                        new $SyncManaPacket(targetMagicData) as unknown as $CustomPacketPayload_
-                    );
+            if (target.getType() != 'cataclysm:maledictus') {
+                // Avoid damage against Maledictus from double dipping into his mana HP.
+
+                const targetMagicData = $MagicData.getPlayerMagicData(target);
+                if (targetMagicData) {
+                    targetMagicData.addMana(-manaSteal);
+                    if (target.isServerPlayer()) {
+                        $PacketDistributor.sendToPlayer(
+                            target,
+                            new $SyncManaPacket(targetMagicData) as unknown as $CustomPacketPayload_
+                        );
+                    }
                 }
             }
 
@@ -266,7 +266,10 @@ import { CursedFormData } from './cursed_form_class';
             return;
         }
 
-        event.setCanceled(true);
+        if (!damageSource.is($Tags$DamageTypes.IS_MAGIC as unknown as $TagKey_<$DamageType>)) {
+            // This also covers Iron's Spells' damage types.
+            event.setCanceled(true);
+        }
     })
 
     NativeEvents.onEvent($LivingIncomingDamageEvent, (event) => {
@@ -316,7 +319,10 @@ import { CursedFormData } from './cursed_form_class';
             }
 
             if (target.isServerPlayer()) {
-                $PacketDistributor.sendToPlayer(target, new $SyncManaPacket(magicData) as unknown as $CustomPacketPayload_);
+                $PacketDistributor.sendToPlayer(
+                    target,
+                    new $SyncManaPacket(magicData) as unknown as $CustomPacketPayload_
+                );
             }
         }
     });
@@ -406,7 +412,6 @@ import { CursedFormData } from './cursed_form_class';
 
     NativeEvents.onEvent($EntityTickEvent$Post, (event) => {
         const entity = event.getEntity();
-        const persistentData = entity.getPersistentData();
         if (!entity.isLiving()) {
             return;
         }
