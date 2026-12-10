@@ -83,6 +83,16 @@ import { EntityScanner } from "@common/entity_scan_helper";
         }
     }
 
+    ItemEvents.rightClicked((event) => {
+        const player = event.getEntity();
+        if (player.hasEffect('lustratio:cursed_form')) {
+            // Note: This does not cancel staffs from Iron's Spells from casting spells with item
+            // use. This is intended behavior.
+            event.cancel();
+            return;
+        }
+    })
+
     NativeEvents.onEvent($MobEffectEvent$Added, (event) => {
         const effect = event.getEffectInstance();
         if (effect && effect.getDescriptionId() != 'effect.lustratio.cursed_form') {
