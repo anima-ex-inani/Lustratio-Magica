@@ -1,6 +1,8 @@
 import type { $CompoundTag } from "@package/net/minecraft/nbt";
 import type { $CustomPacketPayload_ } from "@package/net/minecraft/network/protocol/common/custom";
 import type { $ServerPlayer } from "@package/net/minecraft/server/level";
+import type { $TagKey_ } from "@package/net/minecraft/tags";
+import type { $DamageType } from "@package/net/minecraft/world/damagesource";
 import type { $Player } from "@package/net/minecraft/world/entity/player";
 
 import { EntityScanner } from "@common/entity_scan_helper";
@@ -16,6 +18,7 @@ import { EntityScanner } from "@common/entity_scan_helper";
     const $MobEffectInstance = Java.loadClass('net.minecraft.world.effect.MobEffectInstance');
 
     const $PacketDistributor = Java.loadClass('net.neoforged.neoforge.network.PacketDistributor');
+    const $Tags$DamageTypes = Java.loadClass('net.neoforged.neoforge.common.Tags$DamageTypes');
     const $MagicData = Java.loadClass('io.redspace.ironsspellbooks.api.magic.MagicData');
     const $SyncManaPacket = Java.loadClass('io.redspace.ironsspellbooks.network.SyncManaPacket');
 
@@ -226,6 +229,24 @@ import { EntityScanner } from "@common/entity_scan_helper";
     });
 
     NativeEvents.onEvent($LivingIncomingDamageEvent, (event) => {
+        const damageSource = event.getSource();
+        const attacker = damageSource.getActual();
+
+        if (!attacker) {
+            return;
+        }
+        if (!attacker.isLiving() || !attacker.hasEffect('lustratio:cursed_form')) {
+            return;
+        }
+        if (damageSource.is($Tags$DamageTypes.IS_MAGIC as unknown as $TagKey_<$DamageType>)) {
+            // This also covers Iron's Spells' damage types.
+            return;
+        }
+
+        event.setCanceled(true);
+    })
+
+    NativeEvents.onEvent($LivingIncomingDamageEvent, (event) => {
         const target = event.getEntity();
         if (target.getLevel().isClientSide()) {
             return;
@@ -259,7 +280,10 @@ import { EntityScanner } from "@common/entity_scan_helper";
                     ));
                 }
 
-                cursedFormData.manaDebt -= newMana;
+                cursedFormData.manaDebt = Math.min(
+                    target.getAttributeTotalValue('irons_spellbooks:max_mana'),
+                    cursedFormData.manaDebt - newMana
+                );
                 magicData.setMana(0);
             }
 
