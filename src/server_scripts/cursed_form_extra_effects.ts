@@ -132,10 +132,9 @@ import { EntityScanner } from "@common/entity_scan_helper";
 
                 $Services.PLATFORM.writePlayerData(entity, incapData);
 
-                entity.getServer().getPlayers().forEach((entity) => {
-                    const player = entity as unknown as $ServerPlayer;
+                entity.getServer().getPlayers().forEach((player) => {
                     $Services.PLATFORM.sendIncapPacket(
-                        player,
+                        player as unknown as $ServerPlayer,
                         entity.getId(),
                         incapData.isIncapacitated(),
                         incapData.getDownsUntilDeath(),
@@ -188,10 +187,9 @@ import { EntityScanner } from "@common/entity_scan_helper";
                     // To ensure that the player's incapacitation state is synced with everyone, we send
                     // the updated incapacitation state packet to everyone instead of just the player
                     // who lost Cursed Form.
-                    entity.getServer().getPlayers().forEach((entity) => {
-                        const player = entity as unknown as $ServerPlayer;
+                    entity.getServer().getPlayers().forEach((player) => {
                         $Services.PLATFORM.sendIncapPacket(
-                            player,
+                            player as unknown as $ServerPlayer,
                             entity.getId(),
                             playerIncapData.isIncapacitated(),
                             playerIncapData.getDownsUntilDeath(),
@@ -214,10 +212,9 @@ import { EntityScanner } from "@common/entity_scan_helper";
 
                 incapData.setIncapacitated(false);
                 $Services.PLATFORM.writePlayerData(entity, incapData);
-                entity.getServer().getPlayers().forEach((entity) => {
-                    const player = entity as unknown as $ServerPlayer;
+                entity.getServer().getPlayers().forEach((player) => {
                     $Services.PLATFORM.sendIncapPacket(
-                        player,
+                        player as unknown as $ServerPlayer,
                         entity.getId(),
                         incapData.isIncapacitated(),
                         incapData.getDownsUntilDeath(),
