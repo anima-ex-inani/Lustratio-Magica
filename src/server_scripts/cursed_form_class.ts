@@ -8,6 +8,7 @@ export class CursedFormData {
     private static SAVED_HUNGER = 'saved_hunger';
     private static SAVED_SATURATION = 'saved_saturation';
     private static SAVED_EXHAUSTION = 'saved_exhaustion';
+    private static MANA_STEAL_MULTIPLIER_DATA_NAME = 'mana_steal_multiplier';
 
     private internalTag: InstanceType<typeof $CompoundTag>;
 
@@ -62,10 +63,18 @@ export class CursedFormData {
         this.internalTag.putFloat(CursedFormData.SAVED_EXHAUSTION, value);
     }
 
+    get manaStealMultiplier(): number {
+        return this.internalTag.getFloat(CursedFormData.MANA_STEAL_MULTIPLIER_DATA_NAME);
+    }
+    set manaStealMultiplier(value: number) {
+        this.internalTag.putFloat(CursedFormData.MANA_STEAL_MULTIPLIER_DATA_NAME, value);
+    }
+
     reset() {
         this.incapOnExit = true;
         this.incapTimeOverride = null;
         this.manaDebt = 0;
+        this.manaStealMultiplier = 1.5;
     }
 
     getInternalTag(): InstanceType<typeof $CompoundTag> {

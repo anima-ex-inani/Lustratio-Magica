@@ -215,6 +215,7 @@ import { CursedFormData } from './cursed_form_class';
         }
 
         const attacker = damageSource.getActual();
+        const attackerPersistentData = attacker.getPersistentData();
 
         if (!attacker) {
             return;
@@ -227,13 +228,15 @@ import { CursedFormData } from './cursed_form_class';
             return;
         }
 
+        const attackerCursedFormData = new CursedFormData(attackerPersistentData.getCompound(CursedFormData.DATA_NAME));
+
         if ((damageSource.getImmediate().getUuid() as unknown as $Object).equals((attacker.getUuid() as unknown as $Object))) {
             if (!attacker.isLiving()) {
                 return;
             }
 
             const originalDamageAmount = event.getOriginalAmount();
-            const manaSteal = originalDamageAmount * 1.5;
+            const manaSteal = originalDamageAmount * attackerCursedFormData.manaStealMultiplier;
 
             const attackerMagicData = $MagicData.getPlayerMagicData(attacker);
             if (attackerMagicData) {
