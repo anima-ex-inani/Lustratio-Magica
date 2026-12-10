@@ -114,6 +114,7 @@ export default [
     entries: [
       'src/common_scripts/entity_scan_helper.ts',
       'src/client_scripts/bundle_crafting_tooltip.ts',
+      'src/client_scripts/cursed_form_visuals.ts',
       'src/client_scripts/entity_scan_cache_reset.ts',
       'src/client_scripts/mastery_alerts.ts',
       'src/client_scripts/incapacitated_override.ts',
@@ -128,6 +129,7 @@ export default [
       'src/server_scripts/attribute_helpers.ts',
       'src/server_scripts/change_backpack_recipe.ts',
       'src/server_scripts/change_rift_tablet_recipe.ts',
+      'src/server_scripts/cursed_form_extra_effects.ts',
       'src/server_scripts/disable_enchantments.ts',
       'src/server_scripts/dragon_attributes.ts',
       'src/server_scripts/ender_golem_buff.ts',
@@ -147,6 +149,7 @@ export default [
     outputFile: 'kubejs/startup_scripts/startup-bundle.js',
     sourceMapOutputFile: 'source_maps/startup-bundle.js.map',
     entries: [
+      'src/startup_scripts/cursed_form.ts',
       'src/startup_scripts/ignis_items_retune.ts',
     ],
   }),
