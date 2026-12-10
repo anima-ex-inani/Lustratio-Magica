@@ -1,6 +1,7 @@
-import type{ $CompoundTag } from "@package/net/minecraft/nbt";
+import type { $CompoundTag } from "@package/net/minecraft/nbt";
 import type { $CustomPacketPayload_ } from "@package/net/minecraft/network/protocol/common/custom";
 import type { $ServerPlayer } from "@package/net/minecraft/server/level";
+import type { $Player } from "@package/net/minecraft/world/entity/player";
 
 import { EntityScanner } from "@common/entity_scan_helper";
 
@@ -95,7 +96,7 @@ import { EntityScanner } from "@common/entity_scan_helper";
 
     NativeEvents.onEvent($MobEffectEvent$Added, (event) => {
         const effect = event.getEffectInstance();
-        if (effect && effect.getDescriptionId() != 'effect.lustratio.cursed_form') {
+        if (!effect) {
             return;
         }
 
@@ -106,13 +107,40 @@ import { EntityScanner } from "@common/entity_scan_helper";
             return;
         }
 
-        if (persistentData.contains(CursedFormData.DATA_NAME)) {
-            const existingData = new CursedFormData(persistentData.getCompound(CursedFormData.DATA_NAME));
-            existingData.reset();
+        const effectDescriptionId = effect.getDescriptionId();
+        if (effectDescriptionId == 'effect.lustratio.cursed_form') {
+            if (persistentData.contains(CursedFormData.DATA_NAME)) {
+                const existingData = new CursedFormData(persistentData.getCompound(CursedFormData.DATA_NAME));
+                existingData.reset();
+            }
+            else {
+                const newData = new CursedFormData();
+                persistentData.put(CursedFormData.DATA_NAME, newData.getInternalTag());
+            }
+            return;
         }
-        else {
-            const newData = new CursedFormData();
-            persistentData.put(CursedFormData.DATA_NAME, newData.getInternalTag());
+        if (effectDescriptionId == 'effect.lustratio.broken_soul') {
+            if (!entity.isPlayer()) {
+                return;
+            }
+
+            const incapData = $Services.PLATFORM.getPlayerData(entity);
+            if (!incapData.isIncapacitated()) {
+                incapData.setIncapacitated(true);
+
+                $Services.PLATFORM.writePlayerData(entity, incapData);
+
+                entity.getServer().getPlayers().forEach((entity) => {
+                    const player = entity as unknown as $ServerPlayer;
+                    $Services.PLATFORM.sendIncapPacket(
+                        player,
+                        entity.getId(),
+                        incapData.isIncapacitated(),
+                        incapData.getDownsUntilDeath(),
+                        incapData.getTicksUntilDeath()
+                    );
+                })
+            }
         }
     });
 
@@ -127,49 +155,73 @@ import { EntityScanner } from "@common/entity_scan_helper";
         }
 
         const effect = event.getEffectInstance();
-        if (effect && effect.getDescriptionId() != 'effect.lustratio.cursed_form') {
+        if (!effect) {
             return;
         }
 
-        const cure = event.getCure();
-        if (cure && cure.name() == 'milk') {
-            event.setCanceled(true);
-            return;
-        }
+        if (effect.getDescriptionId() == 'effect.lustratio.cursed_form') {
+            const cure = event.getCure();
+            if (cure && cure.name() == 'milk') {
+                event.setCanceled(true);
+                return;
+            }
 
-        const cursedFormData = new CursedFormData(persistentData.getCompound(CursedFormData.DATA_NAME));
+            const cursedFormData = new CursedFormData(persistentData.getCompound(CursedFormData.DATA_NAME));
 
-        if (cursedFormData.incapOnExit) {
-            if (entity.isPlayer()) {
-                const playerIncapData = $Services.PLATFORM.getPlayerData(entity);
-                playerIncapData.setIncapacitated(true);
+            if (cursedFormData.incapOnExit) {
+                if (entity.isPlayer()) {
+                    const playerIncapData = $Services.PLATFORM.getPlayerData(entity);
+                    playerIncapData.setIncapacitated(true);
 
-                const timeOverride = cursedFormData.incapTimeOverride;
-                if (timeOverride) {
-                    playerIncapData.setTicksUntilDeath(timeOverride);
+                    const timeOverride = cursedFormData.incapTimeOverride;
+                    if (timeOverride) {
+                        playerIncapData.setTicksUntilDeath(timeOverride);
+                    }
+                    else {
+                        playerIncapData.setTicksUntilDeath(1200);
+                    }
+
+                    $Services.PLATFORM.writePlayerData(entity, playerIncapData);
+
+                    // To ensure that the player's incapacitation state is synced with everyone, we send
+                    // the updated incapacitation state packet to everyone instead of just the player
+                    // who lost Cursed Form.
+                    entity.getServer().getPlayers().forEach((entity) => {
+                        const player = entity as unknown as $ServerPlayer;
+                        $Services.PLATFORM.sendIncapPacket(
+                            player,
+                            entity.getId(),
+                            playerIncapData.isIncapacitated(),
+                            playerIncapData.getDownsUntilDeath(),
+                            playerIncapData.getTicksUntilDeath()
+                        );
+                    })
                 }
                 else {
-                    playerIncapData.setTicksUntilDeath(1200);
+                    entity.damage(entity.getMaxHealth(), 'cataclysm:maledictio_magicae');
+                }
+            }
+            return;
+        }
+        if (effect.getDescriptionId() == 'effect.lustratio.broken_soul') {
+            if (entity.isPlayer()) {
+                const incapData = $Services.PLATFORM.getPlayerData(entity);
+                if (!incapData.isIncapacitated()) {
+                    return;
                 }
 
-                $Services.PLATFORM.writePlayerData(entity, playerIncapData);
-
-                // To ensure that the player's incapacitation state is synced with everyone, we send
-                // the updated incapacitation state packet to everyone instead of just the player
-                // who lost Cursed Form.
+                incapData.setIncapacitated(false);
+                $Services.PLATFORM.writePlayerData(entity, incapData);
                 entity.getServer().getPlayers().forEach((entity) => {
                     const player = entity as unknown as $ServerPlayer;
                     $Services.PLATFORM.sendIncapPacket(
                         player,
                         entity.getId(),
-                        true,
-                        playerIncapData.getDownsUntilDeath(),
-                        playerIncapData.getTicksUntilDeath()
+                        incapData.isIncapacitated(),
+                        incapData.getDownsUntilDeath(),
+                        incapData.getTicksUntilDeath()
                     );
                 })
-            }
-            else {
-                entity.damage(entity.getMaxHealth(), 'cataclysm:maledictio_magicae');
             }
         }
     });
@@ -194,7 +246,7 @@ import { EntityScanner } from "@common/entity_scan_helper";
             const manaDrainMultiplier = targetBroken ? -1.0 : -1.5;
 
             magicData.addMana(event.getOriginalAmount() * manaDrainMultiplier);
-            
+
             const newMana = magicData.getMana();
             if (newMana < 0) {
                 if (!targetBroken) {
@@ -221,7 +273,7 @@ import { EntityScanner } from "@common/entity_scan_helper";
     NativeEvents.onEvent($EntityTickEvent$Pre, (event) => {
         const entity = event.getEntity();
         const persistentData = entity.getPersistentData();
-        if (!entity.isLiving() || !entity.hasEffect('lustratio:cursed_form')) {
+        if (!entity.isLiving()) {
             return;
         }
 
@@ -267,6 +319,12 @@ import { EntityScanner } from "@common/entity_scan_helper";
             }
 
             if (entity.isServerPlayer()) {
+                const incapData = $Services.PLATFORM.getPlayerData(entity as unknown as $Player);
+                if (incapData.isIncapacitated()) {
+                    incapData.setTicksUntilDeath(1200);
+                    $Services.PLATFORM.writePlayerData(entity as unknown as $Player, incapData);
+                }
+
                 $PacketDistributor.sendToPlayer(entity, new $SyncManaPacket(magicData) as unknown as $CustomPacketPayload_);
             }
         }
