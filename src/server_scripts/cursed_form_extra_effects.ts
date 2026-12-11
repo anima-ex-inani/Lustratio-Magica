@@ -8,6 +8,7 @@ import type { $Player } from "@package/net/minecraft/world/entity/player";
 
 import { EntityScanner } from "@common/entity_scan_helper";
 import { CursedFormData } from './cursed_form_class';
+import { target } from "@package/dev/worldgen/lithostitched/api/worldgen/modifier";
 
 (() => {
     const $MobEffectEvent$Added = Java.loadClass('net.neoforged.neoforge.event.entity.living.MobEffectEvent$Added');
@@ -145,35 +146,22 @@ import { CursedFormData } from './cursed_form_class';
             }
 
             if (cursedFormData.incapOnExit) {
-                if (entity.isPlayer()) {
-                    const playerIncapData = $Services.PLATFORM.getPlayerData(entity);
-                    playerIncapData.setIncapacitated(true);
-
-                    const timeOverride = cursedFormData.incapTimeOverride;
-                    if (timeOverride) {
-                        playerIncapData.setTicksUntilDeath(timeOverride);
-                    }
-                    else {
-                        playerIncapData.setTicksUntilDeath(1200);
-                    }
-
-                    $Services.PLATFORM.writePlayerData(entity, playerIncapData);
-
-                    // To ensure that the player's incapacitation state is synced with everyone, we send
-                    // the updated incapacitation state packet to everyone instead of just the player
-                    // who lost Cursed Form.
+                if (entity.hasEffect('lustratio:broken_soul')) {
+                    cursedFormData.manaDebt = 0;
+                }
+                else if (entity.isPlayer()) {
+                    const incapData = $Services.PLATFORM.getPlayerData(entity);
+                    incapData.setIncapacitated(true);
+                    $Services.PLATFORM.writePlayerData(entity, incapData);
                     entity.getServer().getPlayers().forEach((player) => {
                         $Services.PLATFORM.sendIncapPacket(
                             player as unknown as $ServerPlayer,
                             entity.getId(),
-                            playerIncapData.isIncapacitated(),
-                            playerIncapData.getDownsUntilDeath(),
-                            playerIncapData.getTicksUntilDeath()
+                            incapData.isIncapacitated(),
+                            incapData.getDownsUntilDeath(),
+                            incapData.getTicksUntilDeath()
                         );
                     })
-                }
-                else {
-                    entity.damage(entity.getMaxHealth(), 'cataclysm:maledictio_magicae');
                 }
             }
             return;
@@ -193,17 +181,18 @@ import { CursedFormData } from './cursed_form_class';
 
                 if (entity.hasEffect('lustratio:cursed_form') || !cursedFormData.incapOnExit) {
                     incapData.setIncapacitated(false);
-                    $Services.PLATFORM.writePlayerData(entity, incapData);
-                    entity.getServer().getPlayers().forEach((player) => {
-                        $Services.PLATFORM.sendIncapPacket(
-                            player as unknown as $ServerPlayer,
-                            entity.getId(),
-                            incapData.isIncapacitated(),
-                            incapData.getDownsUntilDeath(),
-                            incapData.getTicksUntilDeath()
-                        );
-                    })
                 }
+
+                $Services.PLATFORM.writePlayerData(entity, incapData);
+                entity.getServer().getPlayers().forEach((player) => {
+                    $Services.PLATFORM.sendIncapPacket(
+                        player as unknown as $ServerPlayer,
+                        entity.getId(),
+                        incapData.isIncapacitated(),
+                        incapData.getDownsUntilDeath(),
+                        incapData.getTicksUntilDeath()
+                    );
+                })
             }
         }
     });
@@ -398,7 +387,7 @@ import { CursedFormData } from './cursed_form_class';
             if (entity.isServerPlayer()) {
                 const incapData = $Services.PLATFORM.getPlayerData(entity as unknown as $Player);
                 if (incapData.isIncapacitated()) {
-                    incapData.setTicksUntilDeath(1200);
+                    incapData.setTicksUntilDeath(cursedFormData.incapTimeOverride ?? 1200);
                     $Services.PLATFORM.writePlayerData(entity as unknown as $Player, incapData);
                     if (entity.getServer().getOverworld().getTime() % 10 == 0) {
                         entity.sendData(INCAP_DATA_OVERRIDE_CHANNEL, { message: 'message.lustratio.incap_override.broken_soul' })
@@ -427,7 +416,7 @@ import { CursedFormData } from './cursed_form_class';
                 foodData.setFoodLevel(20);
                 foodData.setSaturation(20);
                 foodData.setExhaustion(0);
-            }            
+            }
         }
     })
 })();
