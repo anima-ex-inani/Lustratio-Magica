@@ -55,7 +55,8 @@ import { target } from "@package/dev/worldgen/lithostitched/api/worldgen/modifie
 
         const effectDescriptionId = effect.getDescriptionId();
         if (effectDescriptionId == 'effect.lustratio.cursed_form') {
-            entity.setHealth(entity.getMaxHealth());
+            // TODO: Figure out how to get the client to render 0 health instead of 1 health.
+            entity.setHealth(0.001);
             const magicData = $MagicData.getPlayerMagicData(entity);
             if (magicData) {
                 magicData.setMana(entity.getAttributeTotalValue('irons_spellbooks:max_mana'));
@@ -137,6 +138,8 @@ import { target } from "@package/dev/worldgen/lithostitched/api/worldgen/modifie
                 event.setCanceled(true);
                 return;
             }
+
+            entity.setHealth(entity.getMaxHealth());
 
             if (entity.isPlayer()) {
                 const foodData = entity.getFoodData();
@@ -349,7 +352,7 @@ import { target } from "@package/dev/worldgen/lithostitched/api/worldgen/modifie
         }
 
         if (entity.hasEffect('lustratio:cursed_form')) {
-            const nearbyEntities = EntityScanner.scanAroundEntityPosition(entity, 64);
+            const nearbyEntities = EntityScanner.scanAroundEntityPosition(entity, 48);
             const nearbyEntityCount = nearbyEntities.size();
             let removeEffect = true;
             for (let i = 0; i < nearbyEntityCount; i += 1) {

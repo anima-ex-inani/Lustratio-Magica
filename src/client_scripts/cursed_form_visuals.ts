@@ -45,6 +45,10 @@ import { EntityScanner } from "@common/entity_scan_helper";
             return;
         }
 
+        // This matches Iron's Spells' Volt Strike impact effect. This sound effect sounds similar
+        // to a bell rather than a lightning strike.
+        Client.player.playSound('minecraft:item.trident.thunder', 4.0, 0.8)
+
         Client.player.displayClientMessage(
             Component.translatableWithFallback(
                 'message.lustratio.cursed_soul.applied',
